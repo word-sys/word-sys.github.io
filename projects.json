@@ -2,6 +2,11 @@
   {
     "slug": "word-sys-pdf-editor",
     "repo": "https://github.com/word-sys/word-sys-pdf-editor",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"},
+      {"login": "muflone", "url": "https://github.com/muflone", "avatar": "https://avatars.githubusercontent.com/u/1284163?v=4"},
+      {"login": "savchenko", "url": "https://github.com/savchenko", "avatar": "https://avatars.githubusercontent.com/u/300146?v=4"}
+    ],
     "icon": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/word_sys_pdf_editor/icons/hicolor/scalable/apps/io.github.word_sys.word-sys-pdf-editor.svg",
     "screenshots": [
       {
@@ -55,6 +60,24 @@
       {
         "title": "Export formats",
         "paragraph": "The bundled anyconvert engine exports PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX. Export is handled without requiring LibreOffice."
+      },
+      {
+        "title": "Edit and organize documents",
+        "items": [
+          "Select existing text blocks, change font family, size, color, and decoration, or add new text and transparent images.",
+          "Draw rectangles, ellipses, checkmarks, freehand pen marks, and highlighter strokes; move or reposition page objects.",
+          "Add, remove, rotate, and reorder pages; merge multiple PDFs with visual drag-and-drop ordering.",
+          "Use multi-level undo and redo, Safe Save, and Restricted Mode while editing."
+        ]
+      },
+      {
+        "title": "OCR, redaction, and document security",
+        "items": [
+          "Run multi-threaded OCR with progress controls and seven neural language models, or select a region for immediate text extraction.",
+          "Permanently redact sensitive content with PII search for common identifiers, email addresses, phone numbers, and custom regular expressions.",
+          "Protect documents with AES-256 password encryption; verify signatures and inspect certificate details when opening signed PDFs.",
+          "Add sticky notes, threaded replies, approval stamps, measurement annotations, and compression with a target-size workflow."
+        ]
       }
     ],
     "quickStart": {
@@ -73,6 +96,9 @@
   {
     "slug": "kratel",
     "repo": "https://github.com/word-sys/kratel",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "screenshots": [
       {
         "src": "https://raw.githubusercontent.com/word-sys/kratel/refs/heads/main/docs/screenshots/dashboard.png",
@@ -120,6 +146,15 @@
       {
         "title": "Migration and shared access",
         "paragraph": "Import CSV or Excel inventory, paste rows from a spreadsheet, create printable barcode labels, take database backups, or enable local-network multi-counter mode for nearby devices."
+      },
+      {
+        "title": "Operating the application",
+        "items": [
+          "Press / or F2 to focus the scan bar, use Alt+1 through Alt+5 to switch movement modes, and Ctrl+Z or Cmd+Z to undo the latest action.",
+          "Run --verify to check SQLite integrity and reconcile the movement ledger against stock balances.",
+          "Use --lan or --serve for local-network access; --tls-auto can generate a temporary HTTPS certificate for phone-camera scanning.",
+          "The project includes a versioned REST API for inventory, transactions, locations, suppliers, audits, kits, and backups."
+        ]
       }
     ],
     "quickStart": {
@@ -134,6 +169,9 @@
   {
     "slug": "nanovec",
     "repo": "https://github.com/word-sys/nanovec",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "nanovec",
     "category": "Developer tools",
     "language": "C",
@@ -164,7 +202,11 @@
       },
       {
         "title": "Building from source",
-        "paragraph": "CMake options control tests, CLI and benchmark tools, and x86 AVX2/AVX-512 kernels. The repository includes public headers and C test programs."
+        "items": [
+          "Build shared and static libraries with CMake; headers are installed for consumers of the C API.",
+          "Enable or disable the bundled test suite and CLI/benchmark tools through CMake options.",
+          "AVX2 and AVX-512 kernels are optional on x86_64; the codebase also contains portable fallback and ARM NEON implementations."
+        ]
       }
     ],
     "quickStart": {
@@ -178,6 +220,9 @@
   {
     "slug": "zerovg",
     "repo": "https://github.com/word-sys/zerovg",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "ZeroVG",
     "category": "Graphics libraries",
     "language": "Rust",
@@ -204,11 +249,18 @@
       },
       {
         "title": "Color and output",
-        "paragraph": "The engine supports linear-light compositing, wide-gamut and HDR color paths, deterministic raster output, and PNG support with JPEG available through an opt-in feature."
+        "items": [
+          "Composite in linear-light premultiplied color, with wide-gamut Display P3 and floating-point HDR paths.",
+          "The core rasterizer is designed for bit-exact results across debug and release builds.",
+          "PNG is supported by the crate; JPEG support can be enabled as an optional feature."
       },
       {
         "title": "Runtime targets and features",
-        "paragraph": "ZeroVG's core uses no_std plus alloc and has no external crate dependencies. Feature flags let a consumer build a minimal core or enable additional codecs."
+        "items": [
+          "The library targets desktop, embedded, and WebAssembly consumers without requiring operating-system APIs.",
+          "The core forbids unsafe code and is built without third-party Rust dependencies.",
+          "A reusable frame arena and tile scratch buffers are designed to avoid steady-state allocations after warm-up."
+        ]
       }
     ],
     "quickStart": {
@@ -222,6 +274,9 @@
   {
     "slug": "ffpix",
     "repo": "https://github.com/word-sys/ffpix",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "ffpix",
     "category": "Graphics libraries",
     "language": "Rust",
@@ -243,7 +298,8 @@
         "items": [
           "Dimensions, strides, offsets, and buffer calculations use checked arithmetic and return explicit error codes.",
           "A resource budget is applied to image dimensions, memory, frame counts, metadata, recursion, and decompression ratios.",
-          "The project aims to return errors rather than panic when processing untrusted input."
+          "The project aims to return errors rather than panic when processing untrusted input.",
+          "Unsafe code is confined to foreign-function boundaries and runtime-dispatched SIMD paths backed by scalar references."
         ]
       },
       {
@@ -252,7 +308,11 @@
       },
       {
         "title": "Build and verification",
-        "paragraph": "The repository is a Rust workspace with tests and Clippy checks for the complete set of crates."
+        "items": [
+          "The workspace uses Rust's standard library and has no third-party crate dependencies.",
+          "Run the workspace test suite and Clippy with warnings treated as errors.",
+          "The project targets cross-platform computation and does not depend on windowing or system graphics libraries."
+        ]
       }
     ],
     "quickStart": {
@@ -266,6 +326,9 @@
   {
     "slug": "anyconvert",
     "repo": "https://github.com/word-sys/anyconvert",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "anyconvert",
     "category": "Developer tools",
     "language": "Python",
@@ -295,6 +358,14 @@
         ]
       },
       {
+        "title": "CLI examples",
+        "items": [
+          "Export a visually positioned Word document with `anyconvert input.pdf -f docx -m canvas -o output.docx`.",
+          "Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or select one table with `--table-index`.",
+          "Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`; export a structured JSON AST with `-f json`."
+        ]
+      },
+      {
         "title": "Known format limitations",
         "paragraph": "The README currently notes that portrait PDF pages exported to ODP or PPTX use a widescreen slide size. Check the README for the latest format-specific limitations."
       }
@@ -314,6 +385,9 @@
   {
     "slug": "puls-diskinfo",
     "repo": "https://github.com/word-sys/puls-diskinfo",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/pulsd_icon.svg",
     "screenshots": [
       {
@@ -377,6 +451,10 @@
   {
     "slug": "puls",
     "repo": "https://github.com/word-sys/puls",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"},
+      {"login": "dependabot[bot]", "url": "https://github.com/apps/dependabot", "avatar": "https://avatars.githubusercontent.com/in/29110?v=4"}
+    ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/puls_icon.svg",
     "screenshots": [
       {
@@ -444,6 +522,9 @@
   {
     "slug": "puls-kernel-mgr",
     "repo": "https://github.com/word-sys/puls-kernel-mgr",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/puls-k_icon.svg",
     "screenshots": [
       {
@@ -511,6 +592,9 @@
   {
     "slug": "gobrush",
     "repo": "https://github.com/word-sys/GoBrush",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "icon": "https://raw.githubusercontent.com/word-sys/GoBrush/refs/heads/main/icon/gobrush.svg",
     "name": "GoBrush",
     "category": "Linux desktop",
@@ -556,6 +640,9 @@
   {
     "slug": "pkgbox",
     "repo": "https://github.com/word-sys/pkgbox",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "PkgBox",
     "category": "Linux desktop",
     "language": "Go",
@@ -596,6 +683,9 @@
   {
     "slug": "gprinter-linux-desktop",
     "repo": "https://github.com/word-sys/gprinter-linux-desktop",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "screenshots": [
       {
         "src": "https://raw.githubusercontent.com/word-sys/gprinter-linux-desktop/refs/heads/main/screenshots.png",
@@ -643,6 +733,9 @@
   {
     "slug": "maxmail",
     "repo": "https://github.com/word-sys/maxmail",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "MaxMail",
     "category": "Legacy & mobile",
     "language": "Java / JavaScript",
@@ -687,6 +780,9 @@
   {
     "slug": "netmonsec",
     "repo": "https://github.com/word-sys/netmonsec",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "NetMonSec",
     "category": "Network tools",
     "language": "C++",
@@ -731,6 +827,9 @@
   {
     "slug": "puls-g3",
     "repo": "https://github.com/word-sys/puls-g3",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/puls-g3.svg",
     "screenshots": [
       {
@@ -788,6 +887,9 @@
   {
     "slug": "youtodow",
     "repo": "https://github.com/word-sys/youtodow",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
     "name": "youtodow",
     "category": "Media tools",
     "language": "Python",

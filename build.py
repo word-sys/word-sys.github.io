@@ -206,6 +206,14 @@ def render_project(project: dict[str, Any]) -> str:
         <div class="screenshot-gallery">{gallery_items}</div>
       </section>"""
 
+    contributor_items = "\n".join(
+        f"""<a class="contributor" href="{escape(contributor["url"])}" target="_blank" rel="noopener noreferrer">
+  <img src="{escape(contributor["avatar"])}" alt="" width="34" height="34" loading="lazy">
+  <span><strong>{escape(contributor["login"])}</strong><small>GitHub profile</small></span>
+</a>"""
+        for contributor in project["contributors"]
+    )
+
     project_icon = (
         f'<img class="project-icon" src="{escape(project["icon"])}" alt="" width="68" height="68">'
         if project.get("icon")
@@ -276,6 +284,11 @@ def render_project(project: dict[str, Any]) -> str:
           <div><dt>Repository</dt><dd><a href="{escape(project["repo"])}" target="_blank" rel="noopener noreferrer">word-sys/{escape(project["repo"].rstrip("/").split("/")[-1])}</a></dd></div>
         </dl>
       </section>
+      <section class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">{len(project["contributors"])}</span></h2>
+        <div class="contributor-list">{contributor_items}</div>
+        <p class="contributor-source">Listed by GitHub for this repository.</p>
+      </section>
     </aside>
   </div>
   <p class="back-link"><a href="../../index.html#projects">Back to all projects</a></p>
@@ -298,7 +311,7 @@ def load_projects() -> list[dict[str, Any]]:
         if slug in seen:
             raise ValueError(f"Duplicate project slug: {slug}")
         seen.add(slug)
-        for field in ("name", "category", "language", "summary", "description", "features", "notes", "detailSections", "quickStart", "gettingStarted", "availability", "repo"):
+        for field in ("name", "category", "language", "summary", "description", "features", "notes", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
         if not project["quickStart"].get("label") or not project["quickStart"].get("command"):
@@ -306,6 +319,9 @@ def load_projects() -> list[dict[str, Any]]:
         for section in project["detailSections"]:
             if not section.get("title") or not (section.get("paragraph") or section.get("items")):
                 raise ValueError(f"Project {slug!r} has an incomplete detail section")
+        for contributor in project["contributors"]:
+            if not all(contributor.get(field) for field in ("login", "url", "avatar")):
+                raise ValueError(f"Project {slug!r} has an incomplete contributor entry")
     return projects
 
 
