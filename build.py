@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 PROJECTS_FILE = ROOT / "projects.json"
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 AUTHOR_AVATAR = "https://avatars.githubusercontent.com/u/149316539?v=4"
+AUTHOR_NAME = "Barın Güzeldemirci"
 
 
 def escape(value: str) -> str:
@@ -57,9 +58,12 @@ def page(title: str, description: str, body: str, stylesheet: str, script: str =
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="{("../../" if script == "" else "")}index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="{("../../" if script == "" else "")}index.html" aria-label="{AUTHOR_NAME} (@word-sys) home">
+        <img class="brand-avatar" src="{AUTHOR_AVATAR}" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">{AUTHOR_NAME}</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="{("../../" if script == "" else "")}index.html#projects">Projects</a>
@@ -110,7 +114,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
   <section class="intro-panel" aria-labelledby="intro-title">
     <div class="intro-copy">
       <p class="eyebrow">Independent software projects</p>
-      <h1 id="intro-title">Hello, I'm word-sys.</h1>
+      <h1 id="intro-title">Hello, I'm {AUTHOR_NAME}.</h1>
       <p>I build practical software for Linux desktops, system administration, graphics, and everyday workflows. Browse the projects below for a longer overview, setup notes, and download links.</p>
       <a class="button button-primary" href="#projects">Browse all projects</a>
     </div>
@@ -166,6 +170,26 @@ def render_project(project: dict[str, Any]) -> str:
 
     feature_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["features"])
     note_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["notes"])
+    detail_sections = []
+    for section in project["detailSections"]:
+        paragraph = (
+            f'<p>{escape(section["paragraph"])}</p>'
+            if section.get("paragraph")
+            else ""
+        )
+        items = ""
+        if section.get("items"):
+            list_items = "\n".join(
+                f"<li>{escape(item)}</li>" for item in section["items"]
+            )
+            items = f'<ul class="feature-list">{list_items}</ul>'
+        detail_sections.append(
+            f"""<section class="guide-section">
+  <h3>{escape(section["title"])}</h3>
+  {paragraph}
+  {items}
+</section>"""
+        )
     screenshots = ""
     if project.get("screenshots"):
         gallery_items = "\n".join(
@@ -191,7 +215,7 @@ def render_project(project: dict[str, Any]) -> str:
     if project["slug"] == "word-sys-pdf-editor":
         author_byline = f"""<p class="author-byline">
         <img src="{AUTHOR_AVATAR}" alt="" width="24" height="24">
-        <span>Created by <strong>word-sys</strong></span>
+        <span>Created by <strong>{AUTHOR_NAME} (@word-sys)</strong></span>
       </p>"""
     buttons = "\n".join(links)
     body = f"""<main id="main" class="page-width main-content detail-content">
@@ -227,9 +251,15 @@ def render_project(project: dict[str, Any]) -> str:
         <h2 id="notes-title">Project notes</h2>
         <ul class="feature-list">{note_items}</ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        {"".join(detail_sections)}
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>{escape(project["gettingStarted"])}</p>
+        <p class="command-label">{escape(project["quickStart"]["label"])}</p>
+        <pre class="command-block"><code>{escape(project["quickStart"]["command"])}</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="{escape(project["repo"])}#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>
@@ -268,7 +298,7 @@ def load_projects() -> list[dict[str, Any]]:
         if slug in seen:
             raise ValueError(f"Duplicate project slug: {slug}")
         seen.add(slug)
-        for field in ("name", "category", "language", "summary", "description", "features", "notes", "gettingStarted", "availability", "repo"):
+        for field in ("name", "category", "language", "summary", "description", "features", "notes", "detailSections", "quickStart", "gettingStarted", "availability", "repo"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
     return projects
