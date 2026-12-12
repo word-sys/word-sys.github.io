@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -60,9 +63,29 @@
         <ul class="feature-list"><li>The workspace includes native Rust, C ABI, WebAssembly, and command-line components.</li>
 <li>Explicit resource budgets and checked size calculations help bound work on image input.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Safety and resource limits</h3>
+  
+  <ul class="feature-list"><li>Dimensions, strides, offsets, and buffer calculations use checked arithmetic and return explicit error codes.</li>
+<li>A resource budget is applied to image dimensions, memory, frame counts, metadata, recursion, and decompression ratios.</li>
+<li>The project aims to return errors rather than panic when processing untrusted input.</li></ul>
+</section><section class="guide-section">
+  <h3>Processing and integrations</h3>
+  <p>ffpix is a demand-driven streaming image engine. Its workspace includes a native Rust library, C-compatible API, WebAssembly module, and standalone command-line program; unsafe code is kept at FFI and SIMD boundaries.</p>
+  
+</section><section class="guide-section">
+  <h3>Build and verification</h3>
+  <p>The repository is a Rust workspace with tests and Clippy checks for the complete set of crates.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>There are no published binary releases at the moment. The repository contains a Cargo workspace and build/test guidance for compiling the Rust components from source.</p>
+        <p class="command-label">Run the workspace test suite</p>
+        <pre class="command-block"><code>cargo test --workspace</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/ffpix#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

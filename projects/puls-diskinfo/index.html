@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -81,9 +84,29 @@
         <ul class="feature-list"><li>Built in C with GTK4; the project documents Meson packaging and installation.</li>
 <li>Some drive-health operations depend on Linux device access and installed system utilities; consult the README for setup details.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Drive discovery and health</h3>
+  
+  <ul class="feature-list"><li>Monitor NVMe, SATA, USB, and other devices, including drive attach and removal events.</li>
+<li>Summarize S.M.A.R.T. attributes with Good, Caution, and Bad health indicators.</li>
+<li>Read drive temperatures from Linux hardware-monitoring interfaces.</li></ul>
+</section><section class="guide-section">
+  <h3>Hardware topology</h3>
+  <p>The interface distinguishes NVMe controllers from namespaces and reports physical form factors, PCIe link details, USB speeds, and storage relationships such as software RAID and ZFS.</p>
+  
+</section><section class="guide-section">
+  <h3>Graphical and headless modes</h3>
+  <p>Use the GTK4 desktop window for interactive monitoring, or run a headless scan and request JSON output for scripts and automation.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>Download the Linux binary, archive, or Debian package from GitHub Releases. The README also documents building and installing with Meson.</p>
+        <p class="command-label">Run a headless scan with JSON output</p>
+        <pre class="command-block"><code>puls-diskinfo --headless --json</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls-diskinfo#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -75,9 +78,32 @@
         <ul class="feature-list"><li>A single Go executable and a portable SQLite database keep deployment and backup straightforward.</li>
 <li>Designed to work offline; local-network phone scanning is available without sending inventory to a cloud service.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>A ledger you can audit</h3>
+  
+  <ul class="feature-list"><li>Stock balances are derived from an append-only movement log covering stock-in, stock-out, transfers, and adjustments.</li>
+<li>Undo records a compensating movement instead of deleting the original transaction; batch operations can be undone together.</li>
+<li>Fixed-point thousandths keep fractional quantities such as kilograms and litres precise.</li></ul>
+</section><section class="guide-section">
+  <h3>Scanning and warehouse workflows</h3>
+  
+  <ul class="feature-list"><li>The persistent quick-scan bar supports receiving, issuing, lookup, transfer, and adjustment modes.</li>
+<li>Use item aliases for supplier and manufacturer codes, and scan location or kit labels to select bins and assemble repair bundles.</li>
+<li>Cycle counts, tool loans, expiry dates, and calibration reminders support day-to-day workshop tasks.</li></ul>
+</section><section class="guide-section">
+  <h3>Migration and shared access</h3>
+  <p>Import CSV or Excel inventory, paste rows from a spreadsheet, create printable barcode labels, take database backups, or enable local-network multi-counter mode for nearby devices.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>Download the archive for your operating system from GitHub Releases, unpack it, and launch the single executable. The README covers sample data, custom database paths, and building from source.</p>
+        <p class="command-label">Build and launch the sample inventory</p>
+        <pre class="command-block"><code>make build
+./kratel --demo</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/kratel#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

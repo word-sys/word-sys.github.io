@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -69,9 +72,31 @@
         <ul class="feature-list"><li>PULS-G3 is the GTK3 graphical edition; the related PULS project provides a terminal interface.</li>
 <li>The release page offers a Linux executable and a Debian package.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Monitoring</h3>
+  
+  <ul class="feature-list"><li>View per-core CPU and memory use, disk and network activity, hardware sensors, and multi-vendor GPU telemetry.</li>
+<li>Inspect process details from Linux /proc data and view local container activity.</li>
+<li>The Rust application uses GTK3 for its desktop interface and native Linux tools for system information.</li></ul>
+</section><section class="guide-section">
+  <h3>System administration</h3>
+  
+  <ul class="feature-list"><li>Start, stop, restart, enable, or disable systemd services.</li>
+<li>Browse and filter journald logs, and edit GRUB kernel parameters.</li>
+<li>The application creates a timestamped backup before applying GRUB configuration changes.</li></ul>
+</section><section class="guide-section">
+  <h3>Dependencies</h3>
+  <p>Building from source requires Rust plus GTK3 development libraries and pkg-config. The README lists packages for Debian/Ubuntu, Arch, and Fedora.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>Download the Linux executable or Debian package from GitHub Releases. The README includes instructions for building and installing from source.</p>
+        <p class="command-label">Build the release executable</p>
+        <pre class="command-block"><code>cargo build --release</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls-g3#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

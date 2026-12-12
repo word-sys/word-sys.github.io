@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -36,7 +39,7 @@
       <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span></div>
       <p class="author-byline">
         <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
-        <span>Created by <strong>word-sys</strong></span>
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
       </p>
       </div>
     </div>
@@ -85,9 +88,31 @@
         <ul class="feature-list"><li>Built for Linux desktops with Python, GTK4, and Libadwaita.</li>
 <li>The project README includes additional details on OCR, PDF forms, signing, page management, and document export.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Editing and page workflows</h3>
+  
+  <ul class="feature-list"><li>Work across multiple open documents, move pages between tabs, and use a persistent page clipboard with undo and redo.</li>
+<li>Continuous vertical scrolling uses viewport-aware rendering and directional page prefetching.</li>
+<li>The interface supports HiDPI, 4K, and Retina display scaling, plus configurable toolbars and workflow presets.</li></ul>
+</section><section class="guide-section">
+  <h3>Forms, signatures, and LaTeX</h3>
+  
+  <ul class="feature-list"><li>Fill and edit AcroForm fields, including rich-text form values and formatting controls.</li>
+<li>Use built-in PDF signing and signature verification workflows, including hardware-token support.</li>
+<li>SyncTeX integration can connect PDF locations with LaTeX source and reload updated PDFs.</li></ul>
+</section><section class="guide-section">
+  <h3>Export formats</h3>
+  <p>The bundled anyconvert engine exports PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX. Export is handled without requiring LibreOffice.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>The easiest install is the official Flathub package. GitHub Releases also provides Linux AppImage and Debian packages for x86_64 and ARM64. For source installation, follow the distribution-specific dependency steps in the project README.</p>
+        <p class="command-label">Install from Flathub</p>
+        <pre class="command-block"><code>flatpak install flathub io.github.word_sys.word-sys-pdf-editor</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/word-sys-pdf-editor#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

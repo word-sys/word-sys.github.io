@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -61,9 +64,30 @@
         <ul class="feature-list"><li>The core is written in safe Rust and is designed to work without operating-system services.</li>
 <li>Cargo feature flags allow consumers to select optional codec support.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Rendering model</h3>
+  
+  <ul class="feature-list"><li>The modern immutable path API builds vector paths and renders them into reusable surfaces.</li>
+<li>A Cairo-compatible stateful API is also available for applications migrating existing drawing code.</li>
+<li>Geometry, path flattening, tile binning, and analytic rasterization are implemented in Rust.</li></ul>
+</section><section class="guide-section">
+  <h3>Color and output</h3>
+  <p>The engine supports linear-light compositing, wide-gamut and HDR color paths, deterministic raster output, and PNG support with JPEG available through an opt-in feature.</p>
+  
+</section><section class="guide-section">
+  <h3>Runtime targets and features</h3>
+  <p>ZeroVG&#x27;s core uses no_std plus alloc and has no external crate dependencies. Feature flags let a consumer build a minimal core or enable additional codecs.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>The repository README documents Cargo integration, feature flags, and build/test commands. A GitHub release tag exists, but it does not currently include prebuilt binary assets.</p>
+        <p class="command-label">Build and test the minimal no_std configuration</p>
+        <pre class="command-block"><code>cargo build --no-default-features
+cargo test --no-default-features</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/zerovg#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

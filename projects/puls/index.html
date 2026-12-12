@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -81,9 +84,31 @@
         <ul class="feature-list"><li>A terminal user interface groups monitoring and administration tools into a single Linux application.</li>
 <li>The release page includes static Linux builds and Debian packages for x86_64 and ARM64.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Hardware and resource monitoring</h3>
+  
+  <ul class="feature-list"><li>Inspect per-core CPU usage, memory and swap, ZRAM, storage capacity and I/O latency, network interfaces, and Linux pressure-stall information.</li>
+<li>GPU telemetry covers NVIDIA, AMD, and Intel hardware where the corresponding system interfaces are available.</li>
+<li>Inspect sockets, Wi-Fi signal data, hardware sensors, and detailed process information.</li></ul>
+</section><section class="guide-section">
+  <h3>Processes, containers, and services</h3>
+  
+  <ul class="feature-list"><li>Switch between process lists and a hierarchical process tree; inspect process details and adjust scheduling controls.</li>
+<li>Manage Docker and rootless Podman containers through their local sockets.</li>
+<li>Browse system and user systemd units, scheduled timers, boot timing, and structured journal logs.</li></ul>
+</section><section class="guide-section">
+  <h3>System configuration and diagnostics</h3>
+  <p>PULS includes views for GRUB and systemd-boot settings, selected live sysctl values, telemetry snapshots, and record/replay of JSONL telemetry sessions. The README documents keyboard navigation, languages, and themes.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>Download the static Linux archive or Debian package from GitHub Releases. The README includes install commands for x86_64 and ARM64 and instructions for building from source.</p>
+        <p class="command-label">Install the static Linux build</p>
+        <pre class="command-block"><code>Download the x86_64 or ARM64 archive from GitHub Releases, then extract the puls executable.</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

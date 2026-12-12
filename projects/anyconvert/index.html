@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -62,9 +65,30 @@
         <ul class="feature-list"><li>The conversion engine is implemented using the Python standard library.</li>
 <li>Flow output favors reflowable content; canvas output aims to retain page geometry and placement.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Supported output formats</h3>
+  <p>Convert PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown (GFM), EPUB, RTF, Typst, LaTeX, JSON AST, CSV, and XLSX.</p>
+  
+</section><section class="guide-section">
+  <h3>Choose a layout mode</h3>
+  
+  <ul class="feature-list"><li>Canvas mode focuses on preserving page positions, fonts, embedded images, and vector artwork.</li>
+<li>Flow mode reconstructs semantic content such as headings, lists, tables, and paragraphs for reflowable documents.</li>
+<li>The Python API exposes the conversion modes as well as a command-line interface.</li></ul>
+</section><section class="guide-section">
+  <h3>Known format limitations</h3>
+  <p>The README currently notes that portrait PDF pages exported to ODP or PPTX use a widescreen slide size. Check the README for the latest format-specific limitations.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>Install the published Python package with `pip install anyconvert`. The project README describes supported source/target combinations and command-line usage.</p>
+        <p class="command-label">Install from PyPI</p>
+        <pre class="command-block"><code>pip install anyconvert
+anyconvert --help</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/anyconvert#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

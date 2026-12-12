@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -81,9 +84,31 @@
         <ul class="feature-list"><li>Kernel builds and bootloader changes can affect whether a system starts; follow the README&#x27;s safety guidance before using these tools.</li>
 <li>The published Debian package is marked for all architectures.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Kernel lifecycle</h3>
+  
+  <ul class="feature-list"><li>View the running kernel and GRUB default from the dashboard, then fetch stable or release-candidate mainline kernels.</li>
+<li>Build kernels as Debian packages so they remain visible to the system package manager.</li>
+<li>Install verified prebuilt packages or build Linux-Zen kernels using the documented workflow.</li></ul>
+</section><section class="guide-section">
+  <h3>Boot and recovery tools</h3>
+  
+  <ul class="feature-list"><li>Inspect boot entries, set a default kernel, or request a one-time boot without changing the persistent default.</li>
+<li>Back up GRUB configuration before edits, validate changes, and restore earlier backups.</li>
+<li>The project also includes Timeshift snapshot support, Secure Boot/MOK tools, and kernel panic log analysis.</li></ul>
+</section><section class="guide-section">
+  <h3>Important safety note</h3>
+  <p>Kernel and bootloader changes can prevent a machine from starting. Read the upstream safety guidance and create a recoverable system snapshot before applying changes.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>The recommended installation is the Debian package published in GitHub Releases. Read the project&#x27;s safety notes and create a system snapshot before changing kernels or boot configuration.</p>
+        <p class="command-label">Install the downloaded Debian package</p>
+        <pre class="command-block"><code>sudo apt install ./puls-kernel-mgr_*.deb</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls-kernel-mgr#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

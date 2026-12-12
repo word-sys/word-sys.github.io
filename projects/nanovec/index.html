@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -60,9 +63,30 @@
         <ul class="feature-list"><li>The repository provides a public C header, CMake build configuration, test programs, and optional command-line tools.</li>
 <li>Choose an index, distance metric, quantization method, and search parameters through the library configuration API.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Index and metric choices</h3>
+  
+  <ul class="feature-list"><li>The C API exposes flat, IVF, HNSW, and Vamana index types, with automatic selection available through configuration.</li>
+<li>Similarity metrics include L2, cosine, dot product, and Hamming distance.</li>
+<li>Quantization options include scalar 8-bit, binary, and product quantization.</li></ul>
+</section><section class="guide-section">
+  <h3>Local storage and search API</h3>
+  <p>Open or create a database, insert individual vectors or batches, attach metadata, train an index, search for nearest neighbors, inspect statistics, and sync or compact stored data. Read-only, write-ahead logging, and memory-mapped access flags are available.</p>
+  
+</section><section class="guide-section">
+  <h3>Building from source</h3>
+  <p>CMake options control tests, CLI and benchmark tools, and x86 AVX2/AVX-512 kernels. The repository includes public headers and C test programs.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>nanovec currently has no published binary release. Build it from source with CMake; the repository includes CMake configuration, public headers, command-line tools, and C tests.</p>
+        <p class="command-label">Configure and build with CMake</p>
+        <pre class="command-block"><code>cmake -S . -B build
+cmake --build build</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/nanovec#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

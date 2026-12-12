@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -60,9 +63,30 @@
         <ul class="feature-list"><li>This is a local network monitoring and packet-analysis application, not a cloud-hosted service.</li>
 <li>Building from source requires C++ development dependencies; the README documents CMake options for optional components.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Network visibility</h3>
+  
+  <ul class="feature-list"><li>Capture traffic across multiple network interfaces and inspect decoded network protocols.</li>
+<li>Discover devices through passive ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP observations.</li>
+<li>The README describes per-device flow visibility, a REST API, and a React dashboard.</li></ul>
+</section><section class="guide-section">
+  <h3>Build requirements</h3>
+  <p>The documented Linux dependencies include a C++ build toolchain, CMake, libpcap, SQLite, and zlib. Node.js is needed only when building the optional dashboard.</p>
+  
+</section><section class="guide-section">
+  <h3>Local operation</h3>
+  <p>NetMonSec is designed to run on the monitored network with its dashboard and API available locally. Packet capture requires appropriate interface permissions; consult the upstream setup guide for the recommended configuration.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>No prebuilt release is listed. The README describes CMake build options and required development libraries for compiling the C++ service and web dashboard.</p>
+        <p class="command-label">Configure a release build</p>
+        <pre class="command-block"><code>cmake -B build -DCMAKE_BUILD_TYPE=Release -DWITH_TUI=ON -DWITH_INFLUXDB=ON
+cmake --build build</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/netmonsec#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

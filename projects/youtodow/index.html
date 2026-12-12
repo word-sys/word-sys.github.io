@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -60,9 +63,30 @@
         <ul class="feature-list"><li>The interface is written with PyQt6; the repository also lists pytubefix and moviepy as dependencies.</li>
 <li>Network metadata lookup and downloads depend on third-party YouTube service behavior and can change over time.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Download workflow</h3>
+  
+  <ul class="feature-list"><li>Enter a video URL and fetch its available metadata and streams.</li>
+<li>Choose MP4 video or an audio-only stream, then select an available quality.</li>
+<li>Pick an output folder and follow download progress in the desktop window.</li></ul>
+</section><section class="guide-section">
+  <h3>Requirements and limitations</h3>
+  <p>The source project is a PyQt6 desktop application using pytubefix and moviepy. Stream availability and compatibility can change with the external video service; use it only for media you are authorized to download.</p>
+  
+</section><section class="guide-section">
+  <h3>Project status</h3>
+  <p>No packaged release is published. The repository currently provides the Python source and a requirements file for local setup.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>There are no packaged releases. The repository contains a Python application and a requirements file; install its dependencies and run `python3 main.py`. Use it only for media you have permission to download.</p>
+        <p class="command-label">Install dependencies and run</p>
+        <pre class="command-block"><code>pip install -r requirements.txt
+python3 main.py</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/youtodow#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -60,9 +63,26 @@
         <ul class="feature-list"><li>The README lists Go 1.18 or newer, GTK3 development files, pkg-config, and a C compiler as build requirements.</li>
 <li>The documented source build creates a local executable; no packaged release is currently listed.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Package formats</h3>
+  
+  <ul class="feature-list"><li>AppImage and Debian packages.</li>
+<li>RPM packages and Flatpak bundles, references, or repositories.</li>
+<li>Standalone binaries and scripts.</li></ul>
+</section><section class="guide-section">
+  <h3>Build and test</h3>
+  <p>PkgBox is a Go/GTK application. The repository README lists Go 1.18+, GTK3 development libraries, pkg-config, and gcc as requirements, with a test script for the project.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>No prebuilt release is listed. The README specifies Go 1.18 or newer, GTK3 development libraries, and a source build using `go build -o bin/pkgbox ./cmd/pkgbox`.</p>
+        <p class="command-label">Build and launch</p>
+        <pre class="command-block"><code>go build -o bin/pkgbox ./cmd/pkgbox
+./bin/pkgbox</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/pkgbox#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>

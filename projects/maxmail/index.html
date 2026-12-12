@@ -13,9 +13,12 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="../../index.html" aria-label="word-sys home">
-        <span class="brand-mark" aria-hidden="true">w</span>
-        <span class="brand-name">word-sys</span>
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../../index.html#projects">Projects</a>
@@ -61,9 +64,30 @@
         <ul class="feature-list"><li>The client targets BlackBerry OS 7 and uses a separate Node.js server component.</li>
 <li>Building the legacy client requires the documented Java ME and BlackBerry-era toolchain.</li></ul>
       </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Two-part architecture</h3>
+  
+  <ul class="feature-list"><li>The mobile client is a J2ME application for BlackBerry OS 7; a separate Node.js backend connects to mail services.</li>
+<li>Only devices that complete the pairing flow are authorized to access the private backend.</li>
+<li>The server uses IMAP connection pooling, short response caching, gzip, and compact JSON to reduce overhead.</li></ul>
+</section><section class="guide-section">
+  <h3>Setup requirements</h3>
+  <p>The backend requires Node.js (v14 or newer is recommended). The documented client toolchain is NetBeans IDE 7.3.1, Sun Java Wireless Toolkit 2.5.2, and Java JDK 8 Update 202.</p>
+  
+</section><section class="guide-section">
+  <h3>Pairing and device reset</h3>
+  <p>Pair a device during the server&#x27;s first-run setup and configure the server address in the client. The README documents how to reset paired-device state and troubleshoot time-sensitive authentication.</p>
+  
+</section>
+      </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>The release page has no attached client or server binaries. Follow the README to set up the Node.js backend and compile the J2ME client with the documented legacy tools.</p>
+        <p class="command-label">Install backend dependencies</p>
+        <pre class="command-block"><code>cd MaxMailServer
+npm install</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/maxmail#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>
