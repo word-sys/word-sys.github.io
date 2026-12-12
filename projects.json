@@ -23,6 +23,11 @@
         "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot5.png",
         "alt": "PDF Editor page for merging multiple documents",
         "caption": "Visual document merging"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot4.png",
+        "alt": "PDF Editor additional document editing workspace",
+        "caption": "Additional document editing view"
       }
     ],
     "name": "word-sys's PDF Editor",
@@ -405,6 +410,11 @@
         "src": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss3.png",
         "alt": "PULS DiskInfo additional storage information",
         "caption": "Storage information"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss4.png",
+        "alt": "PULS DiskInfo additional drive information",
+        "caption": "Additional drive information"
       }
     ],
     "name": "PULS DiskInfo",
@@ -479,6 +489,11 @@
         "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot2.png",
         "alt": "PULS system monitoring screen",
         "caption": "Live system monitoring"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot3.png",
+        "alt": "PULS additional terminal interface view",
+        "caption": "Additional system tools view"
       }
     ],
     "name": "PULS",
@@ -557,6 +572,11 @@
         "src": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss2.png",
         "alt": "PULS Kernel Manager configuration view",
         "caption": "Configuration"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss3.png",
+        "alt": "PULS Kernel Manager additional application view",
+        "caption": "Additional kernel manager view"
       }
     ],
     "name": "PULS Kernel/GRUB Manager",
@@ -714,13 +734,6 @@
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
     ],
-    "screenshots": [
-      {
-        "src": "https://raw.githubusercontent.com/word-sys/gprinter-linux-desktop/refs/heads/main/screenshots.png",
-        "alt": "GPrinter Linux Desktop application screenshot",
-        "caption": "GPrinter desktop application"
-      }
-    ],
     "name": "GPrinter Linux Desktop",
     "category": "Linux desktop",
     "language": "Python",
@@ -871,13 +884,6 @@
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
     ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/puls-g3.svg",
-    "screenshots": [
-      {
-        "src": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/screenshots/screenshot.png",
-        "alt": "PULS-G3 system monitor desktop interface",
-        "caption": "PULS-G3 desktop interface"
-      }
-    ],
     "name": "PULS-G3",
     "category": "Linux desktop",
     "language": "Rust",
