@@ -146,7 +146,12 @@ def render_project(project: dict[str, Any]) -> str:
         action_link("View source on GitHub", project["repo"], "button-primary"),
     ]
     if project.get("release"):
-        links.append(action_link("Releases & downloads", f'{project["repo"]}/releases'))
+        release_label = (
+            "Releases & downloads"
+            if project.get("releaseDownloads")
+            else "GitHub Releases"
+        )
+        links.append(action_link(release_label, f'{project["repo"]}/releases'))
     if project.get("flathub"):
         links.append(action_link(project["flathub"]["label"], project["flathub"]["url"]))
     if project.get("pypi"):

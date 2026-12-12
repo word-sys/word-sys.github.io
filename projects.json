@@ -16,6 +16,7 @@
     "gettingStarted": "The easiest install is the official Flathub package. GitHub Releases also provides Linux AppImage and Debian packages for x86_64 and ARM64. For source installation, follow the distribution-specific dependency steps in the project README.",
     "availability": "Officially available on Flathub. The latest GitHub release includes AppImage and .deb downloads for common Linux architectures.",
     "release": true,
+    "releaseDownloads": true,
     "flathub": {
       "label": "Get it on Flathub",
       "url": "https://flathub.org/apps/io.github.word_sys.word-sys-pdf-editor"
@@ -37,7 +38,8 @@
     ],
     "gettingStarted": "Download the archive for your operating system from GitHub Releases, unpack it, and launch the single executable. The README covers sample data, custom database paths, and building from source.",
     "availability": "Prebuilt archives are published for Linux, macOS, and Windows, including ARM builds.",
-    "release": true
+    "release": true,
+    "releaseDownloads": true
   },
   {
     "slug": "nanovec",
@@ -131,7 +133,8 @@
     ],
     "gettingStarted": "Download the Linux binary, archive, or Debian package from GitHub Releases. The README also documents building and installing with Meson.",
     "availability": "GitHub Releases currently include an x86_64 Linux binary, archives, and a Debian package.",
-    "release": true
+    "release": true,
+    "releaseDownloads": true
   },
   {
     "slug": "puls",
@@ -149,7 +152,8 @@
     ],
     "gettingStarted": "Download the static Linux archive or Debian package from GitHub Releases. The README includes install commands for x86_64 and ARM64 and instructions for building from source.",
     "availability": "Static Linux archives and Debian packages are published for x86_64 and ARM64.",
-    "release": true
+    "release": true,
+    "releaseDownloads": true
   },
   {
     "slug": "puls-kernel-mgr",
@@ -167,7 +171,8 @@
     ],
     "gettingStarted": "The recommended installation is the Debian package published in GitHub Releases. Read the project’s safety notes and create a system snapshot before changing kernels or boot configuration.",
     "availability": "GitHub Releases include an all-architecture Debian package and source archives.",
-    "release": true
+    "release": true,
+    "releaseDownloads": true
   },
   {
     "slug": "gobrush",
@@ -179,7 +184,7 @@
     "description": "GoBrush is a GTK4 and Libadwaita image annotation utility. It opens common image formats in a zoomable, pannable workspace and provides drawing, markup, and image-overlay tools.",
     "features": [
       "Open PNG, JPEG, and WebP images with transparency support.",
-      "Add freehand marks, text, highlights, shapes, and arrows.",
+      "Add freehand marks, text, highlights, shapes, and arrows (annotation tools are still in active development).",
       "Bring in image overlays by file, drag and drop, or paste.",
       "Navigate large images with trackpad gestures, zoom controls, and keyboard shortcuts."
     ],
@@ -275,7 +280,8 @@
     ],
     "gettingStarted": "Download the Linux executable or Debian package from GitHub Releases. The README includes instructions for building and installing from source.",
     "availability": "GitHub Releases include a Linux executable and a Debian package.",
-    "release": true
+    "release": true,
+    "releaseDownloads": true
   },
   {
     "slug": "youtodow",
