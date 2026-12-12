@@ -4,7 +4,7 @@ A small, static portfolio for word-sys projects. The site has no runtime depende
 
 ## Editing project information
 
-Project descriptions and links live in [`projects.json`](./projects.json). After changing the data, regenerate the home page and the individual project pages:
+Project descriptions, README-style detail sections, quick-start commands, and links live in [`projects.json`](./projects.json). After changing the data, regenerate the home page and the individual project pages:
 
 ```sh
 python3 build.py

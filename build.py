@@ -301,6 +301,11 @@ def load_projects() -> list[dict[str, Any]]:
         for field in ("name", "category", "language", "summary", "description", "features", "notes", "detailSections", "quickStart", "gettingStarted", "availability", "repo"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
+        if not project["quickStart"].get("label") or not project["quickStart"].get("command"):
+            raise ValueError(f"Project {slug!r} has an incomplete quick-start block")
+        for section in project["detailSections"]:
+            if not section.get("title") or not (section.get("paragraph") or section.get("items")):
+                raise ValueError(f"Project {slug!r} has an incomplete detail section")
     return projects
 
 
