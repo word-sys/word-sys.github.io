@@ -253,6 +253,7 @@
           "Composite in linear-light premultiplied color, with wide-gamut Display P3 and floating-point HDR paths.",
           "The core rasterizer is designed for bit-exact results across debug and release builds.",
           "PNG is supported by the crate; JPEG support can be enabled as an optional feature."
+        ]
       },
       {
         "title": "Runtime targets and features",
@@ -260,6 +261,7 @@
           "The library targets desktop, embedded, and WebAssembly consumers without requiring operating-system APIs.",
           "The core forbids unsafe code and is built without third-party Rust dependencies.",
           "A reusable frame arena and tile scratch buffers are designed to avoid steady-state allocations after warm-up."
+        ]
         ]
       }
     ],
