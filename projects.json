@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "word-sys-pdf-editor",
+    "name": "word-sys's PDF Editor",
+    "category": "Linux desktop",
+    "language": "Python",
+    "summary": "A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.",
+    "description": "A native desktop PDF editor for Pardus, Debian, and other Linux distributions. Edit text, images, and objects in existing PDFs, then continue with document organization, OCR, forms, and digital-signature workflows. The project won first place in the TEKNOFEST 2025 Pardus Development Competition.",
+    "features": [
+      "Edit text, images, and other objects directly in PDF documents.",
+      "Organize and merge documents with a multi-page editing workspace.",
+      "Work with forms, OCR, and cryptographic digital signatures.",
+      "Native GTK4 and Libadwaita desktop interface."
+    ],
+    "gettingStarted": "The easiest install is the official Flathub package. GitHub Releases also provides Linux AppImage and Debian packages for x86_64 and ARM64. For source installation, follow the distribution-specific dependency steps in the project README.",
+    "availability": "Officially available on Flathub. The latest GitHub release includes AppImage and .deb downloads for common Linux architectures.",
+    "release": true,
+    "flathub": {
+      "label": "Get it on Flathub",
+      "url": "https://flathub.org/apps/io.github.word_sys.word-sys-pdf-editor"
+    }
+  },
+  {
+    "slug": "kratel",
+    "name": "Kratel",
+    "category": "Business tools",
+    "language": "Go",
+    "summary": "An offline-first inventory ledger that runs as a single application and stores its data in a portable SQLite database.",
+    "description": "Kratel is designed for workshops and small warehouses that need stock tracking without a hosted service or a large ERP installation. Import an existing spreadsheet, scan items with a USB barcode scanner or a phone on the local network, and keep the ledger and database under your control.",
+    "features": [
+      "Append-only stock movement history with receiving, issuing, transfers, and adjustments.",
+      "Import Excel and CSV files, or paste tabular data directly.",
+      "Barcode workflows for USB scanners and mobile cameras over local Wi-Fi.",
+      "Portable SQLite storage, database backups, and undoable inventory actions."
+    ],
+    "gettingStarted": "Download the archive for your operating system from GitHub Releases, unpack it, and launch the single executable. The README covers sample data, custom database paths, and building from source.",
+    "availability": "Prebuilt archives are published for Linux, macOS, and Windows, including ARM builds.",
+    "release": true
+  },
+  {
+    "slug": "nanovec",
+    "name": "nanovec",
+    "category": "Developer tools",
+    "language": "C",
+    "summary": "A compact local vector database and similarity-search engine exposed through a C API.",
+    "description": "nanovec is a C library for storing vectors and searching them locally. Its public API supports vector insertion, metadata, statistics, and nearest-neighbour queries, with multiple index and quantization choices. The source includes flat, IVF, HNSW, and Vamana index implementations, plus SIMD code paths.",
+    "features": [
+      "Flat and approximate-nearest-neighbour indexes, including IVF and HNSW.",
+      "L2, cosine, dot-product, and Hamming distance metrics.",
+      "Scalar, binary, and product-quantization options.",
+      "C API, memory-mapped storage options, and x86 SIMD implementations."
+    ],
+    "gettingStarted": "nanovec currently has no published binary release. Build it from source with CMake; the repository includes CMake configuration, public headers, command-line tools, and C tests.",
+    "availability": "Source code only; no packaged release was listed when this portfolio was prepared.",
+    "release": false
+  },
+  {
+    "slug": "zerovg",
+    "name": "ZeroVG",
+    "category": "Graphics libraries",
+    "language": "Rust",
+    "summary": "A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.",
+    "description": "ZeroVG is a pure-Rust graphics engine built around a no_std + alloc core. It targets desktop, embedded, and WebAssembly use, and provides vector drawing, typography, geometry, and image-codec functionality without third-party Rust dependencies.",
+    "features": [
+      "Modern immutable drawing API and a Cairo-compatible stateful API.",
+      "Vector geometry, text rendering, and tiled rasterization.",
+      "PNG support with optional JPEG functionality.",
+      "Deterministic rendering and a no_std + alloc core."
+    ],
+    "gettingStarted": "The repository README documents Cargo integration, feature flags, and build/test commands. A GitHub release tag exists, but it does not currently include prebuilt binary assets.",
+    "availability": "Rust source and Cargo instructions are available on GitHub; no prebuilt release assets were listed.",
+    "release": true
+  },
+  {
+    "slug": "ffpix",
+    "name": "ffpix",
+    "category": "Graphics libraries",
+    "language": "Rust",
+    "summary": "A streaming image-processing engine with a Rust core, C ABI, WebAssembly module, and command-line interface.",
+    "description": "ffpix is a memory-conscious image-processing workspace written in stable Rust. It is designed to process image data on demand and expose the same core through a native Rust API, a C-compatible interface, WebAssembly, and a standalone CLI.",
+    "features": [
+      "No third-party Rust dependencies in the workspace.",
+      "Checked arithmetic and explicit resource budgets for untrusted image input.",
+      "Native Rust, C ABI, WebAssembly, and command-line entry points.",
+      "Unsafe code is restricted to FFI boundaries and SIMD hot loops."
+    ],
+    "gettingStarted": "There are no published binary releases at the moment. The repository contains a Cargo workspace and build/test guidance for compiling the Rust components from source.",
+    "availability": "Source code only; no published release downloads were found.",
+    "release": false
+  },
+  {
+    "slug": "anyconvert",
+    "name": "anyconvert",
+    "category": "Developer tools",
+    "language": "Python",
+    "summary": "A pure-Python document conversion engine for PDF and a broad range of office, web, and publishing formats.",
+    "description": "anyconvert parses PDF documents and converts their content into formats including DOCX, PPTX, ODT, HTML, Markdown, EPUB, RTF, Typst, LaTeX, SVG, and structured data formats. Its conversion modes support both reading flow and coordinate-faithful canvas output.",
+    "features": [
+      "Converts PDF content to office, web, publishing, and data formats.",
+      "Flow mode for readable, reflowed document content.",
+      "Canvas mode for preserving page positioning, artwork, and layout.",
+      "Installable from PyPI and designed to work without external conversion tools."
+    ],
+    "gettingStarted": "Install the published Python package with `pip install anyconvert`. The project README describes supported source/target combinations and command-line usage.",
+    "availability": "Published on PyPI. The GitHub Releases page is also available for project source and release notes.",
+    "release": true,
+    "pypi": {
+      "label": "Install from PyPI",
+      "url": "https://pypi.org/project/anyconvert/"
+    }
+  },
+  {
+    "slug": "puls-diskinfo",
+    "name": "PULS DiskInfo",
+    "category": "System tools",
+    "language": "C",
+    "summary": "A Linux desktop application for drive health, S.M.A.R.T. attributes, temperatures, and storage benchmarks.",
+    "description": "PULS DiskInfo brings detailed storage monitoring to Linux with a GTK4 interface. It can monitor multiple kinds of drives, display S.M.A.R.T. health information, and inspect device topology and connection details.",
+    "features": [
+      "Monitor NVMe, SATA, USB, and other attached storage devices.",
+      "Show S.M.A.R.T. health indicators, drive attributes, and temperature.",
+      "Detect drive hotplug events and display hardware topology.",
+      "Includes storage benchmarking and Linux packaging options."
+    ],
+    "gettingStarted": "Download the Linux binary, archive, or Debian package from GitHub Releases. The README also documents building and installing with Meson.",
+    "availability": "GitHub Releases currently include an x86_64 Linux binary, archives, and a Debian package.",
+    "release": true
+  },
+  {
+    "slug": "puls",
+    "name": "PULS",
+    "category": "System tools",
+    "language": "Rust",
+    "summary": "A terminal-based Linux system monitor and administration toolkit in a compact, dependency-free binary.",
+    "description": "PULS combines Linux hardware and resource telemetry with administration tools in a custom terminal interface. It covers processes, services, logs, boot configuration, containers, and system settings from one application.",
+    "features": [
+      "Live CPU, memory, hardware, pressure-stall, and storage telemetry.",
+      "Inspect process trees, systemd services, and structured journal logs.",
+      "Manage Docker and Podman containers and record/replay telemetry.",
+      "Review GRUB, systemd-boot, and kernel sysctl settings."
+    ],
+    "gettingStarted": "Download the static Linux archive or Debian package from GitHub Releases. The README includes install commands for x86_64 and ARM64 and instructions for building from source.",
+    "availability": "Static Linux archives and Debian packages are published for x86_64 and ARM64.",
+    "release": true
+  },
+  {
+    "slug": "puls-kernel-mgr",
+    "name": "PULS Kernel/GRUB Manager",
+    "category": "System tools",
+    "language": "Python",
+    "summary": "A Linux utility for managing kernels, GRUB, snapshots, and Secure Boot workflows.",
+    "description": "PULS Kernel/GRUB Manager helps Linux users fetch, build, install, and remove kernels while keeping package management and system recovery in view. It supports mainline and Linux-Zen kernels, kernel packages, and bootloader configuration.",
+    "features": [
+      "Fetch and build mainline or Linux-Zen kernels as Debian packages.",
+      "Install prebuilt kernel packages with checksum verification.",
+      "Manage GRUB entries and remove installed kernel packages cleanly.",
+      "Works with system snapshots and Secure Boot workflows."
+    ],
+    "gettingStarted": "The recommended installation is the Debian package published in GitHub Releases. Read the project’s safety notes and create a system snapshot before changing kernels or boot configuration.",
+    "availability": "GitHub Releases include an all-architecture Debian package and source archives.",
+    "release": true
+  },
+  {
+    "slug": "gobrush",
+    "name": "GoBrush",
+    "category": "Linux desktop",
+    "language": "Python",
+    "summary": "A lightweight Linux desktop tool for annotating images and marking up screenshots.",
+    "description": "GoBrush is a GTK4 and Libadwaita image annotation utility. It opens common image formats in a zoomable, pannable workspace and provides drawing, markup, and image-overlay tools.",
+    "features": [
+      "Open PNG, JPEG, and WebP images with transparency support.",
+      "Add freehand marks, text, highlights, shapes, and arrows.",
+      "Bring in image overlays by file, drag and drop, or paste.",
+      "Navigate large images with trackpad gestures, zoom controls, and keyboard shortcuts."
+    ],
+    "gettingStarted": "GoBrush does not currently publish packaged releases. Follow its README to install the GTK4/Libadwaita system dependencies, install the Python package in editable mode, and run the app.",
+    "availability": "Source code and setup instructions are available on GitHub; no packaged release was listed.",
+    "release": false
+  },
+  {
+    "slug": "pkgbox",
+    "name": "PkgBox",
+    "category": "Linux desktop",
+    "language": "Go",
+    "summary": "A drag-and-drop Linux application installer for inspecting and managing different package formats.",
+    "description": "PkgBox provides a graphical way to inspect, install, and manage applications across Linux packaging formats. It is intended to make handling downloaded application packages more approachable.",
+    "features": [
+      "Recognizes AppImage and Debian packages.",
+      "Supports RPM, Flatpak files/repositories, binaries, and scripts.",
+      "Uses a drag-and-drop workflow to inspect and manage packages.",
+      "Built with Go and GTK."
+    ],
+    "gettingStarted": "No prebuilt release is listed. The README specifies Go 1.18 or newer, GTK3 development libraries, and a source build using `go build -o bin/pkgbox ./cmd/pkgbox`.",
+    "availability": "Source code only; build requirements and command are documented in the repository README.",
+    "release": false
+  },
+  {
+    "slug": "gprinter-linux-desktop",
+    "name": "GPrinter Linux Desktop",
+    "category": "Linux desktop",
+    "language": "Python",
+    "summary": "A GTK desktop printing application for supported GPrinter devices on Linux.",
+    "description": "This project is a small Linux desktop application for GPrinter devices. Its README provides a screenshot, lists the GTK and Python dependencies, and documents launching the application from its source directory.",
+    "features": [
+      "Linux desktop interface built with GTK3.",
+      "Uses Python libraries for image handling and PDF drawing.",
+      "Designed for supported GPrinter devices.",
+      "Run directly from source with `python3 main.py`."
+    ],
+    "gettingStarted": "No packaged release is listed. Install the GTK/Python dependencies described in the README, then run `python3 main.py` from a local checkout.",
+    "availability": "Source code only; the repository README contains the dependency list and launch command.",
+    "release": false
+  },
+  {
+    "slug": "maxmail",
+    "name": "MaxMail",
+    "category": "Legacy & mobile",
+    "language": "Java / JavaScript",
+    "summary": "An email client for BlackBerry OS 7, paired with a private Node.js backend.",
+    "description": "MaxMail pairs a J2ME email client with a private server so that only paired devices can access the backend. The project focuses on making the client/server exchange practical on older BlackBerry hardware.",
+    "features": [
+      "Device pairing authentication using SHA-256.",
+      "IMAP connection pooling and short-lived response caching.",
+      "Gzip compression and compact JSON responses.",
+      "Separate setup guidance for the backend and BlackBerry client."
+    ],
+    "gettingStarted": "The release page has no attached client or server binaries. Follow the README to set up the Node.js backend and compile the J2ME client with the documented legacy tools.",
+    "availability": "A source release is listed, but no downloadable binary assets were attached.",
+    "release": true
+  },
+  {
+    "slug": "netmonsec",
+    "name": "NetMonSec",
+    "category": "Network tools",
+    "language": "C++",
+    "summary": "A network-monitoring platform with packet analysis, per-device visibility, a REST API, and a web dashboard.",
+    "description": "NetMonSec is a C++17 network monitoring system that captures and analyzes traffic and presents network activity through a React dashboard and REST API. Its documented discovery features rely on passive network protocols rather than active scanning.",
+    "features": [
+      "Capture across multiple network interfaces.",
+      "Passive device discovery through ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP.",
+      "Layer 2–7 packet decoding and per-device connection visibility.",
+      "REST API and React-based monitoring dashboard."
+    ],
+    "gettingStarted": "No prebuilt release is listed. The README describes CMake build options and required development libraries for compiling the C++ service and web dashboard.",
+    "availability": "Source code and build instructions are available on GitHub; no packaged release was found.",
+    "release": false
+  },
+  {
+    "slug": "puls-g3",
+    "name": "PULS-G3",
+    "category": "Linux desktop",
+    "language": "Rust",
+    "summary": "A GTK3 graphical edition of PULS for Linux system monitoring and administration.",
+    "description": "PULS-G3 brings the PULS system-monitoring and management toolkit to a Linux desktop interface. Its tabs cover resource monitoring alongside services, boot configuration, and system logs.",
+    "features": [
+      "Monitor CPU, memory, network, and other system resources.",
+      "Manage system services and inspect logs from the desktop.",
+      "Review boot and system configuration.",
+      "GTK3 interface with a dark, terminal-inspired appearance."
+    ],
+    "gettingStarted": "Download the Linux executable or Debian package from GitHub Releases. The README includes instructions for building and installing from source.",
+    "availability": "GitHub Releases include a Linux executable and a Debian package.",
+    "release": true
+  },
+  {
+    "slug": "youtodow",
+    "name": "youtodow",
+    "category": "Media tools",
+    "language": "Python",
+    "summary": "A small PyQt6 desktop utility for choosing video or audio formats and download quality.",
+    "description": "youtodow is a desktop interface for fetching video information and selecting an output format and destination. The source offers MP4 video and audio-only options, quality selection, a download progress bar, and a folder picker.",
+    "features": [
+      "Fetch video details from a URL before downloading.",
+      "Choose MP4 video or an audio-only output.",
+      "Select from available video/audio quality options.",
+      "Choose an output folder and follow progress in the app."
+    ],
+    "gettingStarted": "There are no packaged releases. The repository contains a Python application and a requirements file; install its dependencies and run `python3 main.py`. Use it only for media you have permission to download.",
+    "availability": "Source code only; no prebuilt release was found.",
+    "release": false
+  }
+]
