@@ -169,7 +169,7 @@
       "Manage GRUB entries and remove installed kernel packages cleanly.",
       "Works with system snapshots and Secure Boot workflows."
     ],
-    "gettingStarted": "The recommended installation is the Debian package published in GitHub Releases. Read the project’s safety notes and create a system snapshot before changing kernels or boot configuration.",
+    "gettingStarted": "The recommended installation is the Debian package published in GitHub Releases. Read the project's safety notes and create a system snapshot before changing kernels or boot configuration.",
     "availability": "GitHub Releases include an all-architecture Debian package and source archives.",
     "release": true,
     "releaseDownloads": true
@@ -257,7 +257,7 @@
     "features": [
       "Capture across multiple network interfaces.",
       "Passive device discovery through ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP.",
-      "Layer 2–7 packet decoding and per-device connection visibility.",
+      "Layer 2-7 packet decoding and per-device connection visibility.",
       "REST API and React-based monitoring dashboard."
     ],
     "gettingStarted": "No prebuilt release is listed. The README describes CMake build options and required development libraries for compiling the C++ service and web dashboard.",

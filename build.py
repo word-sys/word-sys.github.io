@@ -68,7 +68,7 @@ def page(title: str, description: str, body: str, stylesheet: str, script: str =
   {body}
   <footer class="site-footer">
     <div class="page-width footer-inner">
-      <span>© word-sys</span>
+      <span>(c) word-sys</span>
       <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
     </div>
   </footer>
@@ -91,7 +91,7 @@ def render_card(project: dict[str, Any]) -> str:
   <p>{escape(project["summary"])}</p>
   {badges(project)}
   <div class="card-links">
-    <a href="{project_link(project)}">Project details <span aria-hidden="true">→</span></a>
+    <a href="{project_link(project)}">Project details <span aria-hidden="true">&gt;</span></a>
     <a href="{escape(source_url)}" target="_blank" rel="noopener noreferrer">{source_label}</a>
   </div>
 </article>"""
@@ -110,7 +110,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
     <aside class="intro-note">
       <span class="note-label">Project index</span>
       <strong>{len(projects)} projects</strong>
-      <span>Open source · Built with care</span>
+      <span>Open source | Built with care</span>
     </aside>
   </section>
 
@@ -133,7 +133,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
   </section>
 </main>"""
     return page(
-        "word-sys — Projects",
+        "word-sys - Projects",
         "A portfolio of software projects by word-sys, with individual project pages, source links, and available downloads.",
         body,
         "assets/site.css",
@@ -204,10 +204,10 @@ def render_project(project: dict[str, Any]) -> str:
       </section>
     </aside>
   </div>
-  <p class="back-link"><a href="../../index.html#projects">← Back to all projects</a></p>
+  <p class="back-link"><a href="../../index.html#projects">Back to all projects</a></p>
 </main>"""
     return page(
-        f'{project["name"]} — word-sys',
+        f'{project["name"]} - word-sys',
         project["summary"],
         body,
         "../../assets/site.css",
