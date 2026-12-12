@@ -78,6 +78,12 @@
 <li>Flow mode reconstructs semantic content such as headings, lists, tables, and paragraphs for reflowable documents.</li>
 <li>The Python API exposes the conversion modes as well as a command-line interface.</li></ul>
 </section><section class="guide-section">
+  <h3>CLI examples</h3>
+  
+  <ul class="feature-list"><li>Export a visually positioned Word document with `anyconvert input.pdf -f docx -m canvas -o output.docx`.</li>
+<li>Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or select one table with `--table-index`.</li>
+<li>Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`; export a structured JSON AST with `-f json`.</li></ul>
+</section><section class="guide-section">
   <h3>Known format limitations</h3>
   <p>The README currently notes that portrait PDF pages exported to ODP or PPTX use a widescreen slide size. Check the README for the latest format-specific limitations.</p>
   
@@ -104,6 +110,14 @@ anyconvert --help</code></pre>
           <div><dt>Primary language</dt><dd>Python</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/anyconvert" target="_blank" rel="noopener noreferrer">word-sys/anyconvert</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

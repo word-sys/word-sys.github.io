@@ -100,7 +100,13 @@
 <li>Browse system and user systemd units, scheduled timers, boot timing, and structured journal logs.</li></ul>
 </section><section class="guide-section">
   <h3>System configuration and diagnostics</h3>
-  <p>PULS includes views for GRUB and systemd-boot settings, selected live sysctl values, telemetry snapshots, and record/replay of JSONL telemetry sessions. The README documents keyboard navigation, languages, and themes.</p>
+  
+  <ul class="feature-list"><li>Switch between GRUB, systemd-boot, kernel command-line, and selected live /proc/sys settings.</li>
+<li>Export a headless JSON or Markdown diagnostic snapshot, or record and replay JSONL telemetry sessions.</li>
+<li>The terminal interface includes multiple languages and themes, mouse input, and keyboard navigation.</li></ul>
+</section><section class="guide-section">
+  <h3>Linux integration</h3>
+  <p>PULS reads Linux /proc and /sys telemetry directly and includes its own terminal renderer. Optional hardware and container readings depend on available kernel interfaces, device drivers, and local container sockets.</p>
   
 </section>
       </section>
@@ -124,6 +130,14 @@
           <div><dt>Primary language</dt><dd>Rust</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/puls" target="_blank" rel="noopener noreferrer">word-sys/puls</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

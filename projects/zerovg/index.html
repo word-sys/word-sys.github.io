@@ -74,12 +74,16 @@
 <li>Geometry, path flattening, tile binning, and analytic rasterization are implemented in Rust.</li></ul>
 </section><section class="guide-section">
   <h3>Color and output</h3>
-  <p>The engine supports linear-light compositing, wide-gamut and HDR color paths, deterministic raster output, and PNG support with JPEG available through an opt-in feature.</p>
   
+  <ul class="feature-list"><li>Composite in linear-light premultiplied color, with wide-gamut Display P3 and floating-point HDR paths.</li>
+<li>The core rasterizer is designed for bit-exact results across debug and release builds.</li>
+<li>PNG is supported by the crate; JPEG support can be enabled as an optional feature.</li></ul>
 </section><section class="guide-section">
   <h3>Runtime targets and features</h3>
-  <p>ZeroVG&#x27;s core uses no_std plus alloc and has no external crate dependencies. Feature flags let a consumer build a minimal core or enable additional codecs.</p>
   
+  <ul class="feature-list"><li>The library targets desktop, embedded, and WebAssembly consumers without requiring operating-system APIs.</li>
+<li>The core forbids unsafe code and is built without third-party Rust dependencies.</li>
+<li>A reusable frame arena and tile scratch buffers are designed to avoid steady-state allocations after warm-up.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -103,6 +107,14 @@ cargo test --no-default-features</code></pre>
           <div><dt>Primary language</dt><dd>Rust</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/zerovg" target="_blank" rel="noopener noreferrer">word-sys/zerovg</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

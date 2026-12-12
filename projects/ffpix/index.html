@@ -70,15 +70,18 @@
   
   <ul class="feature-list"><li>Dimensions, strides, offsets, and buffer calculations use checked arithmetic and return explicit error codes.</li>
 <li>A resource budget is applied to image dimensions, memory, frame counts, metadata, recursion, and decompression ratios.</li>
-<li>The project aims to return errors rather than panic when processing untrusted input.</li></ul>
+<li>The project aims to return errors rather than panic when processing untrusted input.</li>
+<li>Unsafe code is confined to foreign-function boundaries and runtime-dispatched SIMD paths backed by scalar references.</li></ul>
 </section><section class="guide-section">
   <h3>Processing and integrations</h3>
   <p>ffpix is a demand-driven streaming image engine. Its workspace includes a native Rust library, C-compatible API, WebAssembly module, and standalone command-line program; unsafe code is kept at FFI and SIMD boundaries.</p>
   
 </section><section class="guide-section">
   <h3>Build and verification</h3>
-  <p>The repository is a Rust workspace with tests and Clippy checks for the complete set of crates.</p>
   
+  <ul class="feature-list"><li>The workspace uses Rust&#x27;s standard library and has no third-party crate dependencies.</li>
+<li>Run the workspace test suite and Clippy with warnings treated as errors.</li>
+<li>The project targets cross-platform computation and does not depend on windowing or system graphics libraries.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -101,6 +104,14 @@
           <div><dt>Primary language</dt><dd>Rust</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/ffpix" target="_blank" rel="noopener noreferrer">word-sys/ffpix</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

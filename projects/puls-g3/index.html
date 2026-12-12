@@ -88,8 +88,10 @@
 <li>The application creates a timestamped backup before applying GRUB configuration changes.</li></ul>
 </section><section class="guide-section">
   <h3>Dependencies</h3>
-  <p>Building from source requires Rust plus GTK3 development libraries and pkg-config. The README lists packages for Debian/Ubuntu, Arch, and Fedora.</p>
   
+  <ul class="feature-list"><li>Building requires Rust, GTK3 development libraries, pkg-config, and a C build toolchain.</li>
+<li>The README provides package names for Debian/Ubuntu, Arch, and Fedora.</li>
+<li>Runtime integrations use systemctl and journalctl; service changes use pkexec when running without elevated privileges.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -112,6 +114,14 @@
           <div><dt>Primary language</dt><dd>Rust</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/puls-g3" target="_blank" rel="noopener noreferrer">word-sys/puls-g3</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

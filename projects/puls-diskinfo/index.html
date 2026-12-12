@@ -94,12 +94,16 @@
 <li>Read drive temperatures from Linux hardware-monitoring interfaces.</li></ul>
 </section><section class="guide-section">
   <h3>Hardware topology</h3>
-  <p>The interface distinguishes NVMe controllers from namespaces and reports physical form factors, PCIe link details, USB speeds, and storage relationships such as software RAID and ZFS.</p>
   
+  <ul class="feature-list"><li>Distinguish an NVMe controller (for example, /dev/nvme0) from its namespaces (such as /dev/nvme0n1).</li>
+<li>Inspect physical form factors, PCIe link speed and width, and USB connection speed.</li>
+<li>Map software RAID, ZFS pools, LVM, and encrypted device-mapper layers back to their physical drives.</li></ul>
 </section><section class="guide-section">
   <h3>Graphical and headless modes</h3>
-  <p>Use the GTK4 desktop window for interactive monitoring, or run a headless scan and request JSON output for scripts and automation.</p>
   
+  <ul class="feature-list"><li>Run `puls-diskinfo` for the GTK4 desktop interface, `--headless` for a terminal scan, or `--json` for machine-readable output.</li>
+<li>Use `--mock-disk` to preview and test storage views with simulated devices.</li>
+<li>The Meson project includes tests for SMART JSON parsing and helper/policy validation.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -122,6 +126,14 @@
           <div><dt>Primary language</dt><dd>C</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/puls-diskinfo" target="_blank" rel="noopener noreferrer">word-sys/puls-diskinfo</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

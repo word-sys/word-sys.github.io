@@ -77,8 +77,10 @@
   
 </section><section class="guide-section">
   <h3>Building from source</h3>
-  <p>CMake options control tests, CLI and benchmark tools, and x86 AVX2/AVX-512 kernels. The repository includes public headers and C test programs.</p>
   
+  <ul class="feature-list"><li>Build shared and static libraries with CMake; headers are installed for consumers of the C API.</li>
+<li>Enable or disable the bundled test suite and CLI/benchmark tools through CMake options.</li>
+<li>AVX2 and AVX-512 kernels are optional on x86_64; the codebase also contains portable fallback and ARM NEON implementations.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -102,6 +104,14 @@ cmake --build build</code></pre>
           <div><dt>Primary language</dt><dd>C</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/nanovec" target="_blank" rel="noopener noreferrer">word-sys/nanovec</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

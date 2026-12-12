@@ -77,8 +77,10 @@
   
 </section><section class="guide-section">
   <h3>Local operation</h3>
-  <p>NetMonSec is designed to run on the monitored network with its dashboard and API available locally. Packet capture requires appropriate interface permissions; consult the upstream setup guide for the recommended configuration.</p>
   
+  <ul class="feature-list"><li>The README documents a local dashboard at http://localhost:8080 and JSON endpoints for statistics, discovered devices, and flows.</li>
+<li>Select a capture interface with -i or list available interfaces with --list.</li>
+<li>Capture needs raw-packet permissions; the README demonstrates granting the built binary network-capture capabilities instead of running the whole program as root.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -102,6 +104,14 @@ cmake --build build</code></pre>
           <div><dt>Primary language</dt><dd>C++</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/netmonsec" target="_blank" rel="noopener noreferrer">word-sys/netmonsec</a></dd></div>
         </dl>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>
