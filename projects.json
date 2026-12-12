@@ -262,7 +262,6 @@
           "The core forbids unsafe code and is built without third-party Rust dependencies.",
           "A reusable frame arena and tile scratch buffers are designed to avoid steady-state allocations after warm-up."
         ]
-        ]
       }
     ],
     "quickStart": {
