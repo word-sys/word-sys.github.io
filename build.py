@@ -103,6 +103,7 @@ def render_card(project: dict[str, Any]) -> str:
   {badges(project)}
   <div class="card-links">
     <a href="{project_link(project)}">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="{project_link(project)}#contributors">{len(project["contributors"])} { "contributor" if len(project["contributors"]) == 1 else "contributors" }</a>
     <a href="{escape(source_url)}" target="_blank" rel="noopener noreferrer">{source_label}</a>
   </div>
 </article>"""
@@ -284,10 +285,10 @@ def render_project(project: dict[str, Any]) -> str:
           <div><dt>Repository</dt><dd><a href="{escape(project["repo"])}" target="_blank" rel="noopener noreferrer">word-sys/{escape(project["repo"].rstrip("/").split("/")[-1])}</a></dd></div>
         </dl>
       </section>
-      <section class="sidebar-panel" aria-labelledby="contributors-title">
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
         <h2 id="contributors-title">Contributors <span class="contributor-count">{len(project["contributors"])}</span></h2>
         <div class="contributor-list">{contributor_items}</div>
-        <p class="contributor-source">Listed by GitHub for this repository.</p>
+        <p class="contributor-source">Contributor list from GitHub.</p>
       </section>
     </aside>
   </div>

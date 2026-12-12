@@ -453,8 +453,7 @@
     "slug": "puls",
     "repo": "https://github.com/word-sys/puls",
     "contributors": [
-      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"},
-      {"login": "dependabot[bot]", "url": "https://github.com/apps/dependabot", "avatar": "https://avatars.githubusercontent.com/in/29110?v=4"}
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
     ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/puls_icon.svg",
     "screenshots": [

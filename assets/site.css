@@ -439,6 +439,15 @@ h1 {
   font-weight: 700;
 }
 
+.contributor-card-link {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.contributor-card-link:hover {
+  color: var(--accent-link);
+}
+
 .no-results {
   padding: 20px;
   border: 1px solid var(--border);
