@@ -27,10 +27,14 @@
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>MaxMail</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      
+      <div>
       <p class="eyebrow">Legacy &amp; mobile</p>
       <h1>MaxMail</h1>
       <div class="badges"><span class="badge">Legacy &amp; mobile</span><span class="badge badge-muted">Java / JavaScript</span></div>
+      
+      </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/maxmail" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
 <a class="button" href="https://github.com/word-sys/maxmail/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></div>
@@ -43,12 +47,18 @@
         <h2 id="overview-title">Overview</h2>
         <p>MaxMail pairs a J2ME email client with a private server so that only paired devices can access the backend. The project focuses on making the client/server exchange practical on older BlackBerry hardware.</p>
       </section>
+      
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Device pairing authentication using SHA-256.</li>
 <li>IMAP connection pooling and short-lived response caching.</li>
 <li>Gzip compression and compact JSON responses.</li>
 <li>Separate setup guidance for the backend and BlackBerry client.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>The client targets BlackBerry OS 7 and uses a separate Node.js server component.</li>
+<li>Building the legacy client requires the documented Java ME and BlackBerry-era toolchain.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>

@@ -27,10 +27,14 @@
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>PULS DiskInfo</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      <img class="project-icon" src="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/pulsd_icon.svg" alt="" width="68" height="68">
+      <div>
       <p class="eyebrow">System tools</p>
       <h1>PULS DiskInfo</h1>
       <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">C</span></div>
+      
+      </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/puls-diskinfo" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
 <a class="button" href="https://github.com/word-sys/puls-diskinfo/releases" target="_blank" rel="noopener noreferrer">Releases &amp; downloads</a></div>
@@ -43,12 +47,38 @@
         <h2 id="overview-title">Overview</h2>
         <p>PULS DiskInfo brings detailed storage monitoring to Linux with a GTK4 interface. It can monitor multiple kinds of drives, display S.M.A.R.T. health information, and inspect device topology and connection details.</p>
       </section>
+      <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <div class="screenshot-gallery"><figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss1.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss1.png" alt="PULS DiskInfo drive monitoring window" loading="lazy">
+  </a>
+  <figcaption>Drive health overview</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss2.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss2.png" alt="PULS DiskInfo storage device details" loading="lazy">
+  </a>
+  <figcaption>Drive details</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss3.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss3.png" alt="PULS DiskInfo additional storage information" loading="lazy">
+  </a>
+  <figcaption>Storage information</figcaption>
+</figure></div>
+      </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Monitor NVMe, SATA, USB, and other attached storage devices.</li>
 <li>Show S.M.A.R.T. health indicators, drive attributes, and temperature.</li>
 <li>Detect drive hotplug events and display hardware topology.</li>
 <li>Includes storage benchmarking and Linux packaging options.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>Built in C with GTK4; the project documents Meson packaging and installation.</li>
+<li>Some drive-health operations depend on Linux device access and installed system utilities; consult the README for setup details.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>

@@ -27,10 +27,14 @@
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>NetMonSec</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      
+      <div>
       <p class="eyebrow">Network tools</p>
       <h1>NetMonSec</h1>
       <div class="badges"><span class="badge">Network tools</span><span class="badge badge-muted">C++</span></div>
+      
+      </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/netmonsec" target="_blank" rel="noopener noreferrer">View source on GitHub</a></div>
   </header>
@@ -42,12 +46,18 @@
         <h2 id="overview-title">Overview</h2>
         <p>NetMonSec is a C++17 network monitoring system that captures and analyzes traffic and presents network activity through a React dashboard and REST API. Its documented discovery features rely on passive network protocols rather than active scanning.</p>
       </section>
+      
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Capture across multiple network interfaces.</li>
 <li>Passive device discovery through ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP.</li>
 <li>Layer 2-7 packet decoding and per-device connection visibility.</li>
 <li>REST API and React-based monitoring dashboard.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>This is a local network monitoring and packet-analysis application, not a cloud-hosted service.</li>
+<li>Building from source requires C++ development dependencies; the README documents CMake options for optional components.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>

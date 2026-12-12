@@ -27,10 +27,14 @@
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>PkgBox</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      
+      <div>
       <p class="eyebrow">Linux desktop</p>
       <h1>PkgBox</h1>
       <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Go</span></div>
+      
+      </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/pkgbox" target="_blank" rel="noopener noreferrer">View source on GitHub</a></div>
   </header>
@@ -42,12 +46,18 @@
         <h2 id="overview-title">Overview</h2>
         <p>PkgBox provides a graphical way to inspect, install, and manage applications across Linux packaging formats. It is intended to make handling downloaded application packages more approachable.</p>
       </section>
+      
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Recognizes AppImage and Debian packages.</li>
 <li>Supports RPM, Flatpak files/repositories, binaries, and scripts.</li>
 <li>Uses a drag-and-drop workflow to inspect and manage packages.</li>
 <li>Built with Go and GTK.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>The README lists Go 1.18 or newer, GTK3 development files, pkg-config, and a C compiler as build requirements.</li>
+<li>The documented source build creates a local executable; no packaged release is currently listed.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>

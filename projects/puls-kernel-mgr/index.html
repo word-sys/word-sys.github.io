@@ -27,10 +27,14 @@
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>PULS Kernel/GRUB Manager</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      <img class="project-icon" src="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/puls-k_icon.svg" alt="" width="68" height="68">
+      <div>
       <p class="eyebrow">System tools</p>
       <h1>PULS Kernel/GRUB Manager</h1>
       <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Python</span></div>
+      
+      </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/puls-kernel-mgr" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
 <a class="button" href="https://github.com/word-sys/puls-kernel-mgr/releases" target="_blank" rel="noopener noreferrer">Releases &amp; downloads</a></div>
@@ -43,12 +47,38 @@
         <h2 id="overview-title">Overview</h2>
         <p>PULS Kernel/GRUB Manager helps Linux users fetch, build, install, and remove kernels while keeping package management and system recovery in view. It supports mainline and Linux-Zen kernels, kernel packages, and bootloader configuration.</p>
       </section>
+      <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <div class="screenshot-gallery"><figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss0.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss0.png" alt="PULS Kernel Manager main window" loading="lazy">
+  </a>
+  <figcaption>Kernel manager</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss1.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss1.png" alt="PULS Kernel Manager kernel selection" loading="lazy">
+  </a>
+  <figcaption>Kernel selection</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss2.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss2.png" alt="PULS Kernel Manager configuration view" loading="lazy">
+  </a>
+  <figcaption>Configuration</figcaption>
+</figure></div>
+      </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Fetch and build mainline or Linux-Zen kernels as Debian packages.</li>
 <li>Install prebuilt kernel packages with checksum verification.</li>
 <li>Manage GRUB entries and remove installed kernel packages cleanly.</li>
 <li>Works with system snapshots and Secure Boot workflows.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>Kernel builds and bootloader changes can affect whether a system starts; follow the README&#x27;s safety guidance before using these tools.</li>
+<li>The published Debian package is marked for all architectures.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>

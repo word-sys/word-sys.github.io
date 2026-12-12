@@ -27,10 +27,14 @@
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>ZeroVG</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      
+      <div>
       <p class="eyebrow">Graphics libraries</p>
       <h1>ZeroVG</h1>
       <div class="badges"><span class="badge">Graphics libraries</span><span class="badge badge-muted">Rust</span></div>
+      
+      </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/zerovg" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
 <a class="button" href="https://github.com/word-sys/zerovg/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></div>
@@ -43,12 +47,18 @@
         <h2 id="overview-title">Overview</h2>
         <p>ZeroVG is a pure-Rust graphics engine built around a no_std + alloc core. It targets desktop, embedded, and WebAssembly use, and provides vector drawing, typography, geometry, and image-codec functionality without third-party Rust dependencies.</p>
       </section>
+      
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Modern immutable drawing API and a Cairo-compatible stateful API.</li>
 <li>Vector geometry, text rendering, and tiled rasterization.</li>
 <li>PNG support with optional JPEG functionality.</li>
 <li>Deterministic rendering and a no_std + alloc core.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>The core is written in safe Rust and is designed to work without operating-system services.</li>
+<li>Cargo feature flags allow consumers to select optional codec support.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
