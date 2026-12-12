@@ -1,6 +1,7 @@
 [
   {
     "slug": "word-sys-pdf-editor",
+    "repo": "https://github.com/word-sys/word-sys-pdf-editor",
     "name": "word-sys's PDF Editor",
     "category": "Linux desktop",
     "language": "Python",
@@ -22,6 +23,7 @@
   },
   {
     "slug": "kratel",
+    "repo": "https://github.com/word-sys/kratel",
     "name": "Kratel",
     "category": "Business tools",
     "language": "Go",
@@ -39,6 +41,7 @@
   },
   {
     "slug": "nanovec",
+    "repo": "https://github.com/word-sys/nanovec",
     "name": "nanovec",
     "category": "Developer tools",
     "language": "C",
@@ -56,6 +59,7 @@
   },
   {
     "slug": "zerovg",
+    "repo": "https://github.com/word-sys/zerovg",
     "name": "ZeroVG",
     "category": "Graphics libraries",
     "language": "Rust",
@@ -73,6 +77,7 @@
   },
   {
     "slug": "ffpix",
+    "repo": "https://github.com/word-sys/ffpix",
     "name": "ffpix",
     "category": "Graphics libraries",
     "language": "Rust",
@@ -90,6 +95,7 @@
   },
   {
     "slug": "anyconvert",
+    "repo": "https://github.com/word-sys/anyconvert",
     "name": "anyconvert",
     "category": "Developer tools",
     "language": "Python",
@@ -111,6 +117,7 @@
   },
   {
     "slug": "puls-diskinfo",
+    "repo": "https://github.com/word-sys/puls-diskinfo",
     "name": "PULS DiskInfo",
     "category": "System tools",
     "language": "C",
@@ -128,6 +135,7 @@
   },
   {
     "slug": "puls",
+    "repo": "https://github.com/word-sys/puls",
     "name": "PULS",
     "category": "System tools",
     "language": "Rust",
@@ -145,6 +153,7 @@
   },
   {
     "slug": "puls-kernel-mgr",
+    "repo": "https://github.com/word-sys/puls-kernel-mgr",
     "name": "PULS Kernel/GRUB Manager",
     "category": "System tools",
     "language": "Python",
@@ -162,6 +171,7 @@
   },
   {
     "slug": "gobrush",
+    "repo": "https://github.com/word-sys/GoBrush",
     "name": "GoBrush",
     "category": "Linux desktop",
     "language": "Python",
@@ -179,6 +189,7 @@
   },
   {
     "slug": "pkgbox",
+    "repo": "https://github.com/word-sys/pkgbox",
     "name": "PkgBox",
     "category": "Linux desktop",
     "language": "Go",
@@ -196,6 +207,7 @@
   },
   {
     "slug": "gprinter-linux-desktop",
+    "repo": "https://github.com/word-sys/gprinter-linux-desktop",
     "name": "GPrinter Linux Desktop",
     "category": "Linux desktop",
     "language": "Python",
@@ -213,6 +225,7 @@
   },
   {
     "slug": "maxmail",
+    "repo": "https://github.com/word-sys/maxmail",
     "name": "MaxMail",
     "category": "Legacy & mobile",
     "language": "Java / JavaScript",
@@ -230,6 +243,7 @@
   },
   {
     "slug": "netmonsec",
+    "repo": "https://github.com/word-sys/netmonsec",
     "name": "NetMonSec",
     "category": "Network tools",
     "language": "C++",
@@ -247,6 +261,7 @@
   },
   {
     "slug": "puls-g3",
+    "repo": "https://github.com/word-sys/puls-g3",
     "name": "PULS-G3",
     "category": "Linux desktop",
     "language": "Rust",
@@ -264,6 +279,7 @@
   },
   {
     "slug": "youtodow",
+    "repo": "https://github.com/word-sys/youtodow",
     "name": "youtodow",
     "category": "Media tools",
     "language": "Python",

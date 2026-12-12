@@ -81,7 +81,8 @@ def render_card(project: dict[str, Any]) -> str:
     search_text = " ".join(
         [project["name"], project["category"], project["language"], project["summary"]]
     ).lower()
-    source_label = "Flathub" if project.get("flathub") else "Source"
+    source_label = "Flathub" if project.get("flathub") else "GitHub"
+    source_url = project["flathub"]["url"] if project.get("flathub") else project["repo"]
     return f"""<article class="project-card" data-search="{escape(search_text)}">
   <div class="card-heading">
     <h3><a href="{project_link(project)}">{escape(project["name"])}</a></h3>
@@ -91,7 +92,7 @@ def render_card(project: dict[str, Any]) -> str:
   {badges(project)}
   <div class="card-links">
     <a href="{project_link(project)}">Project details <span aria-hidden="true">→</span></a>
-    <a href="{escape(project["repo"])}" target="_blank" rel="noopener noreferrer">{source_label}</a>
+    <a href="{escape(source_url)}" target="_blank" rel="noopener noreferrer">{source_label}</a>
   </div>
 </article>"""
 
