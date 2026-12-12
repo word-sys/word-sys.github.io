@@ -475,14 +475,6 @@ h1 {
   font-size: 14px;
 }
 
-.sidebar-actions {
-  flex-direction: column;
-}
-
-.sidebar-actions .button {
-  width: 100%;
-}
-
 .facts-list {
   margin: 0;
 }

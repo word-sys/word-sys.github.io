@@ -191,9 +191,8 @@ def render_project(project: dict[str, Any]) -> str:
     </div>
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
-        <h2 id="availability-title">Downloads & links</h2>
+        <h2 id="availability-title">Availability</h2>
         <p>{escape(project["availability"])}</p>
-        <div class="sidebar-actions">{buttons}</div>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>
