@@ -433,11 +433,19 @@
       },
       {
         "title": "Hardware topology",
-        "paragraph": "The interface distinguishes NVMe controllers from namespaces and reports physical form factors, PCIe link details, USB speeds, and storage relationships such as software RAID and ZFS."
+        "items": [
+          "Distinguish an NVMe controller (for example, /dev/nvme0) from its namespaces (such as /dev/nvme0n1).",
+          "Inspect physical form factors, PCIe link speed and width, and USB connection speed.",
+          "Map software RAID, ZFS pools, LVM, and encrypted device-mapper layers back to their physical drives."
+        ]
       },
       {
         "title": "Graphical and headless modes",
-        "paragraph": "Use the GTK4 desktop window for interactive monitoring, or run a headless scan and request JSON output for scripts and automation."
+        "items": [
+          "Run `puls-diskinfo` for the GTK4 desktop interface, `--headless` for a terminal scan, or `--json` for machine-readable output.",
+          "Use `--mock-disk` to preview and test storage views with simulated devices.",
+          "The Meson project includes tests for SMART JSON parsing and helper/policy validation."
+        ]
       }
     ],
     "quickStart": {
@@ -507,7 +515,15 @@
       },
       {
         "title": "System configuration and diagnostics",
-        "paragraph": "PULS includes views for GRUB and systemd-boot settings, selected live sysctl values, telemetry snapshots, and record/replay of JSONL telemetry sessions. The README documents keyboard navigation, languages, and themes."
+        "items": [
+          "Switch between GRUB, systemd-boot, kernel command-line, and selected live /proc/sys settings.",
+          "Export a headless JSON or Markdown diagnostic snapshot, or record and replay JSONL telemetry sessions.",
+          "The terminal interface includes multiple languages and themes, mouse input, and keyboard navigation."
+        ]
+      },
+      {
+        "title": "Linux integration",
+        "paragraph": "PULS reads Linux /proc and /sys telemetry directly and includes its own terminal renderer. Optional hardware and container readings depend on available kernel interfaces, device drivers, and local container sockets."
       }
     ],
     "quickStart": {
@@ -578,6 +594,10 @@
       {
         "title": "Important safety note",
         "paragraph": "Kernel and bootloader changes can prevent a machine from starting. Read the upstream safety guidance and create a recoverable system snapshot before applying changes."
+      },
+      {
+        "title": "Dependencies and launch modes",
+        "paragraph": "The GTK4/Libadwaita application uses system tools for kernel downloads, package building, bootloader operations, and privilege prompts. The README documents required packages and provides both a graphical launcher and command-line mode."
       }
     ],
     "quickStart": {
@@ -626,7 +646,11 @@
       },
       {
         "title": "Requirements",
-        "paragraph": "The README targets Linux (Ubuntu 22.04 or Debian 12 and newer), Python 3.10+, GTK 4.6+, Libadwaita, Cairo, and Pillow. Distribution packages provide the GTK libraries."
+        "items": [
+          "Targets Linux, with Ubuntu 22.04 LTS or Debian 12 and newer listed in the README.",
+          "Requires Python 3.10 or newer and GTK 4.6+, Libadwaita, Cairo, and Pillow.",
+          "Install the GTK and Python GI system packages before the editable Python package."
+        ]
       }
     ],
     "quickStart": {
@@ -669,7 +693,11 @@
       },
       {
         "title": "Build and test",
-        "paragraph": "PkgBox is a Go/GTK application. The repository README lists Go 1.18+, GTK3 development libraries, pkg-config, and gcc as requirements, with a test script for the project."
+        "items": [
+          "Requires Go 1.18+, GTK3 development headers, pkg-config, and gcc.",
+          "The README build command produces bin/pkgbox from ./cmd/pkgbox.",
+          "Run the repository's scripts/test_all.sh test suite after building."
+        ]
       }
     ],
     "quickStart": {
@@ -715,7 +743,11 @@
       },
       {
         "title": "Requirements",
-        "paragraph": "The README lists Linux with GTK3, Python, NumPy, Pillow, Pycairo, PyGObject, and PyMuPDF. Set up the Python and system libraries before launching the program."
+        "items": [
+          "Requires a Linux desktop with GTK3 support and Python 3.",
+          "The README names NumPy for calculations, Pillow for drawing, Pycairo/PyGObject for GTK, and PyMuPDF for PDF rendering.",
+          "Set up the Python and system libraries before launching the program."
+        ]
       },
       {
         "title": "Running from source",
@@ -766,7 +798,11 @@
       },
       {
         "title": "Pairing and device reset",
-        "paragraph": "Pair a device during the server's first-run setup and configure the server address in the client. The README documents how to reset paired-device state and troubleshoot time-sensitive authentication."
+        "items": [
+          "Configure IMAP/SMTP credentials in the server's local .env file and start it in pairing mode.",
+          "Enter the server address and six-digit pairing PIN on the BlackBerry client, then restart the backend in normal mode.",
+          "Minute-based authentication requires device and server clocks to stay synchronized; paired devices are stored in the backend data directory."
+        ]
       }
     ],
     "quickStart": {
@@ -813,7 +849,11 @@
       },
       {
         "title": "Local operation",
-        "paragraph": "NetMonSec is designed to run on the monitored network with its dashboard and API available locally. Packet capture requires appropriate interface permissions; consult the upstream setup guide for the recommended configuration."
+        "items": [
+          "The README documents a local dashboard at http://localhost:8080 and JSON endpoints for statistics, discovered devices, and flows.",
+          "Select a capture interface with -i or list available interfaces with --list.",
+          "Capture needs raw-packet permissions; the README demonstrates granting the built binary network-capture capabilities instead of running the whole program as root."
+        ]
       }
     ],
     "quickStart": {
@@ -872,7 +912,11 @@
       },
       {
         "title": "Dependencies",
-        "paragraph": "Building from source requires Rust plus GTK3 development libraries and pkg-config. The README lists packages for Debian/Ubuntu, Arch, and Fedora."
+        "items": [
+          "Building requires Rust, GTK3 development libraries, pkg-config, and a C build toolchain.",
+          "The README provides package names for Debian/Ubuntu, Arch, and Fedora.",
+          "Runtime integrations use systemctl and journalctl; service changes use pkexec when running without elevated privileges."
+        ]
       }
     ],
     "quickStart": {
@@ -920,7 +964,11 @@
       },
       {
         "title": "Project status",
-        "paragraph": "No packaged release is published. The repository currently provides the Python source and a requirements file for local setup."
+        "items": [
+          "No packaged release is published; the repository contains the Python source and requirements file.",
+          "The UI fetches video metadata before offering stream and quality selections.",
+          "Third-party service changes can interrupt format discovery or downloading; only download content you are authorized to save."
+        ]
       }
     ],
     "quickStart": {
