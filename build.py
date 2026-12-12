@@ -47,6 +47,7 @@ def page(title: str, description: str, body: str, stylesheet: str, script: str =
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="{escape(description)}">
   <title>{escape(title)}</title>
   <link rel="stylesheet" href="{escape(stylesheet)}">

@@ -11,6 +11,7 @@ python3 build.py
 ```
 
 The generated site is committed alongside its source, so GitHub Pages can serve it directly from the `main` branch without a build workflow. Shared layout and responsive styles are in [`assets/site.css`](./assets/site.css); the home page's project search is in [`assets/site.js`](./assets/site.js).
+The color theme follows the visitor's operating-system preference automatically, including dark mode.
 
 ## Project links
 
