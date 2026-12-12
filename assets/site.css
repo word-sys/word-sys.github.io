@@ -7,9 +7,9 @@
   --border-dark: #a9a9a9;
   --text: #303030;
   --text-muted: #696969;
-  --blue: #2874a6;
-  --blue-dark: #1c5f8e;
-  --blue-light: #e8f2f8;
+  --accent: #ac3231;
+  --accent-hover: #8c2827;
+  --accent-soft: #f8eceb;
   --font: Arial, Helvetica, sans-serif;
 }
 
@@ -31,12 +31,12 @@ body {
 }
 
 a {
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--blue-dark);
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
@@ -99,7 +99,7 @@ input:focus-visible {
   width: 32px;
   height: 32px;
   place-items: center;
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
   font-family: Consolas, monospace;
   font-size: 20px;
@@ -119,7 +119,7 @@ input:focus-visible {
 }
 
 .site-nav a:hover {
-  background: var(--blue-light);
+  background: var(--accent-soft);
   text-decoration: none;
 }
 
@@ -136,7 +136,7 @@ input:focus-visible {
   padding: 30px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--blue);
+  border-top: 3px solid var(--accent);
 }
 
 .intro-copy {
@@ -145,7 +145,7 @@ input:focus-visible {
 
 .eyebrow {
   margin: 0 0 5px;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -188,7 +188,7 @@ h1 {
 }
 
 .intro-note strong {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 23px;
 }
 
@@ -220,14 +220,14 @@ h1 {
 }
 
 .button-primary {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
 .button-primary:hover {
-  border-color: var(--blue-dark);
-  background: var(--blue-dark);
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
   color: #fff;
 }
 
@@ -290,6 +290,20 @@ h1 {
   border: 1px solid var(--border);
 }
 
+.card-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-icon {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  object-fit: contain;
+}
+
 .project-card:hover {
   border-color: var(--border-dark);
 }
@@ -313,7 +327,7 @@ h1 {
 }
 
 .card-heading h3 a:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .card-language {
@@ -339,9 +353,9 @@ h1 {
 .badge {
   display: inline-block;
   padding: 2px 7px;
-  border: 1px solid #bdd3e1;
-  background: var(--blue-light);
-  color: #2e5e7d;
+  border: 1px solid #e6b9b8;
+  background: var(--accent-soft);
+  color: #782625;
   font-size: 11px;
   font-weight: 700;
   line-height: 1.5;
@@ -393,11 +407,46 @@ h1 {
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--blue);
+  border-top: 3px solid var(--accent);
+}
+
+.project-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.project-icon {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  object-fit: contain;
 }
 
 .detail-heading h1 {
   margin-bottom: 12px;
+}
+
+.author-byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.author-byline img {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-byline strong {
+  color: var(--text);
 }
 
 .detail-actions,
@@ -460,6 +509,41 @@ h1 {
 .feature-list li {
   margin: 7px 0;
   padding-left: 2px;
+}
+
+.screenshot-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.gallery-item {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  background: #f5f5f5;
+}
+
+.gallery-item a {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  background: #242424;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+.gallery-item figcaption {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 12px;
 }
 
 .readme-link {
@@ -543,6 +627,10 @@ h1 {
     flex-direction: column;
   }
 
+  .project-identity {
+    align-items: flex-start;
+  }
+
   .detail-actions {
     justify-content: flex-start;
   }
@@ -600,6 +688,16 @@ h1 {
   .content-panel,
   .sidebar-panel {
     padding: 16px;
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .screenshot-gallery {
+    grid-template-columns: 1fr;
   }
 
   .content-panel h2,

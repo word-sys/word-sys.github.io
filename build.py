@@ -11,6 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 PROJECTS_FILE = ROOT / "projects.json"
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+AUTHOR_AVATAR = "https://avatars.githubusercontent.com/u/149316539?v=4"
 
 
 def escape(value: str) -> str:
@@ -83,9 +84,14 @@ def render_card(project: dict[str, Any]) -> str:
     ).lower()
     source_label = "Flathub" if project.get("flathub") else "GitHub"
     source_url = project["flathub"]["url"] if project.get("flathub") else project["repo"]
+    icon = (
+        f'<img class="card-icon" src="{escape(project["icon"])}" alt="" loading="lazy">'
+        if project.get("icon")
+        else ""
+    )
     return f"""<article class="project-card" data-search="{escape(search_text)}">
   <div class="card-heading">
-    <h3><a href="{project_link(project)}">{escape(project["name"])}</a></h3>
+    <div class="card-title">{icon}<h3><a href="{project_link(project)}">{escape(project["name"])}</a></h3></div>
     <span class="card-language">{escape(project["language"])}</span>
   </div>
   <p>{escape(project["summary"])}</p>
@@ -158,16 +164,48 @@ def render_project(project: dict[str, Any]) -> str:
         links.append(action_link(project["pypi"]["label"], project["pypi"]["url"]))
 
     feature_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["features"])
+    note_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["notes"])
+    screenshots = ""
+    if project.get("screenshots"):
+        gallery_items = "\n".join(
+            f"""<figure class="gallery-item">
+  <a href="{escape(image["src"])}" target="_blank" rel="noopener noreferrer">
+    <img src="{escape(image["src"])}" alt="{escape(image["alt"])}" loading="lazy">
+  </a>
+  <figcaption>{escape(image["caption"])}</figcaption>
+</figure>"""
+            for image in project["screenshots"]
+        )
+        screenshots = f"""<section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <div class="screenshot-gallery">{gallery_items}</div>
+      </section>"""
+
+    project_icon = (
+        f'<img class="project-icon" src="{escape(project["icon"])}" alt="" width="68" height="68">'
+        if project.get("icon")
+        else ""
+    )
+    author_byline = ""
+    if project["slug"] == "word-sys-pdf-editor":
+        author_byline = f"""<p class="author-byline">
+        <img src="{AUTHOR_AVATAR}" alt="" width="24" height="24">
+        <span>Created by <strong>word-sys</strong></span>
+      </p>"""
     buttons = "\n".join(links)
     body = f"""<main id="main" class="page-width main-content detail-content">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>{escape(project["name"])}</span>
   </nav>
   <header class="detail-heading">
-    <div>
+    <div class="project-identity">
+      {project_icon}
+      <div>
       <p class="eyebrow">{escape(project["category"])}</p>
       <h1>{escape(project["name"])}</h1>
       {badges(project)}
+      {author_byline}
+      </div>
     </div>
     <div class="detail-actions">{buttons}</div>
   </header>
@@ -179,9 +217,14 @@ def render_project(project: dict[str, Any]) -> str:
         <h2 id="overview-title">Overview</h2>
         <p>{escape(project["description"])}</p>
       </section>
+      {screenshots}
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list">{feature_items}</ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list">{note_items}</ul>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
@@ -224,7 +267,7 @@ def load_projects() -> list[dict[str, Any]]:
         if slug in seen:
             raise ValueError(f"Duplicate project slug: {slug}")
         seen.add(slug)
-        for field in ("name", "category", "language", "summary", "description", "features", "gettingStarted", "availability", "repo"):
+        for field in ("name", "category", "language", "summary", "description", "features", "notes", "gettingStarted", "availability", "repo"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
     return projects

@@ -2,6 +2,24 @@
   {
     "slug": "word-sys-pdf-editor",
     "repo": "https://github.com/word-sys/word-sys-pdf-editor",
+    "icon": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/word_sys_pdf_editor/icons/hicolor/scalable/apps/io.github.word_sys.word-sys-pdf-editor.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot1.png",
+        "alt": "PDF Editor document canvas with a PDF open",
+        "caption": "Document editing canvas"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot2.png",
+        "alt": "PDF Editor welcome screen and document hub",
+        "caption": "Welcome screen and document hub"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot5.png",
+        "alt": "PDF Editor page for merging multiple documents",
+        "caption": "Visual document merging"
+      }
+    ],
     "name": "word-sys's PDF Editor",
     "category": "Linux desktop",
     "language": "Python",
@@ -12,6 +30,10 @@
       "Organize and merge documents with a multi-page editing workspace.",
       "Work with forms, OCR, and cryptographic digital signatures.",
       "Native GTK4 and Libadwaita desktop interface."
+    ],
+    "notes": [
+      "Built for Linux desktops with Python, GTK4, and Libadwaita.",
+      "The project README includes additional details on OCR, PDF forms, signing, page management, and document export."
     ],
     "gettingStarted": "The easiest install is the official Flathub package. GitHub Releases also provides Linux AppImage and Debian packages for x86_64 and ARM64. For source installation, follow the distribution-specific dependency steps in the project README.",
     "availability": "Officially available on Flathub. The latest GitHub release includes AppImage and .deb downloads for common Linux architectures.",
@@ -25,6 +47,18 @@
   {
     "slug": "kratel",
     "repo": "https://github.com/word-sys/kratel",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/kratel/refs/heads/main/docs/screenshots/dashboard.png",
+        "alt": "Kratel inventory dashboard in the light theme",
+        "caption": "Inventory dashboard, light theme"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/kratel/refs/heads/main/docs/screenshots/dashboard-dark.png",
+        "alt": "Kratel inventory dashboard in the dark theme",
+        "caption": "Inventory dashboard, dark theme"
+      }
+    ],
     "name": "Kratel",
     "category": "Business tools",
     "language": "Go",
@@ -35,6 +69,10 @@
       "Import Excel and CSV files, or paste tabular data directly.",
       "Barcode workflows for USB scanners and mobile cameras over local Wi-Fi.",
       "Portable SQLite storage, database backups, and undoable inventory actions."
+    ],
+    "notes": [
+      "A single Go executable and a portable SQLite database keep deployment and backup straightforward.",
+      "Designed to work offline; local-network phone scanning is available without sending inventory to a cloud service."
     ],
     "gettingStarted": "Download the archive for your operating system from GitHub Releases, unpack it, and launch the single executable. The README covers sample data, custom database paths, and building from source.",
     "availability": "Prebuilt archives are published for Linux, macOS, and Windows, including ARM builds.",
@@ -55,6 +93,10 @@
       "Scalar, binary, and product-quantization options.",
       "C API, memory-mapped storage options, and x86 SIMD implementations."
     ],
+    "notes": [
+      "The repository provides a public C header, CMake build configuration, test programs, and optional command-line tools.",
+      "Choose an index, distance metric, quantization method, and search parameters through the library configuration API."
+    ],
     "gettingStarted": "nanovec currently has no published binary release. Build it from source with CMake; the repository includes CMake configuration, public headers, command-line tools, and C tests.",
     "availability": "Source code only; no packaged release was listed when this portfolio was prepared.",
     "release": false
@@ -72,6 +114,10 @@
       "Vector geometry, text rendering, and tiled rasterization.",
       "PNG support with optional JPEG functionality.",
       "Deterministic rendering and a no_std + alloc core."
+    ],
+    "notes": [
+      "The core is written in safe Rust and is designed to work without operating-system services.",
+      "Cargo feature flags allow consumers to select optional codec support."
     ],
     "gettingStarted": "The repository README documents Cargo integration, feature flags, and build/test commands. A GitHub release tag exists, but it does not currently include prebuilt binary assets.",
     "availability": "Rust source and Cargo instructions are available on GitHub; no prebuilt release assets were listed.",
@@ -91,6 +137,10 @@
       "Native Rust, C ABI, WebAssembly, and command-line entry points.",
       "Unsafe code is restricted to FFI boundaries and SIMD hot loops."
     ],
+    "notes": [
+      "The workspace includes native Rust, C ABI, WebAssembly, and command-line components.",
+      "Explicit resource budgets and checked size calculations help bound work on image input."
+    ],
     "gettingStarted": "There are no published binary releases at the moment. The repository contains a Cargo workspace and build/test guidance for compiling the Rust components from source.",
     "availability": "Source code only; no published release downloads were found.",
     "release": false
@@ -109,6 +159,10 @@
       "Canvas mode for preserving page positioning, artwork, and layout.",
       "Installable from PyPI and designed to work without external conversion tools."
     ],
+    "notes": [
+      "The conversion engine is implemented using the Python standard library.",
+      "Flow output favors reflowable content; canvas output aims to retain page geometry and placement."
+    ],
     "gettingStarted": "Install the published Python package with `pip install anyconvert`. The project README describes supported source/target combinations and command-line usage.",
     "availability": "Published on PyPI. The GitHub Releases page is also available for project source and release notes.",
     "release": true,
@@ -120,6 +174,24 @@
   {
     "slug": "puls-diskinfo",
     "repo": "https://github.com/word-sys/puls-diskinfo",
+    "icon": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/pulsd_icon.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss1.png",
+        "alt": "PULS DiskInfo drive monitoring window",
+        "caption": "Drive health overview"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss2.png",
+        "alt": "PULS DiskInfo storage device details",
+        "caption": "Drive details"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/screenshots/ss3.png",
+        "alt": "PULS DiskInfo additional storage information",
+        "caption": "Storage information"
+      }
+    ],
     "name": "PULS DiskInfo",
     "category": "System tools",
     "language": "C",
@@ -131,6 +203,10 @@
       "Detect drive hotplug events and display hardware topology.",
       "Includes storage benchmarking and Linux packaging options."
     ],
+    "notes": [
+      "Built in C with GTK4; the project documents Meson packaging and installation.",
+      "Some drive-health operations depend on Linux device access and installed system utilities; consult the README for setup details."
+    ],
     "gettingStarted": "Download the Linux binary, archive, or Debian package from GitHub Releases. The README also documents building and installing with Meson.",
     "availability": "GitHub Releases currently include an x86_64 Linux binary, archives, and a Debian package.",
     "release": true,
@@ -139,6 +215,24 @@
   {
     "slug": "puls",
     "repo": "https://github.com/word-sys/puls",
+    "icon": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/puls_icon.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot0.png",
+        "alt": "PULS terminal system overview",
+        "caption": "System overview"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot1.png",
+        "alt": "PULS process management view",
+        "caption": "Process management"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot2.png",
+        "alt": "PULS system monitoring screen",
+        "caption": "Live system monitoring"
+      }
+    ],
     "name": "PULS",
     "category": "System tools",
     "language": "Rust",
@@ -150,6 +244,10 @@
       "Manage Docker and Podman containers and record/replay telemetry.",
       "Review GRUB, systemd-boot, and kernel sysctl settings."
     ],
+    "notes": [
+      "A terminal user interface groups monitoring and administration tools into a single Linux application.",
+      "The release page includes static Linux builds and Debian packages for x86_64 and ARM64."
+    ],
     "gettingStarted": "Download the static Linux archive or Debian package from GitHub Releases. The README includes install commands for x86_64 and ARM64 and instructions for building from source.",
     "availability": "Static Linux archives and Debian packages are published for x86_64 and ARM64.",
     "release": true,
@@ -158,6 +256,24 @@
   {
     "slug": "puls-kernel-mgr",
     "repo": "https://github.com/word-sys/puls-kernel-mgr",
+    "icon": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/puls-k_icon.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss0.png",
+        "alt": "PULS Kernel Manager main window",
+        "caption": "Kernel manager"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss1.png",
+        "alt": "PULS Kernel Manager kernel selection",
+        "caption": "Kernel selection"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/screenshots/ss2.png",
+        "alt": "PULS Kernel Manager configuration view",
+        "caption": "Configuration"
+      }
+    ],
     "name": "PULS Kernel/GRUB Manager",
     "category": "System tools",
     "language": "Python",
@@ -169,6 +285,10 @@
       "Manage GRUB entries and remove installed kernel packages cleanly.",
       "Works with system snapshots and Secure Boot workflows."
     ],
+    "notes": [
+      "Kernel builds and bootloader changes can affect whether a system starts; follow the README's safety guidance before using these tools.",
+      "The published Debian package is marked for all architectures."
+    ],
     "gettingStarted": "The recommended installation is the Debian package published in GitHub Releases. Read the project's safety notes and create a system snapshot before changing kernels or boot configuration.",
     "availability": "GitHub Releases include an all-architecture Debian package and source archives.",
     "release": true,
@@ -177,6 +297,7 @@
   {
     "slug": "gobrush",
     "repo": "https://github.com/word-sys/GoBrush",
+    "icon": "https://raw.githubusercontent.com/word-sys/GoBrush/refs/heads/main/icon/gobrush.svg",
     "name": "GoBrush",
     "category": "Linux desktop",
     "language": "Python",
@@ -187,6 +308,10 @@
       "Add freehand marks, text, highlights, shapes, and arrows (annotation tools are still in active development).",
       "Bring in image overlays by file, drag and drop, or paste.",
       "Navigate large images with trackpad gestures, zoom controls, and keyboard shortcuts."
+    ],
+    "notes": [
+      "The interface uses GTK4, Libadwaita, and Cairo; system libraries are required in addition to Python packages.",
+      "The README describes the annotation tools as actively in development."
     ],
     "gettingStarted": "GoBrush does not currently publish packaged releases. Follow its README to install the GTK4/Libadwaita system dependencies, install the Python package in editable mode, and run the app.",
     "availability": "Source code and setup instructions are available on GitHub; no packaged release was listed.",
@@ -206,6 +331,10 @@
       "Uses a drag-and-drop workflow to inspect and manage packages.",
       "Built with Go and GTK."
     ],
+    "notes": [
+      "The README lists Go 1.18 or newer, GTK3 development files, pkg-config, and a C compiler as build requirements.",
+      "The documented source build creates a local executable; no packaged release is currently listed."
+    ],
     "gettingStarted": "No prebuilt release is listed. The README specifies Go 1.18 or newer, GTK3 development libraries, and a source build using `go build -o bin/pkgbox ./cmd/pkgbox`.",
     "availability": "Source code only; build requirements and command are documented in the repository README.",
     "release": false
@@ -213,6 +342,13 @@
   {
     "slug": "gprinter-linux-desktop",
     "repo": "https://github.com/word-sys/gprinter-linux-desktop",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/gprinter-linux-desktop/refs/heads/main/screenshots.png",
+        "alt": "GPrinter Linux Desktop application screenshot",
+        "caption": "GPrinter desktop application"
+      }
+    ],
     "name": "GPrinter Linux Desktop",
     "category": "Linux desktop",
     "language": "Python",
@@ -223,6 +359,10 @@
       "Uses Python libraries for image handling and PDF drawing.",
       "Designed for supported GPrinter devices.",
       "Run directly from source with `python3 main.py`."
+    ],
+    "notes": [
+      "The README lists NumPy, Pillow, Pycairo, PyGObject, and PyMuPDF among its Python dependencies.",
+      "The project is intended for Linux systems with GTK3 and supported GPrinter devices."
     ],
     "gettingStarted": "No packaged release is listed. Install the GTK/Python dependencies described in the README, then run `python3 main.py` from a local checkout.",
     "availability": "Source code only; the repository README contains the dependency list and launch command.",
@@ -242,6 +382,10 @@
       "Gzip compression and compact JSON responses.",
       "Separate setup guidance for the backend and BlackBerry client."
     ],
+    "notes": [
+      "The client targets BlackBerry OS 7 and uses a separate Node.js server component.",
+      "Building the legacy client requires the documented Java ME and BlackBerry-era toolchain."
+    ],
     "gettingStarted": "The release page has no attached client or server binaries. Follow the README to set up the Node.js backend and compile the J2ME client with the documented legacy tools.",
     "availability": "A source release is listed, but no downloadable binary assets were attached.",
     "release": true
@@ -260,6 +404,10 @@
       "Layer 2-7 packet decoding and per-device connection visibility.",
       "REST API and React-based monitoring dashboard."
     ],
+    "notes": [
+      "This is a local network monitoring and packet-analysis application, not a cloud-hosted service.",
+      "Building from source requires C++ development dependencies; the README documents CMake options for optional components."
+    ],
     "gettingStarted": "No prebuilt release is listed. The README describes CMake build options and required development libraries for compiling the C++ service and web dashboard.",
     "availability": "Source code and build instructions are available on GitHub; no packaged release was found.",
     "release": false
@@ -267,6 +415,14 @@
   {
     "slug": "puls-g3",
     "repo": "https://github.com/word-sys/puls-g3",
+    "icon": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/puls-g3.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/screenshots/screenshot.png",
+        "alt": "PULS-G3 system monitor desktop interface",
+        "caption": "PULS-G3 desktop interface"
+      }
+    ],
     "name": "PULS-G3",
     "category": "Linux desktop",
     "language": "Rust",
@@ -277,6 +433,10 @@
       "Manage system services and inspect logs from the desktop.",
       "Review boot and system configuration.",
       "GTK3 interface with a dark, terminal-inspired appearance."
+    ],
+    "notes": [
+      "PULS-G3 is the GTK3 graphical edition; the related PULS project provides a terminal interface.",
+      "The release page offers a Linux executable and a Debian package."
     ],
     "gettingStarted": "Download the Linux executable or Debian package from GitHub Releases. The README includes instructions for building and installing from source.",
     "availability": "GitHub Releases include a Linux executable and a Debian package.",
@@ -296,6 +456,10 @@
       "Choose MP4 video or an audio-only output.",
       "Select from available video/audio quality options.",
       "Choose an output folder and follow progress in the app."
+    ],
+    "notes": [
+      "The interface is written with PyQt6; the repository also lists pytubefix and moviepy as dependencies.",
+      "Network metadata lookup and downloads depend on third-party YouTube service behavior and can change over time."
     ],
     "gettingStarted": "There are no packaged releases. The repository contains a Python application and a requirements file; install its dependencies and run `python3 main.py`. Use it only for media you have permission to download.",
     "availability": "Source code only; no prebuilt release was found.",
