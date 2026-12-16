@@ -348,7 +348,7 @@ h1 {
   font-size: 14px;
 }
 
-.featured-reason {
+.project-card > .featured-reason {
   margin: 0 0 8px;
   color: var(--accent-link);
   font-size: 12px;
@@ -390,6 +390,8 @@ h1 {
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 18px;
   background: var(--surface);
@@ -443,7 +445,7 @@ h1 {
   font-size: 12px;
 }
 
-.project-card > p {
+.project-card > p:not(.featured-reason) {
   min-height: 48px;
   margin-bottom: 12px;
   color: var(--text-secondary);
@@ -454,6 +456,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-top: auto;
 }
 
 .badge {
@@ -687,6 +690,8 @@ li code {
 }
 
 .gallery-item {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   margin: 0;
   border: 1px solid var(--border);
@@ -694,16 +699,24 @@ li code {
 }
 
 .gallery-item a {
-  display: grid;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   min-height: 150px;
-  place-items: center;
-  background: #242424;
+  max-height: 360px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--gallery-bg);
 }
 
 .gallery-item img {
   display: block;
-  width: 100%;
-  max-height: 280px;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
 }
 
@@ -900,7 +913,8 @@ li code {
     justify-content: flex-start;
   }
 
-  .detail-layout {
+  .detail-layout,
+  .suite-grid {
     grid-template-columns: 1fr;
   }
 }
