@@ -14,23 +14,33 @@
     "screenshots": [
       {
         "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot1.png",
-        "alt": "PDF Editor document canvas with a PDF open",
-        "caption": "Document editing canvas"
+        "alt": "In-place rich text editing and multi-document tabs in word-sys's PDF Editor",
+        "caption": "In-place rich text editing & multi-document tabs"
       },
       {
         "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot2.png",
-        "alt": "PDF Editor welcome screen and document hub",
-        "caption": "Welcome screen and document hub"
-      },
-      {
-        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot5.png",
-        "alt": "PDF Editor page for merging multiple documents",
-        "caption": "Visual document merging"
+        "alt": "Welcome screen and document hub in word-sys's PDF Editor",
+        "caption": "Welcome screen & document hub"
       },
       {
         "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot4.png",
-        "alt": "PDF Editor additional document editing workspace",
-        "caption": "Additional document editing view"
+        "alt": "Independent dual-pane split view in word-sys's PDF Editor",
+        "caption": "Independent dual-pane split view"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot5.png",
+        "alt": "Smart dark reading mode in word-sys's PDF Editor",
+        "caption": "Smart dark reading mode"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot6.png",
+        "alt": "OCR text layer and confidence inspector in word-sys's PDF Editor",
+        "caption": "OCR text layer & confidence inspector"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot13.png",
+        "alt": "PAdES digital signature and hardware token dialog in word-sys's PDF Editor",
+        "caption": "PAdES digital signature & hardware token dialog"
       }
     ],
     "name": "word-sys's PDF Editor",
@@ -38,6 +48,7 @@
     "language": "Python",
     "status": "Stable",
     "stack": "Linux · GTK4 / Libadwaita",
+    "license": "GPL-3.0-or-later",
     "related": ["anyconvert", "gobrush"],
     "summary": "A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.",
     "description": "I built word-sys's PDF Editor as a native GTK4 and Libadwaita PDF workspace for Pardus, Debian, and other Linux distributions—focused on editing real document content without heavy cloud suites or Electron wrappers. It won first place in the TEKNOFEST 2025 Pardus Development Competition.",
@@ -124,6 +135,7 @@
     "language": "Go",
     "status": "Stable",
     "stack": "Linux, macOS, Windows · Go + SQLite",
+    "license": "GPL-3.0",
     "summary": "An offline-first inventory ledger that runs as a single application and stores its data in a portable SQLite database.",
     "description": "I designed Kratel for workshops and small warehouses that need reliable stock tracking without a hosted cloud service or heavy ERP setup. Import an existing spreadsheet, scan items with a USB scanner or a phone over local Wi-Fi, and keep the entire ledger in one portable SQLite file.",
     "features": [
@@ -183,6 +195,7 @@
     "language": "C",
     "status": "Library",
     "stack": "Cross-platform · C + CMake",
+    "license": "Apache-2.0",
     "summary": "A compact local vector database and similarity-search engine exposed through a C API.",
     "description": "I wrote nanovec as a self-contained C library for storing embeddings and running similarity search locally without external runtime dependencies. It pairs a clean C API with multiple index structures, quantization modes, memory-mapped storage, and SIMD distance kernels.",
     "features": [
@@ -233,6 +246,7 @@
     "language": "Rust",
     "status": "Library",
     "stack": "Desktop, Embedded, Wasm · Rust (no_std)",
+    "license": "Apache-2.0",
     "related": ["ffpix"],
     "summary": "A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.",
     "description": "ZeroVG is a pure-Rust 2D graphics engine built around a `no_std + alloc` core with zero third-party crate dependencies. I wrote it to give desktop, embedded, and WebAssembly targets deterministic rendering, vector geometry, typography, and image codecs without pulling in system graphics stacks.",
@@ -262,6 +276,11 @@
       {
         "title": "Safety and targets",
         "paragraph": "The core forbids unsafe code, requires no OS services, and compiles for desktop, embedded, and WebAssembly targets without third-party Rust crates."
+      },
+      {
+        "title": "Rust API example",
+        "paragraph": "Build vector paths with the immutable `PathBuilder` API and render directly into a `Surface`:",
+        "code": "use zerovg::{Color, Context, FillRule, PathBuilder, Rect, Surface};\n\nfn main() -> zerovg::Result<()> {\n    let mut surface = Surface::new_rgba8(256, 256)?;\n    let mut pb = PathBuilder::new();\n    pb.push_rounded_rect(Rect::new(24.0, 24.0, 232.0, 232.0), 28.0, 28.0);\n    let card = pb.finish();\n\n    let mut ctx = Context::new(&mut surface);\n    ctx.clear(Color::from_hex(0x141821));\n    ctx.fill_with_paint(&card, FillRule::NonZero, Color::from_hex(0x1E293B));\n    ctx.finish()?;\n    surface.save_png(\"output.png\")\n}"
       }
     ],
     "quickStart": {
@@ -284,6 +303,7 @@
     "language": "Rust",
     "status": "Library",
     "stack": "Rust, C ABI, Wasm, CLI · Pure Rust",
+    "license": "Apache-2.0",
     "related": ["zerovg"],
     "summary": "A streaming image-processing engine with a Rust core, C ABI, WebAssembly module, and command-line interface.",
     "description": "ffpix is a demand-driven streaming image engine written in stable Rust with zero third-party crate dependencies. I built it to share one memory-bounded core across native Rust, a C ABI, WebAssembly, and a standalone CLI.",
@@ -308,8 +328,8 @@
       }
     ],
     "quickStart": {
-      "label": "Run the workspace test suite",
-      "command": "cargo test --workspace"
+      "label": "Run workspace tests and Clippy",
+      "command": "cargo test --workspace\ncargo clippy --workspace --all-targets -- -D warnings"
     },
     "gettingStarted": "Currently distributed as source: clone the Cargo workspace and build or test the Rust, C ABI, WebAssembly, and CLI crates directly.",
     "availability": "Source code only (Cargo workspace on GitHub).",
@@ -329,6 +349,7 @@
     "language": "Python",
     "status": "Stable",
     "stack": "Cross-platform · Python stdlib",
+    "license": "Apache-2.0",
     "related": ["word-sys-pdf-editor"],
     "summary": "A pure-Python document conversion engine for PDF and a broad range of office, web, and publishing formats.",
     "description": "I built anyconvert to convert PDFs into office, web, publishing, and structured data formats using only the Python standard library—with no LibreOffice or external binaries required. It powers the export pipeline inside word-sys's PDF Editor and also works standalone via CLI or Python API.",
@@ -354,6 +375,11 @@
           "Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or target one table with `--table-index`.",
           "Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`, or dump a structured JSON AST with `-f json`."
         ]
+      },
+      {
+        "title": "Python API example",
+        "paragraph": "Call `convert()` directly from Python with either `ConversionMode.CANVAS` or `ConversionMode.FLOW`:",
+        "code": "from anyconvert import convert, ConversionMode\n\nconvert(\n    input_path=\"input.pdf\",\n    output_format=\"docx\",\n    output_path=\"output.docx\",\n    mode=ConversionMode.CANVAS,\n)"
       },
       {
         "title": "Known format limitations",
@@ -406,6 +432,7 @@
     "language": "C",
     "status": "Stable",
     "stack": "Linux · C + GTK4 + Meson",
+    "license": "GPL-3.0-or-later",
     "related": ["puls", "puls-g3", "puls-kernel-mgr"],
     "summary": "A Linux desktop application for drive health, S.M.A.R.T. attributes, temperatures, and storage benchmarks.",
     "description": "PULS DiskInfo brings detailed storage monitoring and topology inspection to Linux with a native GTK4 interface written in C. I built it to surface S.M.A.R.T. health, temperatures, benchmarks, and physical-to-logical drive mapping in one place—while also working cleanly in headless scripts.",
@@ -463,23 +490,33 @@
     "screenshots": [
       {
         "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot0.png",
-        "alt": "PULS terminal system overview",
-        "caption": "System overview"
+        "alt": "PULS dashboard and system overview",
+        "caption": "Dashboard & system overview"
       },
       {
         "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot1.png",
-        "alt": "PULS process management view",
-        "caption": "Process management"
+        "alt": "PULS hierarchical process tree",
+        "caption": "Hierarchical process tree"
       },
       {
         "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot2.png",
-        "alt": "PULS system monitoring screen",
-        "caption": "Live system monitoring"
+        "alt": "PULS CPU and NUMA architecture view",
+        "caption": "CPU & NUMA architecture"
       },
       {
         "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot3.png",
-        "alt": "PULS additional terminal interface view",
-        "caption": "Additional system tools view"
+        "alt": "PULS memory and swap allocation view",
+        "caption": "Memory & swap allocation"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot6.png",
+        "alt": "PULS multi-GPU monitoring view",
+        "caption": "Multi-GPU monitoring"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot8.png",
+        "alt": "PULS systemd services and timers view",
+        "caption": "Systemd services & timers"
       }
     ],
     "name": "PULS",
@@ -487,6 +524,7 @@
     "language": "Rust",
     "status": "Stable",
     "stack": "Linux (x86_64, ARM64) · Rust TUI",
+    "license": "GPL-3.0",
     "related": ["puls-g3", "puls-diskinfo", "puls-kernel-mgr"],
     "summary": "A terminal-based Linux system monitor and administration toolkit in a compact, dependency-free binary.",
     "description": "I built PULS to combine live Linux hardware telemetry with practical system administration in a single dependency-free Rust binary. Instead of jumping between `htop`, `systemctl`, `journalctl`, and container CLIs—especially over SSH—you get processes, services, logs, boot settings, and containers in one custom terminal interface.",
@@ -567,9 +605,10 @@
     "name": "PULS Kernel/GRUB Manager",
     "category": "System tools",
     "language": "Python",
-    "status": "Stable",
+    "status": "Active development",
     "stack": "Debian / Ubuntu Linux · Python + GTK4",
-    "related": ["puls", "puls-g3", "puls-diskinfo"],
+    "license": "GPL-3.0",
+    "related": ["puls", "puls-g3", "puls-diskinfo", "pkgbox"],
     "summary": "A Linux utility for managing kernels, GRUB, snapshots, and Secure Boot workflows.",
     "description": "I built PULS Kernel/GRUB Manager to take the guesswork out of fetching, compiling, installing, and removing custom Linux kernels while keeping `apt` and bootloader recovery intact. It supports mainline and Linux-Zen builds alongside GRUB, Timeshift snapshots, and Secure Boot workflows.",
     "features": [
@@ -624,6 +663,7 @@
     "language": "Python",
     "status": "Active development",
     "stack": "Linux · Python + GTK4 / Libadwaita",
+    "license": "GPL-3.0",
     "related": ["word-sys-pdf-editor"],
     "summary": "A lightweight Linux desktop tool for annotating images and marking up screenshots.",
     "description": "GoBrush is a lightweight GTK4 and Libadwaita image annotation tool for Linux. I built it around a responsive zoomable and pannable canvas so marking up screenshots feels fast and native on the desktop.",
@@ -677,6 +717,7 @@
     "language": "Go",
     "status": "Source only",
     "stack": "Linux · Go + GTK3",
+    "license": "GPL-3.0",
     "related": ["puls-kernel-mgr"],
     "summary": "A drag-and-drop Linux application installer for inspecting and managing different package formats.",
     "description": "I created PkgBox to make handling downloaded Linux software—AppImages, `.deb`, `.rpm`, Flatpak files, and standalone binaries—less fragmented. Drop a package into the GTK window to inspect what it is and install or manage it in one workflow.",
@@ -717,11 +758,19 @@
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
     ],
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/gprinter-linux-desktop/refs/heads/main/screenshots.png",
+        "alt": "GPrinter Linux Desktop GTK3 printing application window",
+        "caption": "GPrinter Linux Desktop window"
+      }
+    ],
     "name": "GPrinter Linux Desktop",
     "category": "Linux desktop",
     "language": "Python",
     "status": "Source only",
     "stack": "Linux · Python + GTK3",
+    "license": "GPL-3.0",
     "summary": "A GTK desktop printing application for supported GPrinter devices on Linux.",
     "description": "A focused GTK3 desktop utility for sending images and PDFs to supported GPrinter devices on Linux.",
     "features": [
@@ -757,6 +806,7 @@
     "language": "Java / JavaScript",
     "status": "Legacy / Mobile",
     "stack": "BlackBerry OS 7 + Node.js",
+    "license": "GPL-3.0",
     "summary": "An email client for BlackBerry OS 7, paired with a private Node.js backend.",
     "description": "I built MaxMail so older BlackBerry OS 7 hardware can still run practical email workflows by offloading heavy IMAP/TLS work to a private Node.js relay server that only paired devices can access.",
     "features": [
@@ -808,6 +858,7 @@
     "language": "C++",
     "status": "Source only",
     "stack": "Linux · C++17 + React + SQLite",
+    "license": "GPL-3.0",
     "summary": "A network-monitoring platform with packet analysis, per-device visibility, a REST API, and a web dashboard.",
     "description": "NetMonSec is a local C++17 network-monitoring and packet-analysis platform. I built it to give visibility into devices and Layer 2–7 traffic flows through passive protocol observation—with a local REST API and React dashboard instead of a cloud service.",
     "features": [
@@ -847,11 +898,19 @@
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
     ],
     "icon": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/puls-g3.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/screenshots/screenshot.png",
+        "alt": "PULS-G3 GTK3 desktop system monitoring and administration window",
+        "caption": "PULS-G3 desktop interface"
+      }
+    ],
     "name": "PULS-G3",
     "category": "Linux desktop",
     "language": "Rust",
     "status": "Stable",
     "stack": "Linux · Rust + GTK3",
+    "license": "GPL-3.0",
     "related": ["puls", "puls-diskinfo", "puls-kernel-mgr"],
     "summary": "A GTK3 graphical edition of PULS for Linux system monitoring and administration.",
     "description": "PULS-G3 brings the PULS Linux monitoring and administration toolkit to a GTK3 desktop window with a dark, terminal-inspired interface—giving desktop users quick tabs for live telemetry, systemd services, journald logs, and boot configuration.",
@@ -897,6 +956,7 @@
     "language": "Python",
     "status": "Source only",
     "stack": "Desktop · Python + PyQt6",
+    "license": "GPL-3.0",
     "summary": "A small PyQt6 desktop utility for choosing video or audio formats and download quality.",
     "description": "youtodow is a small PyQt6 desktop utility for inspecting available video and audio streams from a URL and downloading the format and quality you want into a chosen folder.",
     "features": [

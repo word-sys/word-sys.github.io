@@ -100,16 +100,19 @@
   
   <ul class="feature-list"><li>Tracks NVMe, SATA, USB, and attached storage devices with live hotplug attach and removal detection.</li>
 <li>Summarizes S.M.A.R.T. attributes with Good, Caution, and Bad health indicators and reads temperatures from Linux hwmon interfaces.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Hardware topology</h3>
   
   <ul class="feature-list"><li>Separates NVMe controllers (such as <code>/dev/nvme0</code>) from namespaces (<code>/dev/nvme0n1</code>).</li>
 <li>Inspects physical form factors, PCIe link speed/width, USB speeds, and RAID/ZFS/LVM/dm-crypt backing devices.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Graphical, headless, and test modes</h3>
   
   <ul class="feature-list"><li>Run <code>puls-diskinfo</code> for the GTK4 interface, <code>--headless</code> for terminal output, or <code>--json</code> for machine-readable scans.</li>
 <li>Use <code>--mock-disk</code> to preview UI states with simulated drives; Meson tests cover S.M.A.R.T. JSON parsing and policy validation.</li></ul>
+  
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -133,7 +136,7 @@
           <div><dt>Stack</dt><dd>Linux · C + GTK4 + Meson</dd></div>
           <div><dt>Category</dt><dd>System tools</dd></div>
           <div><dt>Language</dt><dd>C</dd></div>
-          
+          <div><dt>License</dt><dd>GPL-3.0-or-later</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/puls-diskinfo" target="_blank" rel="noopener noreferrer">word-sys/puls-diskinfo</a></dd></div>
         </dl>
       </section>

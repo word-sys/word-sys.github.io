@@ -72,16 +72,37 @@
   <ul class="feature-list"><li>Build vector paths through the immutable path API and render into reusable surfaces, or use the Cairo-compatible stateful API when porting existing drawing code.</li>
 <li>Geometry, path flattening, tile binning, and analytic rasterization are implemented in pure Rust.</li>
 <li>A reusable frame arena and tile scratch buffers avoid steady-state allocations after warm-up.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Color precision and codecs</h3>
   
   <ul class="feature-list"><li>Composites in linear-light premultiplied color with wide-gamut Display P3 and floating-point HDR paths.</li>
 <li>Designed for bit-exact deterministic output across debug and release builds.</li>
 <li>Includes PNG support out of the box, with JPEG available behind a Cargo feature flag.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Safety and targets</h3>
   <p>The core forbids unsafe code, requires no OS services, and compiles for desktop, embedded, and WebAssembly targets without third-party Rust crates.</p>
   
+  
+</section><section class="guide-section">
+  <h3>Rust API example</h3>
+  <p>Build vector paths with the immutable <code>PathBuilder</code> API and render directly into a <code>Surface</code>:</p>
+  
+  <pre class="command-block"><code>use zerovg::{Color, Context, FillRule, PathBuilder, Rect, Surface};
+
+fn main() -&gt; zerovg::Result&lt;()&gt; {
+    let mut surface = Surface::new_rgba8(256, 256)?;
+    let mut pb = PathBuilder::new();
+    pb.push_rounded_rect(Rect::new(24.0, 24.0, 232.0, 232.0), 28.0, 28.0);
+    let card = pb.finish();
+
+    let mut ctx = Context::new(&amp;mut surface);
+    ctx.clear(Color::from_hex(0x141821));
+    ctx.fill_with_paint(&amp;card, FillRule::NonZero, Color::from_hex(0x1E293B));
+    ctx.finish()?;
+    surface.save_png(&quot;output.png&quot;)
+}</code></pre>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -106,7 +127,7 @@ cargo test --no-default-features</code></pre>
           <div><dt>Stack</dt><dd>Desktop, Embedded, Wasm · Rust (no_std)</dd></div>
           <div><dt>Category</dt><dd>Graphics libraries</dd></div>
           <div><dt>Language</dt><dd>Rust</dd></div>
-          
+          <div><dt>License</dt><dd>Apache-2.0</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/zerovg" target="_blank" rel="noopener noreferrer">word-sys/zerovg</a></dd></div>
         </dl>
       </section>

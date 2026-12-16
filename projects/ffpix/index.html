@@ -71,17 +71,20 @@
   <ul class="feature-list"><li>Dimensions, strides, offsets, and buffer calculations use checked arithmetic and return explicit error codes instead of panicking on malformed input.</li>
 <li>Resource budgets bound image dimensions, memory usage, frame counts, metadata, recursion depth, and decompression ratios.</li>
 <li>Unsafe code is isolated to FFI boundaries and runtime-dispatched SIMD hot loops backed by scalar reference implementations.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Verification</h3>
   <p>Verified across the Cargo workspace with unit tests and strict Clippy checks (warnings treated as errors).</p>
+  
   
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
         <p>Currently distributed as source: clone the Cargo workspace and build or test the Rust, C ABI, WebAssembly, and CLI crates directly.</p>
-        <p class="command-label">Run the workspace test suite</p>
-        <pre class="command-block"><code>cargo test --workspace</code></pre>
+        <p class="command-label">Run workspace tests and Clippy</p>
+        <pre class="command-block"><code>cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/ffpix#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>
@@ -98,7 +101,7 @@
           <div><dt>Stack</dt><dd>Rust, C ABI, Wasm, CLI · Pure Rust</dd></div>
           <div><dt>Category</dt><dd>Graphics libraries</dd></div>
           <div><dt>Language</dt><dd>Rust</dd></div>
-          
+          <div><dt>License</dt><dd>Apache-2.0</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/ffpix" target="_blank" rel="noopener noreferrer">word-sys/ffpix</a></dd></div>
         </dl>
       </section>

@@ -71,9 +71,11 @@
   <h3>Supported output formats</h3>
   <p>Export PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown (GFM), EPUB, RTF, Typst, LaTeX, JSON AST, CSV, and XLSX.</p>
   
+  
 </section><section class="guide-section">
   <h3>Layout modes and API</h3>
   <p>Use Canvas mode when visual fidelity and exact page placement matter, or Flow mode when you need clean, reflowable text and semantic structure. Both modes are exposed through the Python API and CLI.</p>
+  
   
 </section><section class="guide-section">
   <h3>CLI examples</h3>
@@ -81,9 +83,23 @@
   <ul class="feature-list"><li>Export a visually positioned Word document with <code>anyconvert input.pdf -f docx -m canvas -o output.docx</code>.</li>
 <li>Export tables to Excel with <code>anyconvert report.pdf -f xlsx --export-tables-only</code> or target one table with <code>--table-index</code>.</li>
 <li>Extract images alongside Markdown, Typst, or LaTeX with <code>--extract-images</code>, or dump a structured JSON AST with <code>-f json</code>.</li></ul>
+  
+</section><section class="guide-section">
+  <h3>Python API example</h3>
+  <p>Call <code>convert()</code> directly from Python with either <code>ConversionMode.CANVAS</code> or <code>ConversionMode.FLOW</code>:</p>
+  
+  <pre class="command-block"><code>from anyconvert import convert, ConversionMode
+
+convert(
+    input_path=&quot;input.pdf&quot;,
+    output_format=&quot;docx&quot;,
+    output_path=&quot;output.docx&quot;,
+    mode=ConversionMode.CANVAS,
+)</code></pre>
 </section><section class="guide-section">
   <h3>Known format limitations</h3>
   <p>Portrait PDF pages exported to ODP or PPTX currently use a widescreen slide size.</p>
+  
   
 </section>
       </section>
@@ -109,7 +125,7 @@ anyconvert --help</code></pre>
           <div><dt>Stack</dt><dd>Cross-platform · Python stdlib</dd></div>
           <div><dt>Category</dt><dd>Developer tools</dd></div>
           <div><dt>Language</dt><dd>Python</dd></div>
-          
+          <div><dt>License</dt><dd>Apache-2.0</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/anyconvert" target="_blank" rel="noopener noreferrer">word-sys/anyconvert</a></dd></div>
         </dl>
       </section>

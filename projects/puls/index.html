@@ -59,27 +59,39 @@
         <h2 id="screenshots-title">Screenshots</h2>
         <div class="screenshot-gallery"><figure class="gallery-item">
   <a href="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot0.png" target="_blank" rel="noopener noreferrer">
-    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot0.png" alt="PULS terminal system overview" loading="lazy">
+    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot0.png" alt="PULS dashboard and system overview" loading="lazy">
   </a>
-  <figcaption>System overview</figcaption>
+  <figcaption>Dashboard &amp; system overview</figcaption>
 </figure>
 <figure class="gallery-item">
   <a href="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot1.png" target="_blank" rel="noopener noreferrer">
-    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot1.png" alt="PULS process management view" loading="lazy">
+    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot1.png" alt="PULS hierarchical process tree" loading="lazy">
   </a>
-  <figcaption>Process management</figcaption>
+  <figcaption>Hierarchical process tree</figcaption>
 </figure>
 <figure class="gallery-item">
   <a href="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot2.png" target="_blank" rel="noopener noreferrer">
-    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot2.png" alt="PULS system monitoring screen" loading="lazy">
+    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot2.png" alt="PULS CPU and NUMA architecture view" loading="lazy">
   </a>
-  <figcaption>Live system monitoring</figcaption>
+  <figcaption>CPU &amp; NUMA architecture</figcaption>
 </figure>
 <figure class="gallery-item">
   <a href="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot3.png" target="_blank" rel="noopener noreferrer">
-    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot3.png" alt="PULS additional terminal interface view" loading="lazy">
+    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot3.png" alt="PULS memory and swap allocation view" loading="lazy">
   </a>
-  <figcaption>Additional system tools view</figcaption>
+  <figcaption>Memory &amp; swap allocation</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot6.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot6.png" alt="PULS multi-GPU monitoring view" loading="lazy">
+  </a>
+  <figcaption>Multi-GPU monitoring</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot8.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/screenshots/screenshot8.png" alt="PULS systemd services and timers view" loading="lazy">
+  </a>
+  <figcaption>Systemd services &amp; timers</figcaption>
 </figure></div>
       </section>
       <section class="content-panel" aria-labelledby="features-title">
@@ -98,21 +110,25 @@
   <ul class="feature-list"><li>Inspect per-core CPU usage, memory and swap, ZRAM, storage capacity and I/O latency, network interfaces, and Linux pressure-stall information.</li>
 <li>GPU telemetry covers NVIDIA, AMD, and Intel hardware where the corresponding system interfaces are available.</li>
 <li>Inspect sockets, Wi-Fi signal data, hardware sensors, and detailed process information.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Processes, containers, and services</h3>
   
   <ul class="feature-list"><li>Switch between process lists and a hierarchical process tree; inspect process details and adjust scheduling controls.</li>
 <li>Manage Docker and rootless Podman containers through their local sockets.</li>
 <li>Browse system and user systemd units, scheduled timers, boot timing, and structured journal logs.</li></ul>
+  
 </section><section class="guide-section">
   <h3>System configuration and diagnostics</h3>
   
   <ul class="feature-list"><li>Switch between GRUB, systemd-boot, kernel command-line, and selected live /proc/sys settings.</li>
 <li>Export a headless JSON or Markdown diagnostic snapshot, or record and replay JSONL telemetry sessions.</li>
 <li>The terminal interface includes multiple languages and themes, mouse input, and keyboard navigation.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Linux integration</h3>
   <p>PULS reads Linux /proc and /sys telemetry directly and includes its own terminal renderer. Optional hardware and container readings depend on available kernel interfaces, device drivers, and local container sockets.</p>
+  
   
 </section>
       </section>
@@ -142,7 +158,7 @@ cargo run --release</code></pre>
           <div><dt>Stack</dt><dd>Linux (x86_64, ARM64) · Rust TUI</dd></div>
           <div><dt>Category</dt><dd>System tools</dd></div>
           <div><dt>Language</dt><dd>Rust</dd></div>
-          
+          <div><dt>License</dt><dd>GPL-3.0</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/puls" target="_blank" rel="noopener noreferrer">word-sys/puls</a></dd></div>
         </dl>
       </section>

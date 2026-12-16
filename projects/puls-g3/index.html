@@ -55,7 +55,15 @@
         <h2 id="overview-title">Overview</h2>
         <p>PULS-G3 brings the PULS Linux monitoring and administration toolkit to a GTK3 desktop window with a dark, terminal-inspired interface—giving desktop users quick tabs for live telemetry, systemd services, journald logs, and boot configuration.</p>
       </section>
-      
+      <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <div class="screenshot-gallery"><figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/screenshots/screenshot.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/screenshots/screenshot.png" alt="PULS-G3 GTK3 desktop system monitoring and administration window" loading="lazy">
+  </a>
+  <figcaption>PULS-G3 desktop interface</figcaption>
+</figure></div>
+      </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list"><li>Monitor per-core CPU, memory, disk, network, sensors, and multi-vendor GPU telemetry.</li>
@@ -71,11 +79,13 @@
   
   <ul class="feature-list"><li>Reads Linux <code>/proc</code> data directly and integrates with <code>systemctl</code> and <code>journalctl</code>.</li>
 <li>Service and boot edits elevate cleanly via <code>pkexec</code> when launched as a regular user.</li></ul>
+  
 </section><section class="guide-section">
   <h3>Source build dependencies</h3>
   
   <ul class="feature-list"><li>Requires Rust, GTK3 development libraries, <code>pkg-config</code>, and a C build toolchain.</li>
 <li>Package lists for Debian/Ubuntu, Arch, and Fedora are included in the repository.</li></ul>
+  
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
@@ -99,7 +109,7 @@
           <div><dt>Stack</dt><dd>Linux · Rust + GTK3</dd></div>
           <div><dt>Category</dt><dd>Linux desktop</dd></div>
           <div><dt>Language</dt><dd>Rust</dd></div>
-          
+          <div><dt>License</dt><dd>GPL-3.0</dd></div>
           <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/puls-g3" target="_blank" rel="noopener noreferrer">word-sys/puls-g3</a></dd></div>
         </dl>
       </section>

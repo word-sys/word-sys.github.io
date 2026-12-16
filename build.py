@@ -129,6 +129,7 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
         project["language"],
         project["status"],
         project["stack"],
+        project["license"],
         project["summary"],
         project["description"],
         project["availability"],
@@ -301,11 +302,17 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
                 f"<li>{render_inline(item)}</li>" for item in section["items"]
             )
             items = f'<ul class="feature-list">{list_items}</ul>'
+        code_block = (
+            f'<pre class="command-block"><code>{escape(section["code"])}</code></pre>'
+            if section.get("code")
+            else ""
+        )
         detail_sections.append(
             f"""<section class="guide-section">
   <h3>{escape(section["title"])}</h3>
   {paragraph}
   {items}
+  {code_block}
 </section>"""
         )
     screenshots = ""
@@ -447,7 +454,7 @@ def load_projects() -> list[dict[str, Any]]:
         if slug in seen:
             raise ValueError(f"Duplicate project slug: {slug}")
         seen.add(slug)
-        for field in ("name", "category", "language", "status", "stack", "summary", "description", "features", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
+        for field in ("name", "category", "language", "status", "stack", "license", "summary", "description", "features", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
         for image in project.get("screenshots", []):
@@ -456,7 +463,7 @@ def load_projects() -> list[dict[str, Any]]:
         if not project["quickStart"].get("label") or not project["quickStart"].get("command"):
             raise ValueError(f"Project {slug!r} has an incomplete quick-start block")
         for section in project["detailSections"]:
-            if not section.get("title") or not (section.get("paragraph") or section.get("items")):
+            if not section.get("title") or not (section.get("paragraph") or section.get("items") or section.get("code")):
                 raise ValueError(f"Project {slug!r} has an incomplete detail section")
         for contributor in project["contributors"]:
             if not all(contributor.get(field) for field in ("login", "url", "avatar")):
