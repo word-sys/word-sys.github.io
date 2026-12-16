@@ -11,12 +11,28 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent
 PROJECTS_FILE = ROOT / "projects.json"
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+INLINE_CODE_PATTERN = re.compile(r"`([^`]+)`")
 AUTHOR_AVATAR = "https://avatars.githubusercontent.com/u/149316539?v=4"
 AUTHOR_NAME = "Barın Güzeldemirci"
 
 
 def escape(value: str) -> str:
     return html.escape(value, quote=True)
+
+
+def render_inline(value: str) -> str:
+    parts: list[str] = []
+    last = 0
+    for match in INLINE_CODE_PATTERN.finditer(value):
+        parts.append(escape(value[last : match.start()]))
+        parts.append(f"<code>{escape(match.group(1))}</code>")
+        last = match.end()
+    parts.append(escape(value[last:]))
+    return "".join(parts)
+
+
+def strip_backticks(value: str) -> str:
+    return INLINE_CODE_PATTERN.sub(r"\1", value)
 
 
 def project_link(project: dict[str, Any], prefix: str = "") -> str:
@@ -120,7 +136,7 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
         *project["features"],
         *project.get("keywords", []),
     ]
-    search_text = " ".join(search_parts).lower()
+    search_text = strip_backticks(" ".join(search_parts)).lower()
     source_label = "Flathub" if project.get("flathub") else ("PyPI" if project.get("pypi") else "GitHub")
     source_url = (
         project["flathub"]["url"]
@@ -133,7 +149,7 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
         else ""
     )
     reason = (
-        f'<p class="featured-reason">{escape(project["featuredReason"])}</p>'
+        f'<p class="featured-reason">{render_inline(project["featuredReason"])}</p>'
         if featured and project.get("featuredReason")
         else ""
     )
@@ -143,7 +159,7 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
     <span class="card-language">{escape(project["language"])}</span>
   </div>
   {reason}
-  <p>{escape(project["summary"])}</p>
+  <p>{render_inline(project["summary"])}</p>
   {badges(project, include_distribution=True)}
   <div class="card-links">
     <a href="{project_link(project)}">Project details <span aria-hidden="true">&gt;</span></a>
@@ -264,10 +280,10 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
     if project.get("pypi"):
         links.append(action_link(project["pypi"]["label"], project["pypi"]["url"]))
 
-    feature_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["features"])
+    feature_items = "\n".join(f"<li>{render_inline(item)}</li>" for item in project["features"])
     notes_panel = ""
     if project.get("notes"):
-        note_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["notes"])
+        note_items = "\n".join(f"<li>{render_inline(item)}</li>" for item in project["notes"])
         notes_panel = f"""<section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
         <ul class="feature-list">{note_items}</ul>
@@ -275,14 +291,14 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
     detail_sections = []
     for section in project["detailSections"]:
         paragraph = (
-            f'<p>{escape(section["paragraph"])}</p>'
+            f'<p>{render_inline(section["paragraph"])}</p>'
             if section.get("paragraph")
             else ""
         )
         items = ""
         if section.get("items"):
             list_items = "\n".join(
-                f"<li>{escape(item)}</li>" for item in section["items"]
+                f"<li>{render_inline(item)}</li>" for item in section["items"]
             )
             items = f'<ul class="feature-list">{list_items}</ul>'
         detail_sections.append(
@@ -360,13 +376,13 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
     </div>
     <div class="detail-actions">{buttons}</div>
   </header>
-  <p class="detail-lead">{escape(project["summary"])}</p>
+  <p class="detail-lead">{render_inline(project["summary"])}</p>
 
   <div class="detail-layout">
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>{escape(project["description"])}</p>
+        <p>{render_inline(project["description"])}</p>
       </section>
       {screenshots}
       <section class="content-panel" aria-labelledby="features-title">
@@ -380,7 +396,7 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>{escape(project["gettingStarted"])}</p>
+        <p>{render_inline(project["gettingStarted"])}</p>
         <p class="command-label">{escape(project["quickStart"]["label"])}</p>
         <pre class="command-block"><code>{escape(project["quickStart"]["command"])}</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="{escape(project["repo"])}#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
@@ -389,7 +405,7 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>{escape(project["availability"])}</p>
+        <p>{render_inline(project["availability"])}</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>
@@ -415,7 +431,7 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
 </main>"""
     return page(
         f'{project["name"]} - word-sys',
-        project["summary"],
+        strip_backticks(project["summary"]),
         body,
         "../../assets/site.css",
     )
@@ -434,8 +450,9 @@ def load_projects() -> list[dict[str, Any]]:
         for field in ("name", "category", "language", "status", "stack", "summary", "description", "features", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
-        if project.get("screenshots") and len(project["screenshots"]) not in (2, 4):
-            raise ValueError(f"Project {slug!r} must have 2 or 4 screenshots")
+        for image in project.get("screenshots", []):
+            if not all(image.get(field) for field in ("src", "alt", "caption")):
+                raise ValueError(f"Project {slug!r} has an incomplete screenshot entry")
         if not project["quickStart"].get("label") or not project["quickStart"].get("command"):
             raise ValueError(f"Project {slug!r} has an incomplete quick-start block")
         for section in project["detailSections"]:

@@ -661,7 +661,22 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+code {
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+}
+
+p code,
+li code {
+  padding: 1px 5px;
+  border: 1px solid var(--neutral-border);
+  background: var(--badge-bg);
+}
+
 .command-block code {
+  border: 0;
+  padding: 0;
+  background: transparent;
   font: inherit;
 }
 

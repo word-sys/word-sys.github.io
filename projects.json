@@ -235,12 +235,12 @@
     "stack": "Desktop, Embedded, Wasm · Rust (no_std)",
     "related": ["ffpix"],
     "summary": "A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.",
-    "description": "ZeroVG is a pure-Rust 2D graphics engine built around a no_std + alloc core with zero third-party crate dependencies. I wrote it to give desktop, embedded, and WebAssembly targets deterministic rendering, vector geometry, typography, and image codecs without pulling in system graphics stacks.",
+    "description": "ZeroVG is a pure-Rust 2D graphics engine built around a `no_std + alloc` core with zero third-party crate dependencies. I wrote it to give desktop, embedded, and WebAssembly targets deterministic rendering, vector geometry, typography, and image codecs without pulling in system graphics stacks.",
     "features": [
       "Immutable path-building API alongside a Cairo-compatible stateful API.",
       "Analytic tiled rasterization, geometry flattening, and built-in typography.",
       "Linear-light premultiplied compositing with Display P3 and HDR paths.",
-      "Safe Rust no_std + alloc core with built-in PNG and optional JPEG support."
+      "Safe Rust `no_std + alloc` core with built-in PNG and optional JPEG support."
     ],
     "detailSections": [
       {

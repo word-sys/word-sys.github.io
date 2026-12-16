@@ -52,12 +52,12 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>I created PkgBox to make handling downloaded Linux software—AppImages, `.deb`, `.rpm`, Flatpak files, and standalone binaries—less fragmented. Drop a package into the GTK window to inspect what it is and install or manage it in one workflow.</p>
+        <p>I created PkgBox to make handling downloaded Linux software—AppImages, <code>.deb</code>, <code>.rpm</code>, Flatpak files, and standalone binaries—less fragmented. Drop a package into the GTK window to inspect what it is and install or manage it in one workflow.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Inspect and install AppImage and Debian (`.deb`) packages.</li>
+        <ul class="feature-list"><li>Inspect and install AppImage and Debian (<code>.deb</code>) packages.</li>
 <li>Handle RPM packages and Flatpak bundles, refs, or repositories.</li>
 <li>Manage standalone executables and install scripts.</li>
 <li>Drag-and-drop GTK3 desktop interface built in Go.</li></ul>
@@ -68,19 +68,19 @@
         <section class="guide-section">
   <h3>Supported package formats</h3>
   
-  <ul class="feature-list"><li>AppImage and Debian (`.deb`) packages.</li>
+  <ul class="feature-list"><li>AppImage and Debian (<code>.deb</code>) packages.</li>
 <li>RPM packages and Flatpak bundles, references, or repositories.</li>
 <li>Standalone binaries and scripts.</li></ul>
 </section><section class="guide-section">
   <h3>Build and test</h3>
   
-  <ul class="feature-list"><li>Requires Go 1.18+, GTK3 development headers, `pkg-config`, and `gcc`.</li>
-<li>Build `bin/pkgbox` from `./cmd/pkgbox`, then verify with `scripts/test_all.sh`.</li></ul>
+  <ul class="feature-list"><li>Requires Go 1.18+, GTK3 development headers, <code>pkg-config</code>, and <code>gcc</code>.</li>
+<li>Build <code>bin/pkgbox</code> from <code>./cmd/pkgbox</code>, then verify with <code>scripts/test_all.sh</code>.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>Currently source-only: install Go 1.18+ and GTK3 development headers, then compile `bin/pkgbox` directly from `./cmd/pkgbox`.</p>
+        <p>Currently source-only: install Go 1.18+ and GTK3 development headers, then compile <code>bin/pkgbox</code> directly from <code>./cmd/pkgbox</code>.</p>
         <p class="command-label">Build and launch</p>
         <pre class="command-block"><code>go build -o bin/pkgbox ./cmd/pkgbox
 ./bin/pkgbox</code></pre>

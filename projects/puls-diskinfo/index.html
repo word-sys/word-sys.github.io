@@ -103,18 +103,18 @@
 </section><section class="guide-section">
   <h3>Hardware topology</h3>
   
-  <ul class="feature-list"><li>Separates NVMe controllers (such as `/dev/nvme0`) from namespaces (`/dev/nvme0n1`).</li>
+  <ul class="feature-list"><li>Separates NVMe controllers (such as <code>/dev/nvme0</code>) from namespaces (<code>/dev/nvme0n1</code>).</li>
 <li>Inspects physical form factors, PCIe link speed/width, USB speeds, and RAID/ZFS/LVM/dm-crypt backing devices.</li></ul>
 </section><section class="guide-section">
   <h3>Graphical, headless, and test modes</h3>
   
-  <ul class="feature-list"><li>Run `puls-diskinfo` for the GTK4 interface, `--headless` for terminal output, or `--json` for machine-readable scans.</li>
-<li>Use `--mock-disk` to preview UI states with simulated drives; Meson tests cover S.M.A.R.T. JSON parsing and policy validation.</li></ul>
+  <ul class="feature-list"><li>Run <code>puls-diskinfo</code> for the GTK4 interface, <code>--headless</code> for terminal output, or <code>--json</code> for machine-readable scans.</li>
+<li>Use <code>--mock-disk</code> to preview UI states with simulated drives; Meson tests cover S.M.A.R.T. JSON parsing and policy validation.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>Download the x86_64 Linux binary, archive, or `.deb` package from GitHub Releases, or build and install from source with Meson.</p>
+        <p>Download the x86_64 Linux binary, archive, or <code>.deb</code> package from GitHub Releases, or build and install from source with Meson.</p>
         <p class="command-label">Run a headless scan with JSON output</p>
         <pre class="command-block"><code>puls-diskinfo --headless --json</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls-diskinfo#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
