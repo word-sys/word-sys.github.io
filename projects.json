@@ -1,6 +1,9 @@
 [
   {
     "slug": "word-sys-pdf-editor",
+    "featured": true,
+    "featuredReason": "TEKNOFEST 2025 1st Place · Official Flathub app",
+    "keywords": ["pardus", "teknofest", "ocr", "gtk4", "libadwaita", "flatpak", "flathub", "appimage", "deb"],
     "repo": "https://github.com/word-sys/word-sys-pdf-editor",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"},
@@ -100,6 +103,9 @@
   },
   {
     "slug": "kratel",
+    "featured": true,
+    "featuredReason": "Offline-first inventory · Linux, macOS & Windows",
+    "keywords": ["sqlite", "barcode", "inventory", "warehouse", "excel", "csv"],
     "repo": "https://github.com/word-sys/kratel",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
@@ -224,6 +230,7 @@
   },
   {
     "slug": "zerovg",
+    "keywords": ["2d", "vector", "wasm", "webassembly", "no_std", "rasterizer", "typography", "cairo"],
     "repo": "https://github.com/word-sys/zerovg",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
@@ -279,6 +286,7 @@
   },
   {
     "slug": "ffpix",
+    "keywords": ["wasm", "webassembly", "simd", "c abi", "image", "streaming"],
     "repo": "https://github.com/word-sys/ffpix",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
@@ -331,6 +339,9 @@
   },
   {
     "slug": "anyconvert",
+    "featured": true,
+    "featuredReason": "Published on PyPI · Powers PDF Editor exports",
+    "keywords": ["pypi", "pdf", "docx", "markdown", "typst", "latex", "xlsx", "epub", "html"],
     "repo": "https://github.com/word-sys/anyconvert",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
@@ -469,6 +480,9 @@
   },
   {
     "slug": "puls",
+    "featured": true,
+    "featuredReason": "Flagship TUI monitor · Static Linux & .deb builds",
+    "keywords": ["tui", "terminal", "systemd", "docker", "podman", "grub", "telemetry", "deb"],
     "repo": "https://github.com/word-sys/puls",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}

@@ -1,22 +1,29 @@
 "use strict";
 
 const searchInput = document.querySelector("#project-search");
-const projectCards = Array.from(document.querySelectorAll(".project-card"));
+const projectCards = Array.from(document.querySelectorAll("#project-grid .project-card"));
 const projectCount = document.querySelector("#project-count");
 const noResults = document.querySelector("#no-results");
 
 if (searchInput && projectCount && noResults) {
+  const totalCount = projectCards.length;
+
   const updateProjects = () => {
-    const query = searchInput.value.trim().toLowerCase();
+    const terms = searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let visibleCount = 0;
 
     for (const card of projectCards) {
-      const matches = card.dataset.search.includes(query);
+      const searchText = card.dataset.search || "";
+      const matches = terms.every((term) => searchText.includes(term));
       card.hidden = !matches;
       if (matches) visibleCount += 1;
     }
 
-    projectCount.textContent = `${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
+    if (terms.length === 0) {
+      projectCount.textContent = `${totalCount} ${totalCount === 1 ? "project" : "projects"}`;
+    } else {
+      projectCount.textContent = `Showing ${visibleCount} of ${totalCount} ${totalCount === 1 ? "project" : "projects"}`;
+    }
     noResults.hidden = visibleCount > 0;
   };
 

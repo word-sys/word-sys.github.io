@@ -228,15 +228,22 @@ h1 {
 
 .intro-copy > p:not(.eyebrow) {
   max-width: 670px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   color: var(--text-secondary);
   font-size: 16px;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
 }
 
 .intro-note {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 18px;
   background: var(--surface-muted);
   border: 1px solid var(--border);
@@ -250,12 +257,13 @@ h1 {
 
 .intro-note strong {
   color: var(--accent-link);
-  font-size: 23px;
+  font-size: 22px;
 }
 
-.intro-note > span:last-child {
+.intro-note-meta {
   color: var(--text-muted);
   font-size: 13px;
+  line-height: 1.45;
 }
 
 .button {
@@ -308,6 +316,43 @@ h1 {
 .section-heading h2 {
   margin: 0;
   font-size: 25px;
+}
+
+.section-lead {
+  margin: 8px 0 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  max-width: 700px;
+}
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.suite-card {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.suite-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.suite-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.featured-reason {
+  margin: 0 0 8px;
+  color: var(--accent-link);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .search-wrap {
@@ -863,7 +908,8 @@ h1 {
     width: 100%;
   }
 
-  .project-grid {
+  .project-grid,
+  .suite-grid {
     grid-template-columns: 1fr;
   }
 

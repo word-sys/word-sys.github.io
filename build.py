@@ -32,11 +32,27 @@ def action_link(label: str, url: str, style: str = "") -> str:
     )
 
 
-def badges(project: dict[str, Any]) -> str:
+def distribution_label(project: dict[str, Any]) -> str:
+    if project.get("flathub"):
+        return "Flathub"
+    if project.get("pypi"):
+        return "PyPI"
+    if project.get("releaseDownloads"):
+        return "Packaged release"
+    return "Source only"
+
+
+def badges(project: dict[str, Any], include_distribution: bool = False) -> str:
+    dist_badge = (
+        f'<span class="badge badge-muted">{escape(distribution_label(project))}</span>'
+        if include_distribution
+        else ""
+    )
     return (
         '<div class="badges">'
         f'<span class="badge">{escape(project["category"])}</span>'
         f'<span class="badge badge-muted">{escape(project["language"])}</span>'
+        f"{dist_badge}"
         "</div>"
     )
 
@@ -66,7 +82,8 @@ def page(title: str, description: str, body: str, stylesheet: str, script: str =
         </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="{("../../" if script == "" else "")}index.html#projects">Projects</a>
+        <a href="{("../../" if script == "" else "")}index.html#featured">Featured</a>
+        <a href="{("../../" if script == "" else "")}index.html#projects">All projects</a>
         <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -83,15 +100,33 @@ def page(title: str, description: str, body: str, stylesheet: str, script: str =
 """
 
 
-def render_card(project: dict[str, Any]) -> str:
-    search_text = " ".join(
-        [project["name"], project["category"], project["language"], project["summary"]]
-    ).lower()
-    source_label = "Flathub" if project.get("flathub") else "GitHub"
-    source_url = project["flathub"]["url"] if project.get("flathub") else project["repo"]
+def render_card(project: dict[str, Any], featured: bool = False) -> str:
+    search_parts = [
+        project["name"],
+        project["category"],
+        project["language"],
+        project["summary"],
+        project["description"],
+        project["availability"],
+        distribution_label(project),
+        *project["features"],
+        *project.get("keywords", []),
+    ]
+    search_text = " ".join(search_parts).lower()
+    source_label = "Flathub" if project.get("flathub") else ("PyPI" if project.get("pypi") else "GitHub")
+    source_url = (
+        project["flathub"]["url"]
+        if project.get("flathub")
+        else (project["pypi"]["url"] if project.get("pypi") else project["repo"])
+    )
     icon = (
         f'<img class="card-icon" src="{escape(project["icon"])}" alt="" loading="lazy">'
         if project.get("icon")
+        else ""
+    )
+    reason = (
+        f'<p class="featured-reason">{escape(project["featuredReason"])}</p>'
+        if featured and project.get("featuredReason")
         else ""
     )
     return f"""<article class="project-card" data-search="{escape(search_text)}">
@@ -99,8 +134,9 @@ def render_card(project: dict[str, Any]) -> str:
     <div class="card-title">{icon}<h3><a href="{project_link(project)}">{escape(project["name"])}</a></h3></div>
     <span class="card-language">{escape(project["language"])}</span>
   </div>
+  {reason}
   <p>{escape(project["summary"])}</p>
-  {badges(project)}
+  {badges(project, include_distribution=True)}
   <div class="card-links">
     <a href="{project_link(project)}">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="{project_link(project)}#contributors">{len(project["contributors"])} { "contributor" if len(project["contributors"]) == 1 else "contributors" }</a>
@@ -110,31 +146,82 @@ def render_card(project: dict[str, Any]) -> str:
 
 
 def render_home(projects: list[dict[str, Any]]) -> str:
+    featured_projects = [project for project in projects if project.get("featured")]
+    featured_cards = "\n".join(render_card(project, featured=True) for project in featured_projects)
     cards = "\n".join(render_card(project) for project in projects)
+    packaged_count = sum(
+        1
+        for project in projects
+        if project.get("flathub") or project.get("pypi") or project.get("releaseDownloads")
+    )
+    source_only_count = len(projects) - packaged_count
     body = f"""<main id="main" class="page-width main-content">
   <section class="intro-panel" aria-labelledby="intro-title">
     <div class="intro-copy">
-      <p class="eyebrow">Independent software projects</p>
+      <p class="eyebrow">Linux systems &amp; desktop developer</p>
       <h1 id="intro-title">Hello, I'm {AUTHOR_NAME}.</h1>
-      <p>I build practical software for Linux desktops, system administration, graphics, and everyday workflows. Browse the projects below for a longer overview, setup notes, and download links.</p>
-      <a class="button button-primary" href="#projects">Browse all projects</a>
+      <p>I build open-source software in Rust, Python, Go, C, and C++—from native GTK desktop applications and Linux system utilities to zero-dependency graphics and document engines.</p>
+      <p>Creator of <a href="projects/word-sys-pdf-editor/">word-sys's PDF Editor</a> (1st place, TEKNOFEST 2025 Pardus Development Competition), the <a href="#ecosystems">PULS system suite</a>, and <a href="projects/anyconvert/">anyconvert</a> on PyPI. Open to bug reports, pull requests, and technical collaboration via <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      <div class="intro-actions">
+        <a class="button button-primary" href="#projects">Browse all {len(projects)} projects</a>
+        <a class="button" href="#featured">Featured work</a>
+        <a class="button" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub (@word-sys)</a>
+      </div>
     </div>
     <aside class="intro-note">
-      <span class="note-label">Project index</span>
+      <span class="note-label">Portfolio snapshot</span>
       <strong>{len(projects)} projects</strong>
-      <span>Open source | Built with care</span>
+      <span class="intro-note-meta">{packaged_count} packaged (Flathub, PyPI, .deb, binaries) · {source_only_count} source &amp; libraries</span>
+      <span class="intro-note-meta">TEKNOFEST 2025 1st Place · Pardus</span>
     </aside>
+  </section>
+
+  <section id="featured" class="projects-section" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Start here</p>
+        <h2 id="featured-title">Featured projects</h2>
+      </div>
+    </div>
+    <p class="section-lead">Flagship applications and published packages that are ready to install or test right away.</p>
+    <div id="featured-grid" class="project-grid">
+      {featured_cards}
+    </div>
+  </section>
+
+  <section id="ecosystems" class="projects-section" aria-labelledby="ecosystems-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">How the work connects</p>
+        <h2 id="ecosystems-title">Project suites &amp; core engines</h2>
+      </div>
+    </div>
+    <p class="section-lead">Several repositories share components or belong to a common toolkit.</p>
+    <div class="suite-grid">
+      <article class="suite-card">
+        <h3>PULS System Suite</h3>
+        <p><a href="projects/puls/">PULS</a> (terminal) and <a href="projects/puls-g3/">PULS-G3</a> (GTK3) handle live Linux monitoring and services, paired with <a href="projects/puls-diskinfo/">PULS DiskInfo</a> for S.M.A.R.T. drive health and <a href="projects/puls-kernel-mgr/">PULS Kernel/GRUB Manager</a> for boot recovery.</p>
+      </article>
+      <article class="suite-card">
+        <h3>Document &amp; PDF Stack</h3>
+        <p><a href="projects/word-sys-pdf-editor/">word-sys's PDF Editor</a> delivers full desktop editing, OCR, forms, and signing on Flathub, bundling <a href="projects/anyconvert/">anyconvert</a> (also on PyPI) for standalone document conversion.</p>
+      </article>
+      <article class="suite-card">
+        <h3>Zero-Dependency Engines</h3>
+        <p><a href="projects/zerovg/">ZeroVG</a> (2D vector graphics in <code>no_std</code> Rust), <a href="projects/ffpix/">ffpix</a> (streaming image pipeline for Rust, C, and Wasm), and <a href="projects/nanovec/">nanovec</a> (embedded vector database in C).</p>
+      </article>
+    </div>
   </section>
 
   <section id="projects" class="projects-section" aria-labelledby="projects-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">The work</p>
-        <h2 id="projects-title">Projects</h2>
+        <p class="eyebrow">Complete index</p>
+        <h2 id="projects-title">All projects</h2>
       </div>
       <label class="search-wrap" for="project-search">
         <span>Find a project</span>
-        <input id="project-search" type="search" placeholder="Search by name, language, or topic" autocomplete="off">
+        <input id="project-search" type="search" placeholder="Search by name, language, or feature (e.g. pdf, rust, gtk4)" autocomplete="off">
       </label>
     </div>
     <p id="project-count" class="project-count" aria-live="polite">{len(projects)} projects</p>
@@ -145,8 +232,8 @@ def render_home(projects: list[dict[str, Any]]) -> str:
   </section>
 </main>"""
     return page(
-        "word-sys - Projects",
-        "A portfolio of software projects by word-sys, with individual project pages, source links, and available downloads.",
+        f"{AUTHOR_NAME} (@word-sys) - Open-Source Projects",
+        "Open-source portfolio of Barın Güzeldemirci (@word-sys): Linux desktop apps, system administration tools, graphics libraries, and document engines in Rust, Python, Go, C, and C++.",
         body,
         "assets/site.css",
         "assets/site.js",

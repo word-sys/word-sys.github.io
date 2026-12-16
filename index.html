@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="A portfolio of software projects by word-sys, with individual project pages, source links, and available downloads.">
-  <title>word-sys - Projects</title>
+  <meta name="description" content="Open-source portfolio of Barın Güzeldemirci (@word-sys): Linux desktop apps, system administration tools, graphics libraries, and document engines in Rust, Python, Go, C, and C++.">
+  <title>Barın Güzeldemirci (@word-sys) - Open-Source Projects</title>
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
@@ -21,7 +21,8 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html#projects">Projects</a>
+        <a href="index.html#featured">Featured</a>
+        <a href="index.html#projects">All projects</a>
         <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -29,233 +30,347 @@
   <main id="main" class="page-width main-content">
   <section class="intro-panel" aria-labelledby="intro-title">
     <div class="intro-copy">
-      <p class="eyebrow">Independent software projects</p>
+      <p class="eyebrow">Linux systems &amp; desktop developer</p>
       <h1 id="intro-title">Hello, I'm Barın Güzeldemirci.</h1>
-      <p>I build practical software for Linux desktops, system administration, graphics, and everyday workflows. Browse the projects below for a longer overview, setup notes, and download links.</p>
-      <a class="button button-primary" href="#projects">Browse all projects</a>
+      <p>I build open-source software in Rust, Python, Go, C, and C++—from native GTK desktop applications and Linux system utilities to zero-dependency graphics and document engines.</p>
+      <p>Creator of <a href="projects/word-sys-pdf-editor/">word-sys's PDF Editor</a> (1st place, TEKNOFEST 2025 Pardus Development Competition), the <a href="#ecosystems">PULS system suite</a>, and <a href="projects/anyconvert/">anyconvert</a> on PyPI. Open to bug reports, pull requests, and technical collaboration via <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      <div class="intro-actions">
+        <a class="button button-primary" href="#projects">Browse all 16 projects</a>
+        <a class="button" href="#featured">Featured work</a>
+        <a class="button" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub (@word-sys)</a>
+      </div>
     </div>
     <aside class="intro-note">
-      <span class="note-label">Project index</span>
+      <span class="note-label">Portfolio snapshot</span>
       <strong>16 projects</strong>
-      <span>Open source | Built with care</span>
+      <span class="intro-note-meta">7 packaged (Flathub, PyPI, .deb, binaries) · 9 source &amp; libraries</span>
+      <span class="intro-note-meta">TEKNOFEST 2025 1st Place · Pardus</span>
     </aside>
   </section>
 
-  <section id="projects" class="projects-section" aria-labelledby="projects-title">
+  <section id="featured" class="projects-section" aria-labelledby="featured-title">
     <div class="section-heading">
       <div>
-        <p class="eyebrow">The work</p>
-        <h2 id="projects-title">Projects</h2>
+        <p class="eyebrow">Start here</p>
+        <h2 id="featured-title">Featured projects</h2>
       </div>
-      <label class="search-wrap" for="project-search">
-        <span>Find a project</span>
-        <input id="project-search" type="search" placeholder="Search by name, language, or topic" autocomplete="off">
-      </label>
     </div>
-    <p id="project-count" class="project-count" aria-live="polite">16 projects</p>
-    <div id="project-grid" class="project-grid">
-      <article class="project-card" data-search="word-sys&#x27;s pdf editor linux desktop python a full-featured linux pdf editor for changing document content and working with pages, forms, signatures, and scans.">
+    <p class="section-lead">Flagship applications and published packages that are ready to install or test right away.</p>
+    <div id="featured-grid" class="project-grid">
+      <article class="project-card" data-search="word-sys&#x27;s pdf editor linux desktop python a full-featured linux pdf editor for changing document content and working with pages, forms, signatures, and scans. a native desktop pdf editor for pardus, debian, and other linux distributions. edit text, images, and objects in existing pdfs, then continue with document organization, ocr, forms, and digital-signature workflows. the project won first place in the teknofest 2025 pardus development competition. officially available on flathub. the latest github release includes appimage and .deb downloads for common linux architectures. flathub edit text, images, and other objects directly in pdf documents. organize and merge documents with a multi-page editing workspace. work with forms, ocr, and cryptographic digital signatures. native gtk4 and libadwaita desktop interface. pardus teknofest ocr gtk4 libadwaita flatpak flathub appimage deb">
   <div class="card-heading">
     <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/word_sys_pdf_editor/icons/hicolor/scalable/apps/io.github.word_sys.word-sys-pdf-editor.svg" alt="" loading="lazy"><h3><a href="projects/word-sys-pdf-editor/">word-sys&#x27;s PDF Editor</a></h3></div>
     <span class="card-language">Python</span>
   </div>
+  <p class="featured-reason">TEKNOFEST 2025 1st Place · Official Flathub app</p>
   <p>A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.</p>
-  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span></div>
+  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">Flathub</span></div>
   <div class="card-links">
     <a href="projects/word-sys-pdf-editor/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/word-sys-pdf-editor/#contributors">3 contributors</a>
     <a href="https://flathub.org/apps/io.github.word_sys.word-sys-pdf-editor" target="_blank" rel="noopener noreferrer">Flathub</a>
   </div>
 </article>
-<article class="project-card" data-search="kratel business tools go an offline-first inventory ledger that runs as a single application and stores its data in a portable sqlite database.">
+<article class="project-card" data-search="kratel business tools go an offline-first inventory ledger that runs as a single application and stores its data in a portable sqlite database. kratel is designed for workshops and small warehouses that need stock tracking without a hosted service or a large erp installation. import an existing spreadsheet, scan items with a usb barcode scanner or a phone on the local network, and keep the ledger and database under your control. prebuilt archives are published for linux, macos, and windows, including arm builds. packaged release append-only stock movement history with receiving, issuing, transfers, and adjustments. import excel and csv files, or paste tabular data directly. barcode workflows for usb scanners and mobile cameras over local wi-fi. portable sqlite storage, database backups, and undoable inventory actions. sqlite barcode inventory warehouse excel csv">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/kratel/">Kratel</a></h3></div>
     <span class="card-language">Go</span>
   </div>
+  <p class="featured-reason">Offline-first inventory · Linux, macOS &amp; Windows</p>
   <p>An offline-first inventory ledger that runs as a single application and stores its data in a portable SQLite database.</p>
-  <div class="badges"><span class="badge">Business tools</span><span class="badge badge-muted">Go</span></div>
+  <div class="badges"><span class="badge">Business tools</span><span class="badge badge-muted">Go</span><span class="badge badge-muted">Packaged release</span></div>
   <div class="card-links">
     <a href="projects/kratel/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/kratel/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/kratel" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="nanovec developer tools c a compact local vector database and similarity-search engine exposed through a c api.">
-  <div class="card-heading">
-    <div class="card-title"><h3><a href="projects/nanovec/">nanovec</a></h3></div>
-    <span class="card-language">C</span>
-  </div>
-  <p>A compact local vector database and similarity-search engine exposed through a C API.</p>
-  <div class="badges"><span class="badge">Developer tools</span><span class="badge badge-muted">C</span></div>
-  <div class="card-links">
-    <a href="projects/nanovec/">Project details <span aria-hidden="true">&gt;</span></a>
-    <a class="contributor-card-link" href="projects/nanovec/#contributors">1 contributor</a>
-    <a href="https://github.com/word-sys/nanovec" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-</article>
-<article class="project-card" data-search="zerovg graphics libraries rust a zero-dependency rust engine for 2d vector graphics, geometry, rasterization, and typography.">
-  <div class="card-heading">
-    <div class="card-title"><h3><a href="projects/zerovg/">ZeroVG</a></h3></div>
-    <span class="card-language">Rust</span>
-  </div>
-  <p>A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.</p>
-  <div class="badges"><span class="badge">Graphics libraries</span><span class="badge badge-muted">Rust</span></div>
-  <div class="card-links">
-    <a href="projects/zerovg/">Project details <span aria-hidden="true">&gt;</span></a>
-    <a class="contributor-card-link" href="projects/zerovg/#contributors">1 contributor</a>
-    <a href="https://github.com/word-sys/zerovg" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-</article>
-<article class="project-card" data-search="ffpix graphics libraries rust a streaming image-processing engine with a rust core, c abi, webassembly module, and command-line interface.">
-  <div class="card-heading">
-    <div class="card-title"><h3><a href="projects/ffpix/">ffpix</a></h3></div>
-    <span class="card-language">Rust</span>
-  </div>
-  <p>A streaming image-processing engine with a Rust core, C ABI, WebAssembly module, and command-line interface.</p>
-  <div class="badges"><span class="badge">Graphics libraries</span><span class="badge badge-muted">Rust</span></div>
-  <div class="card-links">
-    <a href="projects/ffpix/">Project details <span aria-hidden="true">&gt;</span></a>
-    <a class="contributor-card-link" href="projects/ffpix/#contributors">1 contributor</a>
-    <a href="https://github.com/word-sys/ffpix" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-</article>
-<article class="project-card" data-search="anyconvert developer tools python a pure-python document conversion engine for pdf and a broad range of office, web, and publishing formats.">
+<article class="project-card" data-search="anyconvert developer tools python a pure-python document conversion engine for pdf and a broad range of office, web, and publishing formats. anyconvert parses pdf documents and converts their content into formats including docx, pptx, odt, html, markdown, epub, rtf, typst, latex, svg, and structured data formats. its conversion modes support both reading flow and coordinate-faithful canvas output. published on pypi. the github releases page is also available for project source and release notes. pypi converts pdf content to office, web, publishing, and data formats. flow mode for readable, reflowed document content. canvas mode for preserving page positioning, artwork, and layout. installable from pypi and designed to work without external conversion tools. pypi pdf docx markdown typst latex xlsx epub html">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/anyconvert/">anyconvert</a></h3></div>
     <span class="card-language">Python</span>
   </div>
+  <p class="featured-reason">Published on PyPI · Powers PDF Editor exports</p>
   <p>A pure-Python document conversion engine for PDF and a broad range of office, web, and publishing formats.</p>
-  <div class="badges"><span class="badge">Developer tools</span><span class="badge badge-muted">Python</span></div>
+  <div class="badges"><span class="badge">Developer tools</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">PyPI</span></div>
   <div class="card-links">
     <a href="projects/anyconvert/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/anyconvert/#contributors">1 contributor</a>
-    <a href="https://github.com/word-sys/anyconvert" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://pypi.org/project/anyconvert/" target="_blank" rel="noopener noreferrer">PyPI</a>
   </div>
 </article>
-<article class="project-card" data-search="puls diskinfo system tools c a linux desktop application for drive health, s.m.a.r.t. attributes, temperatures, and storage benchmarks.">
-  <div class="card-heading">
-    <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/pulsd_icon.svg" alt="" loading="lazy"><h3><a href="projects/puls-diskinfo/">PULS DiskInfo</a></h3></div>
-    <span class="card-language">C</span>
-  </div>
-  <p>A Linux desktop application for drive health, S.M.A.R.T. attributes, temperatures, and storage benchmarks.</p>
-  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">C</span></div>
-  <div class="card-links">
-    <a href="projects/puls-diskinfo/">Project details <span aria-hidden="true">&gt;</span></a>
-    <a class="contributor-card-link" href="projects/puls-diskinfo/#contributors">1 contributor</a>
-    <a href="https://github.com/word-sys/puls-diskinfo" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-</article>
-<article class="project-card" data-search="puls system tools rust a terminal-based linux system monitor and administration toolkit in a compact, dependency-free binary.">
+<article class="project-card" data-search="puls system tools rust a terminal-based linux system monitor and administration toolkit in a compact, dependency-free binary. puls combines linux hardware and resource telemetry with administration tools in a custom terminal interface. it covers processes, services, logs, boot configuration, containers, and system settings from one application. static linux archives and debian packages are published for x86_64 and arm64. packaged release live cpu, memory, hardware, pressure-stall, and storage telemetry. inspect process trees, systemd services, and structured journal logs. manage docker and podman containers and record/replay telemetry. review grub, systemd-boot, and kernel sysctl settings. tui terminal systemd docker podman grub telemetry deb">
   <div class="card-heading">
     <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/puls_icon.svg" alt="" loading="lazy"><h3><a href="projects/puls/">PULS</a></h3></div>
     <span class="card-language">Rust</span>
   </div>
+  <p class="featured-reason">Flagship TUI monitor · Static Linux &amp; .deb builds</p>
   <p>A terminal-based Linux system monitor and administration toolkit in a compact, dependency-free binary.</p>
-  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Rust</span></div>
+  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Rust</span><span class="badge badge-muted">Packaged release</span></div>
   <div class="card-links">
     <a href="projects/puls/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/puls/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/puls" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="puls kernel/grub manager system tools python a linux utility for managing kernels, grub, snapshots, and secure boot workflows.">
+    </div>
+  </section>
+
+  <section id="ecosystems" class="projects-section" aria-labelledby="ecosystems-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">How the work connects</p>
+        <h2 id="ecosystems-title">Project suites &amp; core engines</h2>
+      </div>
+    </div>
+    <p class="section-lead">Several repositories share components or belong to a common toolkit.</p>
+    <div class="suite-grid">
+      <article class="suite-card">
+        <h3>PULS System Suite</h3>
+        <p><a href="projects/puls/">PULS</a> (terminal) and <a href="projects/puls-g3/">PULS-G3</a> (GTK3) handle live Linux monitoring and services, paired with <a href="projects/puls-diskinfo/">PULS DiskInfo</a> for S.M.A.R.T. drive health and <a href="projects/puls-kernel-mgr/">PULS Kernel/GRUB Manager</a> for boot recovery.</p>
+      </article>
+      <article class="suite-card">
+        <h3>Document &amp; PDF Stack</h3>
+        <p><a href="projects/word-sys-pdf-editor/">word-sys's PDF Editor</a> delivers full desktop editing, OCR, forms, and signing on Flathub, bundling <a href="projects/anyconvert/">anyconvert</a> (also on PyPI) for standalone document conversion.</p>
+      </article>
+      <article class="suite-card">
+        <h3>Zero-Dependency Engines</h3>
+        <p><a href="projects/zerovg/">ZeroVG</a> (2D vector graphics in <code>no_std</code> Rust), <a href="projects/ffpix/">ffpix</a> (streaming image pipeline for Rust, C, and Wasm), and <a href="projects/nanovec/">nanovec</a> (embedded vector database in C).</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section" aria-labelledby="projects-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Complete index</p>
+        <h2 id="projects-title">All projects</h2>
+      </div>
+      <label class="search-wrap" for="project-search">
+        <span>Find a project</span>
+        <input id="project-search" type="search" placeholder="Search by name, language, or feature (e.g. pdf, rust, gtk4)" autocomplete="off">
+      </label>
+    </div>
+    <p id="project-count" class="project-count" aria-live="polite">16 projects</p>
+    <div id="project-grid" class="project-grid">
+      <article class="project-card" data-search="word-sys&#x27;s pdf editor linux desktop python a full-featured linux pdf editor for changing document content and working with pages, forms, signatures, and scans. a native desktop pdf editor for pardus, debian, and other linux distributions. edit text, images, and objects in existing pdfs, then continue with document organization, ocr, forms, and digital-signature workflows. the project won first place in the teknofest 2025 pardus development competition. officially available on flathub. the latest github release includes appimage and .deb downloads for common linux architectures. flathub edit text, images, and other objects directly in pdf documents. organize and merge documents with a multi-page editing workspace. work with forms, ocr, and cryptographic digital signatures. native gtk4 and libadwaita desktop interface. pardus teknofest ocr gtk4 libadwaita flatpak flathub appimage deb">
+  <div class="card-heading">
+    <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/word_sys_pdf_editor/icons/hicolor/scalable/apps/io.github.word_sys.word-sys-pdf-editor.svg" alt="" loading="lazy"><h3><a href="projects/word-sys-pdf-editor/">word-sys&#x27;s PDF Editor</a></h3></div>
+    <span class="card-language">Python</span>
+  </div>
+  
+  <p>A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.</p>
+  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">Flathub</span></div>
+  <div class="card-links">
+    <a href="projects/word-sys-pdf-editor/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/word-sys-pdf-editor/#contributors">3 contributors</a>
+    <a href="https://flathub.org/apps/io.github.word_sys.word-sys-pdf-editor" target="_blank" rel="noopener noreferrer">Flathub</a>
+  </div>
+</article>
+<article class="project-card" data-search="kratel business tools go an offline-first inventory ledger that runs as a single application and stores its data in a portable sqlite database. kratel is designed for workshops and small warehouses that need stock tracking without a hosted service or a large erp installation. import an existing spreadsheet, scan items with a usb barcode scanner or a phone on the local network, and keep the ledger and database under your control. prebuilt archives are published for linux, macos, and windows, including arm builds. packaged release append-only stock movement history with receiving, issuing, transfers, and adjustments. import excel and csv files, or paste tabular data directly. barcode workflows for usb scanners and mobile cameras over local wi-fi. portable sqlite storage, database backups, and undoable inventory actions. sqlite barcode inventory warehouse excel csv">
+  <div class="card-heading">
+    <div class="card-title"><h3><a href="projects/kratel/">Kratel</a></h3></div>
+    <span class="card-language">Go</span>
+  </div>
+  
+  <p>An offline-first inventory ledger that runs as a single application and stores its data in a portable SQLite database.</p>
+  <div class="badges"><span class="badge">Business tools</span><span class="badge badge-muted">Go</span><span class="badge badge-muted">Packaged release</span></div>
+  <div class="card-links">
+    <a href="projects/kratel/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/kratel/#contributors">1 contributor</a>
+    <a href="https://github.com/word-sys/kratel" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</article>
+<article class="project-card" data-search="nanovec developer tools c a compact local vector database and similarity-search engine exposed through a c api. nanovec is a c library for storing vectors and searching them locally. its public api supports vector insertion, metadata, statistics, and nearest-neighbour queries, with multiple index and quantization choices. the source includes flat, ivf, hnsw, and vamana index implementations, plus simd code paths. source code only; no packaged release was listed when this portfolio was prepared. source only flat and approximate-nearest-neighbour indexes, including ivf and hnsw. l2, cosine, dot-product, and hamming distance metrics. scalar, binary, and product-quantization options. c api, memory-mapped storage options, and x86 simd implementations.">
+  <div class="card-heading">
+    <div class="card-title"><h3><a href="projects/nanovec/">nanovec</a></h3></div>
+    <span class="card-language">C</span>
+  </div>
+  
+  <p>A compact local vector database and similarity-search engine exposed through a C API.</p>
+  <div class="badges"><span class="badge">Developer tools</span><span class="badge badge-muted">C</span><span class="badge badge-muted">Source only</span></div>
+  <div class="card-links">
+    <a href="projects/nanovec/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/nanovec/#contributors">1 contributor</a>
+    <a href="https://github.com/word-sys/nanovec" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</article>
+<article class="project-card" data-search="zerovg graphics libraries rust a zero-dependency rust engine for 2d vector graphics, geometry, rasterization, and typography. zerovg is a pure-rust graphics engine built around a no_std + alloc core. it targets desktop, embedded, and webassembly use, and provides vector drawing, typography, geometry, and image-codec functionality without third-party rust dependencies. rust source and cargo instructions are available on github; no prebuilt release assets were listed. source only modern immutable drawing api and a cairo-compatible stateful api. vector geometry, text rendering, and tiled rasterization. png support with optional jpeg functionality. deterministic rendering and a no_std + alloc core. 2d vector wasm webassembly no_std rasterizer typography cairo">
+  <div class="card-heading">
+    <div class="card-title"><h3><a href="projects/zerovg/">ZeroVG</a></h3></div>
+    <span class="card-language">Rust</span>
+  </div>
+  
+  <p>A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.</p>
+  <div class="badges"><span class="badge">Graphics libraries</span><span class="badge badge-muted">Rust</span><span class="badge badge-muted">Source only</span></div>
+  <div class="card-links">
+    <a href="projects/zerovg/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/zerovg/#contributors">1 contributor</a>
+    <a href="https://github.com/word-sys/zerovg" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</article>
+<article class="project-card" data-search="ffpix graphics libraries rust a streaming image-processing engine with a rust core, c abi, webassembly module, and command-line interface. ffpix is a memory-conscious image-processing workspace written in stable rust. it is designed to process image data on demand and expose the same core through a native rust api, a c-compatible interface, webassembly, and a standalone cli. source code only; no published release downloads were found. source only no third-party rust dependencies in the workspace. checked arithmetic and explicit resource budgets for untrusted image input. native rust, c abi, webassembly, and command-line entry points. unsafe code is restricted to ffi boundaries and simd hot loops. wasm webassembly simd c abi image streaming">
+  <div class="card-heading">
+    <div class="card-title"><h3><a href="projects/ffpix/">ffpix</a></h3></div>
+    <span class="card-language">Rust</span>
+  </div>
+  
+  <p>A streaming image-processing engine with a Rust core, C ABI, WebAssembly module, and command-line interface.</p>
+  <div class="badges"><span class="badge">Graphics libraries</span><span class="badge badge-muted">Rust</span><span class="badge badge-muted">Source only</span></div>
+  <div class="card-links">
+    <a href="projects/ffpix/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/ffpix/#contributors">1 contributor</a>
+    <a href="https://github.com/word-sys/ffpix" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</article>
+<article class="project-card" data-search="anyconvert developer tools python a pure-python document conversion engine for pdf and a broad range of office, web, and publishing formats. anyconvert parses pdf documents and converts their content into formats including docx, pptx, odt, html, markdown, epub, rtf, typst, latex, svg, and structured data formats. its conversion modes support both reading flow and coordinate-faithful canvas output. published on pypi. the github releases page is also available for project source and release notes. pypi converts pdf content to office, web, publishing, and data formats. flow mode for readable, reflowed document content. canvas mode for preserving page positioning, artwork, and layout. installable from pypi and designed to work without external conversion tools. pypi pdf docx markdown typst latex xlsx epub html">
+  <div class="card-heading">
+    <div class="card-title"><h3><a href="projects/anyconvert/">anyconvert</a></h3></div>
+    <span class="card-language">Python</span>
+  </div>
+  
+  <p>A pure-Python document conversion engine for PDF and a broad range of office, web, and publishing formats.</p>
+  <div class="badges"><span class="badge">Developer tools</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">PyPI</span></div>
+  <div class="card-links">
+    <a href="projects/anyconvert/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/anyconvert/#contributors">1 contributor</a>
+    <a href="https://pypi.org/project/anyconvert/" target="_blank" rel="noopener noreferrer">PyPI</a>
+  </div>
+</article>
+<article class="project-card" data-search="puls diskinfo system tools c a linux desktop application for drive health, s.m.a.r.t. attributes, temperatures, and storage benchmarks. puls diskinfo brings detailed storage monitoring to linux with a gtk4 interface. it can monitor multiple kinds of drives, display s.m.a.r.t. health information, and inspect device topology and connection details. github releases currently include an x86_64 linux binary, archives, and a debian package. packaged release monitor nvme, sata, usb, and other attached storage devices. show s.m.a.r.t. health indicators, drive attributes, and temperature. detect drive hotplug events and display hardware topology. includes storage benchmarking and linux packaging options.">
+  <div class="card-heading">
+    <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/puls-diskinfo/refs/heads/main/pulsd_icon.svg" alt="" loading="lazy"><h3><a href="projects/puls-diskinfo/">PULS DiskInfo</a></h3></div>
+    <span class="card-language">C</span>
+  </div>
+  
+  <p>A Linux desktop application for drive health, S.M.A.R.T. attributes, temperatures, and storage benchmarks.</p>
+  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">C</span><span class="badge badge-muted">Packaged release</span></div>
+  <div class="card-links">
+    <a href="projects/puls-diskinfo/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/puls-diskinfo/#contributors">1 contributor</a>
+    <a href="https://github.com/word-sys/puls-diskinfo" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</article>
+<article class="project-card" data-search="puls system tools rust a terminal-based linux system monitor and administration toolkit in a compact, dependency-free binary. puls combines linux hardware and resource telemetry with administration tools in a custom terminal interface. it covers processes, services, logs, boot configuration, containers, and system settings from one application. static linux archives and debian packages are published for x86_64 and arm64. packaged release live cpu, memory, hardware, pressure-stall, and storage telemetry. inspect process trees, systemd services, and structured journal logs. manage docker and podman containers and record/replay telemetry. review grub, systemd-boot, and kernel sysctl settings. tui terminal systemd docker podman grub telemetry deb">
+  <div class="card-heading">
+    <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/puls/refs/heads/main/puls_icon.svg" alt="" loading="lazy"><h3><a href="projects/puls/">PULS</a></h3></div>
+    <span class="card-language">Rust</span>
+  </div>
+  
+  <p>A terminal-based Linux system monitor and administration toolkit in a compact, dependency-free binary.</p>
+  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Rust</span><span class="badge badge-muted">Packaged release</span></div>
+  <div class="card-links">
+    <a href="projects/puls/">Project details <span aria-hidden="true">&gt;</span></a>
+    <a class="contributor-card-link" href="projects/puls/#contributors">1 contributor</a>
+    <a href="https://github.com/word-sys/puls" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</article>
+<article class="project-card" data-search="puls kernel/grub manager system tools python a linux utility for managing kernels, grub, snapshots, and secure boot workflows. puls kernel/grub manager helps linux users fetch, build, install, and remove kernels while keeping package management and system recovery in view. it supports mainline and linux-zen kernels, kernel packages, and bootloader configuration. github releases include an all-architecture debian package and source archives. packaged release fetch and build mainline or linux-zen kernels as debian packages. install prebuilt kernel packages with checksum verification. manage grub entries and remove installed kernel packages cleanly. works with system snapshots and secure boot workflows.">
   <div class="card-heading">
     <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/puls-kernel-mgr/refs/heads/main/puls-k_icon.svg" alt="" loading="lazy"><h3><a href="projects/puls-kernel-mgr/">PULS Kernel/GRUB Manager</a></h3></div>
     <span class="card-language">Python</span>
   </div>
+  
   <p>A Linux utility for managing kernels, GRUB, snapshots, and Secure Boot workflows.</p>
-  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Python</span></div>
+  <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">Packaged release</span></div>
   <div class="card-links">
     <a href="projects/puls-kernel-mgr/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/puls-kernel-mgr/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/puls-kernel-mgr" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="gobrush linux desktop python a lightweight linux desktop tool for annotating images and marking up screenshots.">
+<article class="project-card" data-search="gobrush linux desktop python a lightweight linux desktop tool for annotating images and marking up screenshots. gobrush is a gtk4 and libadwaita image annotation utility. it opens common image formats in a zoomable, pannable workspace and provides drawing, markup, and image-overlay tools. source code and setup instructions are available on github; no packaged release was listed. source only open png, jpeg, and webp images with transparency support. add freehand marks, text, highlights, shapes, and arrows (annotation tools are still in active development). bring in image overlays by file, drag and drop, or paste. navigate large images with trackpad gestures, zoom controls, and keyboard shortcuts.">
   <div class="card-heading">
     <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/GoBrush/refs/heads/main/icon/gobrush.svg" alt="" loading="lazy"><h3><a href="projects/gobrush/">GoBrush</a></h3></div>
     <span class="card-language">Python</span>
   </div>
+  
   <p>A lightweight Linux desktop tool for annotating images and marking up screenshots.</p>
-  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span></div>
+  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">Source only</span></div>
   <div class="card-links">
     <a href="projects/gobrush/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/gobrush/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/GoBrush" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="pkgbox linux desktop go a drag-and-drop linux application installer for inspecting and managing different package formats.">
+<article class="project-card" data-search="pkgbox linux desktop go a drag-and-drop linux application installer for inspecting and managing different package formats. pkgbox provides a graphical way to inspect, install, and manage applications across linux packaging formats. it is intended to make handling downloaded application packages more approachable. source code only; build requirements and command are documented in the repository readme. source only recognizes appimage and debian packages. supports rpm, flatpak files/repositories, binaries, and scripts. uses a drag-and-drop workflow to inspect and manage packages. built with go and gtk.">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/pkgbox/">PkgBox</a></h3></div>
     <span class="card-language">Go</span>
   </div>
+  
   <p>A drag-and-drop Linux application installer for inspecting and managing different package formats.</p>
-  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Go</span></div>
+  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Go</span><span class="badge badge-muted">Source only</span></div>
   <div class="card-links">
     <a href="projects/pkgbox/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/pkgbox/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/pkgbox" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="gprinter linux desktop linux desktop python a gtk desktop printing application for supported gprinter devices on linux.">
+<article class="project-card" data-search="gprinter linux desktop linux desktop python a gtk desktop printing application for supported gprinter devices on linux. this project is a small linux desktop application for gprinter devices. its readme provides a screenshot, lists the gtk and python dependencies, and documents launching the application from its source directory. source code only; the repository readme contains the dependency list and launch command. source only linux desktop interface built with gtk3. uses python libraries for image handling and pdf drawing. designed for supported gprinter devices. run directly from source with `python3 main.py`.">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/gprinter-linux-desktop/">GPrinter Linux Desktop</a></h3></div>
     <span class="card-language">Python</span>
   </div>
+  
   <p>A GTK desktop printing application for supported GPrinter devices on Linux.</p>
-  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span></div>
+  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">Source only</span></div>
   <div class="card-links">
     <a href="projects/gprinter-linux-desktop/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/gprinter-linux-desktop/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/gprinter-linux-desktop" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="maxmail legacy &amp; mobile java / javascript an email client for blackberry os 7, paired with a private node.js backend.">
+<article class="project-card" data-search="maxmail legacy &amp; mobile java / javascript an email client for blackberry os 7, paired with a private node.js backend. maxmail pairs a j2me email client with a private server so that only paired devices can access the backend. the project focuses on making the client/server exchange practical on older blackberry hardware. a source release is listed, but no downloadable binary assets were attached. source only device pairing authentication using sha-256. imap connection pooling and short-lived response caching. gzip compression and compact json responses. separate setup guidance for the backend and blackberry client.">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/maxmail/">MaxMail</a></h3></div>
     <span class="card-language">Java / JavaScript</span>
   </div>
+  
   <p>An email client for BlackBerry OS 7, paired with a private Node.js backend.</p>
-  <div class="badges"><span class="badge">Legacy &amp; mobile</span><span class="badge badge-muted">Java / JavaScript</span></div>
+  <div class="badges"><span class="badge">Legacy &amp; mobile</span><span class="badge badge-muted">Java / JavaScript</span><span class="badge badge-muted">Source only</span></div>
   <div class="card-links">
     <a href="projects/maxmail/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/maxmail/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/maxmail" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="netmonsec network tools c++ a network-monitoring platform with packet analysis, per-device visibility, a rest api, and a web dashboard.">
+<article class="project-card" data-search="netmonsec network tools c++ a network-monitoring platform with packet analysis, per-device visibility, a rest api, and a web dashboard. netmonsec is a c++17 network monitoring system that captures and analyzes traffic and presents network activity through a react dashboard and rest api. its documented discovery features rely on passive network protocols rather than active scanning. source code and build instructions are available on github; no packaged release was found. source only capture across multiple network interfaces. passive device discovery through arp, lldp, mdns, dhcp, netbios, and ssdp. layer 2-7 packet decoding and per-device connection visibility. rest api and react-based monitoring dashboard.">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/netmonsec/">NetMonSec</a></h3></div>
     <span class="card-language">C++</span>
   </div>
+  
   <p>A network-monitoring platform with packet analysis, per-device visibility, a REST API, and a web dashboard.</p>
-  <div class="badges"><span class="badge">Network tools</span><span class="badge badge-muted">C++</span></div>
+  <div class="badges"><span class="badge">Network tools</span><span class="badge badge-muted">C++</span><span class="badge badge-muted">Source only</span></div>
   <div class="card-links">
     <a href="projects/netmonsec/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/netmonsec/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/netmonsec" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="puls-g3 linux desktop rust a gtk3 graphical edition of puls for linux system monitoring and administration.">
+<article class="project-card" data-search="puls-g3 linux desktop rust a gtk3 graphical edition of puls for linux system monitoring and administration. puls-g3 brings the puls system-monitoring and management toolkit to a linux desktop interface. its tabs cover resource monitoring alongside services, boot configuration, and system logs. github releases include a linux executable and a debian package. packaged release monitor cpu, memory, network, and other system resources. manage system services and inspect logs from the desktop. review boot and system configuration. gtk3 interface with a dark, terminal-inspired appearance.">
   <div class="card-heading">
     <div class="card-title"><img class="card-icon" src="https://raw.githubusercontent.com/word-sys/puls-g3/refs/heads/main/puls-g3.svg" alt="" loading="lazy"><h3><a href="projects/puls-g3/">PULS-G3</a></h3></div>
     <span class="card-language">Rust</span>
   </div>
+  
   <p>A GTK3 graphical edition of PULS for Linux system monitoring and administration.</p>
-  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Rust</span></div>
+  <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Rust</span><span class="badge badge-muted">Packaged release</span></div>
   <div class="card-links">
     <a href="projects/puls-g3/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/puls-g3/#contributors">1 contributor</a>
     <a href="https://github.com/word-sys/puls-g3" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </article>
-<article class="project-card" data-search="youtodow media tools python a small pyqt6 desktop utility for choosing video or audio formats and download quality.">
+<article class="project-card" data-search="youtodow media tools python a small pyqt6 desktop utility for choosing video or audio formats and download quality. youtodow is a desktop interface for fetching video information and selecting an output format and destination. the source offers mp4 video and audio-only options, quality selection, a download progress bar, and a folder picker. source code only; no prebuilt release was found. source only fetch video details from a url before downloading. choose mp4 video or an audio-only output. select from available video/audio quality options. choose an output folder and follow progress in the app.">
   <div class="card-heading">
     <div class="card-title"><h3><a href="projects/youtodow/">youtodow</a></h3></div>
     <span class="card-language">Python</span>
   </div>
+  
   <p>A small PyQt6 desktop utility for choosing video or audio formats and download quality.</p>
-  <div class="badges"><span class="badge">Media tools</span><span class="badge badge-muted">Python</span></div>
+  <div class="badges"><span class="badge">Media tools</span><span class="badge badge-muted">Python</span><span class="badge badge-muted">Source only</span></div>
   <div class="card-links">
     <a href="projects/youtodow/">Project details <span aria-hidden="true">&gt;</span></a>
     <a class="contributor-card-link" href="projects/youtodow/#contributors">1 contributor</a>
