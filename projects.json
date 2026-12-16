@@ -38,9 +38,9 @@
         "caption": "OCR text layer & confidence inspector"
       },
       {
-        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot13.png",
-        "alt": "PAdES digital signature and hardware token dialog in word-sys's PDF Editor",
-        "caption": "PAdES digital signature & hardware token dialog"
+        "src": "https://raw.githubusercontent.com/word-sys/word-sys-pdf-editor/refs/heads/main/screenshots/screenshot3.png",
+        "alt": "Two-page facing book spread view in word-sys's PDF Editor",
+        "caption": "Two-page facing (book spread) view"
       }
     ],
     "name": "word-sys's PDF Editor",
