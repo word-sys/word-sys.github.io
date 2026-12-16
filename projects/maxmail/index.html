@@ -38,7 +38,10 @@
       <p class="eyebrow">Legacy &amp; mobile</p>
       <h1>MaxMail</h1>
       <div class="badges"><span class="badge">Legacy &amp; mobile</span><span class="badge badge-muted">Java / JavaScript</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/maxmail" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
@@ -50,44 +53,42 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>MaxMail pairs a J2ME email client with a private server so that only paired devices can access the backend. The project focuses on making the client/server exchange practical on older BlackBerry hardware.</p>
+        <p>I built MaxMail so older BlackBerry OS 7 hardware can still run practical email workflows by offloading heavy IMAP/TLS work to a private Node.js relay server that only paired devices can access.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Device pairing authentication using SHA-256.</li>
+        <ul class="feature-list"><li>SHA-256 device pairing so only authorized handhelds reach the backend.</li>
 <li>IMAP connection pooling and short-lived response caching.</li>
-<li>Gzip compression and compact JSON responses.</li>
-<li>Separate setup guidance for the backend and BlackBerry client.</li></ul>
+<li>Gzip compression and compact JSON payloads tuned for older mobile hardware.</li>
+<li>Split J2ME client and Node.js backend architecture.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>The client targets BlackBerry OS 7 and uses a separate Node.js server component.</li>
-<li>Building the legacy client requires the documented Java ME and BlackBerry-era toolchain.</li></ul>
+        <ul class="feature-list"><li>Compiling the J2ME client requires legacy BlackBerry-era tools: NetBeans IDE 7.3.1, Sun Java Wireless Toolkit 2.5.2, and Java JDK 8 Update 202.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
   <h3>Two-part architecture</h3>
   
-  <ul class="feature-list"><li>The mobile client is a J2ME application for BlackBerry OS 7; a separate Node.js backend connects to mail services.</li>
-<li>Only devices that complete the pairing flow are authorized to access the private backend.</li>
-<li>The server uses IMAP connection pooling, short response caching, gzip, and compact JSON to reduce overhead.</li></ul>
+  <ul class="feature-list"><li>The handheld client is a J2ME application for BlackBerry OS 7; the Node.js backend handles upstream mail connections.</li>
+<li>The server uses IMAP connection pooling, short response caching, gzip, and compact JSON to minimize bandwidth and latency.</li></ul>
 </section><section class="guide-section">
-  <h3>Setup requirements</h3>
-  <p>The backend requires Node.js (v14 or newer is recommended). The documented client toolchain is NetBeans IDE 7.3.1, Sun Java Wireless Toolkit 2.5.2, and Java JDK 8 Update 202.</p>
+  <h3>Backend requirements</h3>
+  <p>The Node.js backend requires Node.js v14 or newer.</p>
   
 </section><section class="guide-section">
-  <h3>Pairing and device reset</h3>
+  <h3>Pairing and clock sync</h3>
   
-  <ul class="feature-list"><li>Configure IMAP/SMTP credentials in the server&#x27;s local .env file and start it in pairing mode.</li>
+  <ul class="feature-list"><li>Add your IMAP/SMTP credentials to the server&#x27;s `.env` file and launch it in pairing mode.</li>
 <li>Enter the server address and six-digit pairing PIN on the BlackBerry client, then restart the backend in normal mode.</li>
-<li>Minute-based authentication requires device and server clocks to stay synchronized; paired devices are stored in the backend data directory.</li></ul>
+<li>Minute-based authentication requires device and server clocks to stay synchronized; paired devices are saved in the backend data directory.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>The release page has no attached client or server binaries. Follow the README to set up the Node.js backend and compile the J2ME client with the documented legacy tools.</p>
+        <p>A source release is tagged on GitHub without prebuilt binaries: install the Node.js backend dependencies and compile the J2ME client using the documented legacy toolchain.</p>
         <p class="command-label">Install backend dependencies</p>
         <pre class="command-block"><code>cd MaxMailServer
 npm install</code></pre>
@@ -97,7 +98,7 @@ npm install</code></pre>
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>A source release is listed, but no downloadable binary assets were attached.</p>
+        <p>Tagged source release on GitHub (no prebuilt binary assets).</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

@@ -38,7 +38,10 @@
       <p class="eyebrow">Developer tools</p>
       <h1>anyconvert</h1>
       <div class="badges"><span class="badge">Developer tools</span><span class="badge badge-muted">Python</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/anyconvert" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
@@ -51,48 +54,42 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>anyconvert parses PDF documents and converts their content into formats including DOCX, PPTX, ODT, HTML, Markdown, EPUB, RTF, Typst, LaTeX, SVG, and structured data formats. Its conversion modes support both reading flow and coordinate-faithful canvas output.</p>
+        <p>I built anyconvert to convert PDFs into office, web, publishing, and structured data formats using only the Python standard library—with no LibreOffice or external binaries required. It powers the export pipeline inside word-sys&#x27;s PDF Editor and also works standalone via CLI or Python API.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Converts PDF content to office, web, publishing, and data formats.</li>
-<li>Flow mode for readable, reflowed document content.</li>
-<li>Canvas mode for preserving page positioning, artwork, and layout.</li>
-<li>Installable from PyPI and designed to work without external conversion tools.</li></ul>
+        <ul class="feature-list"><li>Converts PDFs to 15+ office, publishing, web, and data formats.</li>
+<li>Flow mode reconstructs semantic headings, lists, tables, and reflowable paragraphs.</li>
+<li>Canvas mode preserves page coordinates, fonts, embedded images, and vector artwork.</li>
+<li>Zero external conversion tools; built on the Python standard library and published on PyPI.</li></ul>
       </section>
-      <section class="content-panel" aria-labelledby="notes-title">
-        <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>The conversion engine is implemented using the Python standard library.</li>
-<li>Flow output favors reflowable content; canvas output aims to retain page geometry and placement.</li></ul>
-      </section>
+      
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
   <h3>Supported output formats</h3>
-  <p>Convert PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown (GFM), EPUB, RTF, Typst, LaTeX, JSON AST, CSV, and XLSX.</p>
+  <p>Export PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown (GFM), EPUB, RTF, Typst, LaTeX, JSON AST, CSV, and XLSX.</p>
   
 </section><section class="guide-section">
-  <h3>Choose a layout mode</h3>
+  <h3>Layout modes and API</h3>
+  <p>Use Canvas mode when visual fidelity and exact page placement matter, or Flow mode when you need clean, reflowable text and semantic structure. Both modes are exposed through the Python API and CLI.</p>
   
-  <ul class="feature-list"><li>Canvas mode focuses on preserving page positions, fonts, embedded images, and vector artwork.</li>
-<li>Flow mode reconstructs semantic content such as headings, lists, tables, and paragraphs for reflowable documents.</li>
-<li>The Python API exposes the conversion modes as well as a command-line interface.</li></ul>
 </section><section class="guide-section">
   <h3>CLI examples</h3>
   
   <ul class="feature-list"><li>Export a visually positioned Word document with `anyconvert input.pdf -f docx -m canvas -o output.docx`.</li>
-<li>Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or select one table with `--table-index`.</li>
-<li>Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`; export a structured JSON AST with `-f json`.</li></ul>
+<li>Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or target one table with `--table-index`.</li>
+<li>Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`, or dump a structured JSON AST with `-f json`.</li></ul>
 </section><section class="guide-section">
   <h3>Known format limitations</h3>
-  <p>The README currently notes that portrait PDF pages exported to ODP or PPTX use a widescreen slide size. Check the README for the latest format-specific limitations.</p>
+  <p>Portrait PDF pages exported to ODP or PPTX currently use a widescreen slide size.</p>
   
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>Install the published Python package with `pip install anyconvert`. The project README describes supported source/target combinations and command-line usage.</p>
+        <p>Install from PyPI with `pip install anyconvert`, then run `anyconvert --help` to see format flags and options.</p>
         <p class="command-label">Install from PyPI</p>
         <pre class="command-block"><code>pip install anyconvert
 anyconvert --help</code></pre>
@@ -102,7 +99,7 @@ anyconvert --help</code></pre>
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Published on PyPI. The GitHub Releases page is also available for project source and release notes.</p>
+        <p>Published on PyPI and tagged on GitHub Releases.</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

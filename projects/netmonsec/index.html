@@ -38,7 +38,10 @@
       <p class="eyebrow">Network tools</p>
       <h1>NetMonSec</h1>
       <div class="badges"><span class="badge">Network tools</span><span class="badge badge-muted">C++</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/netmonsec" target="_blank" rel="noopener noreferrer">View source on GitHub</a></div>
@@ -49,44 +52,36 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>NetMonSec is a C++17 network monitoring system that captures and analyzes traffic and presents network activity through a React dashboard and REST API. Its documented discovery features rely on passive network protocols rather than active scanning.</p>
+        <p>NetMonSec is a local C++17 network-monitoring and packet-analysis platform. I built it to give visibility into devices and Layer 2–7 traffic flows through passive protocol observation—with a local REST API and React dashboard instead of a cloud service.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Capture across multiple network interfaces.</li>
-<li>Passive device discovery through ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP.</li>
-<li>Layer 2-7 packet decoding and per-device connection visibility.</li>
-<li>REST API and React-based monitoring dashboard.</li></ul>
+        <ul class="feature-list"><li>Multi-interface packet capture with Layer 2–7 protocol decoding.</li>
+<li>Passive device discovery via ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP (no active scanning).</li>
+<li>Per-device connection and flow visibility stored in SQLite.</li>
+<li>Local REST API and React monitoring dashboard (plus optional TUI and InfluxDB support).</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>This is a local network monitoring and packet-analysis application, not a cloud-hosted service.</li>
-<li>Building from source requires C++ development dependencies; the README documents CMake options for optional components.</li></ul>
+        <ul class="feature-list"><li>Packet capture requires raw-packet permissions—grant network-capture capabilities to the compiled binary rather than running the whole service as root.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
-  <h3>Network visibility</h3>
-  
-  <ul class="feature-list"><li>Capture traffic across multiple network interfaces and inspect decoded network protocols.</li>
-<li>Discover devices through passive ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP observations.</li>
-<li>The README describes per-device flow visibility, a REST API, and a React dashboard.</li></ul>
-</section><section class="guide-section">
   <h3>Build requirements</h3>
-  <p>The documented Linux dependencies include a C++ build toolchain, CMake, libpcap, SQLite, and zlib. Node.js is needed only when building the optional dashboard.</p>
+  <p>Requires a C++17 toolchain, CMake, `libpcap`, SQLite, and `zlib`. Node.js is only needed if building the optional React dashboard.</p>
   
 </section><section class="guide-section">
   <h3>Local operation</h3>
   
-  <ul class="feature-list"><li>The README documents a local dashboard at http://localhost:8080 and JSON endpoints for statistics, discovered devices, and flows.</li>
-<li>Select a capture interface with -i or list available interfaces with --list.</li>
-<li>Capture needs raw-packet permissions; the README demonstrates granting the built binary network-capture capabilities instead of running the whole program as root.</li></ul>
+  <ul class="feature-list"><li>Serves the local dashboard at `http://localhost:8080` alongside JSON endpoints for statistics, discovered devices, and flows.</li>
+<li>Pick a capture interface with `-i` or list interfaces with `--list`.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>No prebuilt release is listed. The README describes CMake build options and required development libraries for compiling the C++ service and web dashboard.</p>
+        <p>Currently source-only: configure the C++ service with CMake (toggling optional TUI or InfluxDB support) and build locally.</p>
         <p class="command-label">Configure a release build</p>
         <pre class="command-block"><code>cmake -B build -DCMAKE_BUILD_TYPE=Release -DWITH_TUI=ON -DWITH_INFLUXDB=ON
 cmake --build build</code></pre>
@@ -96,7 +91,7 @@ cmake --build build</code></pre>
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Source code and build instructions are available on GitHub; no packaged release was found.</p>
+        <p>Source code only (CMake build on GitHub).</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

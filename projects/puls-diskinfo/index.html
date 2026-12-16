@@ -38,7 +38,10 @@
       <p class="eyebrow">System tools</p>
       <h1>PULS DiskInfo</h1>
       <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">C</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/puls-diskinfo" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
@@ -50,7 +53,7 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>PULS DiskInfo brings detailed storage monitoring to Linux with a GTK4 interface. It can monitor multiple kinds of drives, display S.M.A.R.T. health information, and inspect device topology and connection details.</p>
+        <p>PULS DiskInfo brings detailed storage monitoring and topology inspection to Linux with a native GTK4 interface written in C. I built it to surface S.M.A.R.T. health, temperatures, benchmarks, and physical-to-logical drive mapping in one place—while also working cleanly in headless scripts.</p>
       </section>
       <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
         <h2 id="screenshots-title">Screenshots</h2>
@@ -81,41 +84,37 @@
       </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Monitor NVMe, SATA, USB, and other attached storage devices.</li>
-<li>Show S.M.A.R.T. health indicators, drive attributes, and temperature.</li>
-<li>Detect drive hotplug events and display hardware topology.</li>
-<li>Includes storage benchmarking and Linux packaging options.</li></ul>
+        <ul class="feature-list"><li>Monitor NVMe, SATA, USB, and hotplugged storage devices with Good/Caution/Bad health ratings.</li>
+<li>Map software RAID, ZFS pools, LVM, and encrypted device-mapper layers back to physical drives.</li>
+<li>Inspect NVMe controllers vs. namespaces, form factors, and PCIe/USB link speeds.</li>
+<li>Run as a GTK4 desktop app, headless CLI scan, or JSON output mode with built-in benchmarking.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>Built in C with GTK4; the project documents Meson packaging and installation.</li>
-<li>Some drive-health operations depend on Linux device access and installed system utilities; consult the README for setup details.</li></ul>
+        <ul class="feature-list"><li>Some S.M.A.R.T. and device-health reads require Linux device permissions and installed system utilities.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
   <h3>Drive discovery and health</h3>
   
-  <ul class="feature-list"><li>Monitor NVMe, SATA, USB, and other devices, including drive attach and removal events.</li>
-<li>Summarize S.M.A.R.T. attributes with Good, Caution, and Bad health indicators.</li>
-<li>Read drive temperatures from Linux hardware-monitoring interfaces.</li></ul>
+  <ul class="feature-list"><li>Tracks NVMe, SATA, USB, and attached storage devices with live hotplug attach and removal detection.</li>
+<li>Summarizes S.M.A.R.T. attributes with Good, Caution, and Bad health indicators and reads temperatures from Linux hwmon interfaces.</li></ul>
 </section><section class="guide-section">
   <h3>Hardware topology</h3>
   
-  <ul class="feature-list"><li>Distinguish an NVMe controller (for example, /dev/nvme0) from its namespaces (such as /dev/nvme0n1).</li>
-<li>Inspect physical form factors, PCIe link speed and width, and USB connection speed.</li>
-<li>Map software RAID, ZFS pools, LVM, and encrypted device-mapper layers back to their physical drives.</li></ul>
+  <ul class="feature-list"><li>Separates NVMe controllers (such as `/dev/nvme0`) from namespaces (`/dev/nvme0n1`).</li>
+<li>Inspects physical form factors, PCIe link speed/width, USB speeds, and RAID/ZFS/LVM/dm-crypt backing devices.</li></ul>
 </section><section class="guide-section">
-  <h3>Graphical and headless modes</h3>
+  <h3>Graphical, headless, and test modes</h3>
   
-  <ul class="feature-list"><li>Run `puls-diskinfo` for the GTK4 desktop interface, `--headless` for a terminal scan, or `--json` for machine-readable output.</li>
-<li>Use `--mock-disk` to preview and test storage views with simulated devices.</li>
-<li>The Meson project includes tests for SMART JSON parsing and helper/policy validation.</li></ul>
+  <ul class="feature-list"><li>Run `puls-diskinfo` for the GTK4 interface, `--headless` for terminal output, or `--json` for machine-readable scans.</li>
+<li>Use `--mock-disk` to preview UI states with simulated drives; Meson tests cover S.M.A.R.T. JSON parsing and policy validation.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>Download the Linux binary, archive, or Debian package from GitHub Releases. The README also documents building and installing with Meson.</p>
+        <p>Download the x86_64 Linux binary, archive, or `.deb` package from GitHub Releases, or build and install from source with Meson.</p>
         <p class="command-label">Run a headless scan with JSON output</p>
         <pre class="command-block"><code>puls-diskinfo --headless --json</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls-diskinfo#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
@@ -124,7 +123,7 @@
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>GitHub Releases currently include an x86_64 Linux binary, archives, and a Debian package.</p>
+        <p>GitHub Releases include an x86_64 Linux binary, archives, and a Debian package.</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

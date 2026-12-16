@@ -37,63 +37,57 @@
     "category": "Linux desktop",
     "language": "Python",
     "summary": "A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.",
-    "description": "A native desktop PDF editor for Pardus, Debian, and other Linux distributions. Edit text, images, and objects in existing PDFs, then continue with document organization, OCR, forms, and digital-signature workflows. The project won first place in the TEKNOFEST 2025 Pardus Development Competition.",
+    "description": "I built word-sys's PDF Editor as a native GTK4 and Libadwaita PDF workspace for Pardus, Debian, and other Linux distributions—focused on editing real document content without heavy cloud suites or Electron wrappers. It won first place in the TEKNOFEST 2025 Pardus Development Competition.",
     "features": [
-      "Edit text, images, and other objects directly in PDF documents.",
-      "Organize and merge documents with a multi-page editing workspace.",
-      "Work with forms, OCR, and cryptographic digital signatures.",
-      "Native GTK4 and Libadwaita desktop interface."
-    ],
-    "notes": [
-      "Built for Linux desktops with Python, GTK4, and Libadwaita.",
-      "The project README includes additional details on OCR, PDF forms, signing, page management, and document export."
+      "Edit existing text blocks, images, and vector objects directly on the page.",
+      "Work across multi-tab documents with a persistent page clipboard and visual PDF merging.",
+      "Run multi-threaded neural OCR, fill AcroForm fields, and sign/verify PDFs.",
+      "Redact sensitive PII, encrypt with AES-256, and export to 15+ formats without LibreOffice."
     ],
     "detailSections": [
       {
-        "title": "Editing and page workflows",
+        "title": "Workspace and navigation",
         "items": [
-          "Work across multiple open documents, move pages between tabs, and use a persistent page clipboard with undo and redo.",
+          "Open multiple documents in tabs, drag pages between them, and use a persistent page clipboard with multi-level undo and redo.",
           "Continuous vertical scrolling uses viewport-aware rendering and directional page prefetching.",
-          "The interface supports HiDPI, 4K, and Retina display scaling, plus configurable toolbars and workflow presets."
+          "Supports HiDPI, 4K, and Retina scaling, configurable toolbars, workflow presets, Safe Save, and Restricted Mode."
+        ]
+      },
+      {
+        "title": "Editing, annotations, and page tools",
+        "items": [
+          "Select existing text blocks to change font family, size, color, and decoration, or insert new text and transparent images.",
+          "Draw rectangles, ellipses, checkmarks, freehand pen strokes, highlighter marks, sticky notes, threaded replies, approval stamps, and measurement annotations.",
+          "Add, remove, rotate, reorder, and visually merge pages, or compress PDFs with a target-size workflow."
         ]
       },
       {
         "title": "Forms, signatures, and LaTeX",
         "items": [
           "Fill and edit AcroForm fields, including rich-text form values and formatting controls.",
-          "Use built-in PDF signing and signature verification workflows, including hardware-token support.",
-          "SyncTeX integration can connect PDF locations with LaTeX source and reload updated PDFs."
+          "Sign PDFs and verify signatures with certificate inspection and hardware-token support.",
+          "SyncTeX integration links PDF locations to LaTeX source and reloads updated PDFs."
         ]
       },
       {
-        "title": "Export formats",
-        "paragraph": "The bundled anyconvert engine exports PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX. Export is handled without requiring LibreOffice."
-      },
-      {
-        "title": "Edit and organize documents",
+        "title": "OCR, redaction, and security",
         "items": [
-          "Select existing text blocks, change font family, size, color, and decoration, or add new text and transparent images.",
-          "Draw rectangles, ellipses, checkmarks, freehand pen marks, and highlighter strokes; move or reposition page objects.",
-          "Add, remove, rotate, and reorder pages; merge multiple PDFs with visual drag-and-drop ordering.",
-          "Use multi-level undo and redo, Safe Save, and Restricted Mode while editing."
+          "Run multi-threaded OCR with seven neural language models, or extract text immediately from a selected region.",
+          "Permanently redact sensitive content using PII search for common identifiers, email addresses, phone numbers, and custom regular expressions.",
+          "Protect documents with AES-256 password encryption."
         ]
       },
       {
-        "title": "OCR, redaction, and document security",
-        "items": [
-          "Run multi-threaded OCR with progress controls and seven neural language models, or select a region for immediate text extraction.",
-          "Permanently redact sensitive content with PII search for common identifiers, email addresses, phone numbers, and custom regular expressions.",
-          "Protect documents with AES-256 password encryption; verify signatures and inspect certificate details when opening signed PDFs.",
-          "Add sticky notes, threaded replies, approval stamps, measurement annotations, and compression with a target-size workflow."
-        ]
+        "title": "Built-in export engine",
+        "paragraph": "Bundled anyconvert support exports PDFs directly to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX without requiring LibreOffice."
       }
     ],
     "quickStart": {
       "label": "Install from Flathub",
       "command": "flatpak install flathub io.github.word_sys.word-sys-pdf-editor"
     },
-    "gettingStarted": "The easiest install is the official Flathub package. GitHub Releases also provides Linux AppImage and Debian packages for x86_64 and ARM64. For source installation, follow the distribution-specific dependency steps in the project README.",
-    "availability": "Officially available on Flathub. The latest GitHub release includes AppImage and .deb downloads for common Linux architectures.",
+    "gettingStarted": "Install the official package from Flathub, or grab the x86_64/ARM64 AppImage or .deb package from GitHub Releases. Source build dependencies per distribution are documented in the repository.",
+    "availability": "Official Flathub app, plus AppImage and .deb packages on GitHub Releases.",
     "release": true,
     "releaseDownloads": true,
     "flathub": {
@@ -126,16 +120,12 @@
     "category": "Business tools",
     "language": "Go",
     "summary": "An offline-first inventory ledger that runs as a single application and stores its data in a portable SQLite database.",
-    "description": "Kratel is designed for workshops and small warehouses that need stock tracking without a hosted service or a large ERP installation. Import an existing spreadsheet, scan items with a USB barcode scanner or a phone on the local network, and keep the ledger and database under your control.",
+    "description": "I designed Kratel for workshops and small warehouses that need reliable stock tracking without a hosted cloud service or heavy ERP setup. Import an existing spreadsheet, scan items with a USB scanner or a phone over local Wi-Fi, and keep the entire ledger in one portable SQLite file.",
     "features": [
-      "Append-only stock movement history with receiving, issuing, transfers, and adjustments.",
-      "Import Excel and CSV files, or paste tabular data directly.",
-      "Barcode workflows for USB scanners and mobile cameras over local Wi-Fi.",
-      "Portable SQLite storage, database backups, and undoable inventory actions."
-    ],
-    "notes": [
-      "A single Go executable and a portable SQLite database keep deployment and backup straightforward.",
-      "Designed to work offline; local-network phone scanning is available without sending inventory to a cloud service."
+      "Append-only stock movement ledger for receiving, issuing, transfers, and adjustments.",
+      "Import Excel and CSV files or paste tabular rows directly.",
+      "Barcode scanning with USB scanners or mobile cameras on your local network.",
+      "Single Go executable backed by portable SQLite storage and undoable batches."
     ],
     "detailSections": [
       {
@@ -172,7 +162,7 @@
       "label": "Build and launch the sample inventory",
       "command": "make build\n./kratel --demo"
     },
-    "gettingStarted": "Download the archive for your operating system from GitHub Releases, unpack it, and launch the single executable. The README covers sample data, custom database paths, and building from source.",
+    "gettingStarted": "Download the archive for your OS from GitHub Releases, unpack it, and launch the single executable. Use `--demo` to explore a sample inventory or pass a custom database path.",
     "availability": "Prebuilt archives are published for Linux, macOS, and Windows, including ARM builds.",
     "release": true,
     "releaseDownloads": true
@@ -187,36 +177,32 @@
     "category": "Developer tools",
     "language": "C",
     "summary": "A compact local vector database and similarity-search engine exposed through a C API.",
-    "description": "nanovec is a C library for storing vectors and searching them locally. Its public API supports vector insertion, metadata, statistics, and nearest-neighbour queries, with multiple index and quantization choices. The source includes flat, IVF, HNSW, and Vamana index implementations, plus SIMD code paths.",
+    "description": "I wrote nanovec as a self-contained C library for storing embeddings and running similarity search locally without external runtime dependencies. It pairs a clean C API with multiple index structures, quantization modes, memory-mapped storage, and SIMD distance kernels.",
     "features": [
-      "Flat and approximate-nearest-neighbour indexes, including IVF and HNSW.",
+      "Flat, IVF, HNSW, and Vamana index implementations with auto-selection.",
       "L2, cosine, dot-product, and Hamming distance metrics.",
-      "Scalar, binary, and product-quantization options.",
-      "C API, memory-mapped storage options, and x86 SIMD implementations."
-    ],
-    "notes": [
-      "The repository provides a public C header, CMake build configuration, test programs, and optional command-line tools.",
-      "Choose an index, distance metric, quantization method, and search parameters through the library configuration API."
+      "Scalar 8-bit, binary, and product quantization options.",
+      "Write-ahead logging, memory-mapped storage, and x86/ARM SIMD kernels."
     ],
     "detailSections": [
       {
         "title": "Index and metric choices",
         "items": [
-          "The C API exposes flat, IVF, HNSW, and Vamana index types, with automatic selection available through configuration.",
-          "Similarity metrics include L2, cosine, dot product, and Hamming distance.",
-          "Quantization options include scalar 8-bit, binary, and product quantization."
+          "Choose flat, IVF, HNSW, or Vamana indexes—or let the configuration API select one automatically.",
+          "Compute similarity using L2, cosine, dot product, or Hamming distance.",
+          "Trade memory for recall with scalar 8-bit, binary, and product quantization."
         ]
       },
       {
         "title": "Local storage and search API",
-        "paragraph": "Open or create a database, insert individual vectors or batches, attach metadata, train an index, search for nearest neighbors, inspect statistics, and sync or compact stored data. Read-only, write-ahead logging, and memory-mapped access flags are available."
+        "paragraph": "Open or create a database, insert single vectors or batches with metadata, train an index, query nearest neighbors, inspect statistics, and sync or compact data—with read-only, write-ahead logging, and mmap access flags."
       },
       {
-        "title": "Building from source",
+        "title": "Build options and SIMD",
         "items": [
-          "Build shared and static libraries with CMake; headers are installed for consumers of the C API.",
-          "Enable or disable the bundled test suite and CLI/benchmark tools through CMake options.",
-          "AVX2 and AVX-512 kernels are optional on x86_64; the codebase also contains portable fallback and ARM NEON implementations."
+          "Builds as shared and static libraries via CMake, installing public headers for C consumers.",
+          "Optional CMake flags enable the test suite, CLI tools, and benchmarks.",
+          "Includes optional AVX2 and AVX-512 kernels on x86_64 alongside ARM NEON and portable fallback paths."
         ]
       }
     ],
@@ -224,8 +210,8 @@
       "label": "Configure and build with CMake",
       "command": "cmake -S . -B build\ncmake --build build"
     },
-    "gettingStarted": "nanovec currently has no published binary release. Build it from source with CMake; the repository includes CMake configuration, public headers, command-line tools, and C tests.",
-    "availability": "Source code only; no packaged release was listed when this portfolio was prepared.",
+    "gettingStarted": "Currently source-only: configure and compile with CMake to build the libraries, C test suite, and optional CLI/benchmark tools.",
+    "availability": "Source code only (CMake build).",
     "release": false
   },
   {
@@ -239,49 +225,41 @@
     "category": "Graphics libraries",
     "language": "Rust",
     "summary": "A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.",
-    "description": "ZeroVG is a pure-Rust graphics engine built around a no_std + alloc core. It targets desktop, embedded, and WebAssembly use, and provides vector drawing, typography, geometry, and image-codec functionality without third-party Rust dependencies.",
+    "description": "ZeroVG is a pure-Rust 2D graphics engine built around a no_std + alloc core with zero third-party crate dependencies. I wrote it to give desktop, embedded, and WebAssembly targets deterministic rendering, vector geometry, typography, and image codecs without pulling in system graphics stacks.",
     "features": [
-      "Modern immutable drawing API and a Cairo-compatible stateful API.",
-      "Vector geometry, text rendering, and tiled rasterization.",
-      "PNG support with optional JPEG functionality.",
-      "Deterministic rendering and a no_std + alloc core."
-    ],
-    "notes": [
-      "The core is written in safe Rust and is designed to work without operating-system services.",
-      "Cargo feature flags allow consumers to select optional codec support."
+      "Immutable path-building API alongside a Cairo-compatible stateful API.",
+      "Analytic tiled rasterization, geometry flattening, and built-in typography.",
+      "Linear-light premultiplied compositing with Display P3 and HDR paths.",
+      "Safe Rust no_std + alloc core with built-in PNG and optional JPEG support."
     ],
     "detailSections": [
       {
         "title": "Rendering model",
         "items": [
-          "The modern immutable path API builds vector paths and renders them into reusable surfaces.",
-          "A Cairo-compatible stateful API is also available for applications migrating existing drawing code.",
-          "Geometry, path flattening, tile binning, and analytic rasterization are implemented in Rust."
+          "Build vector paths through the immutable path API and render into reusable surfaces, or use the Cairo-compatible stateful API when porting existing drawing code.",
+          "Geometry, path flattening, tile binning, and analytic rasterization are implemented in pure Rust.",
+          "A reusable frame arena and tile scratch buffers avoid steady-state allocations after warm-up."
         ]
       },
       {
-        "title": "Color and output",
+        "title": "Color precision and codecs",
         "items": [
-          "Composite in linear-light premultiplied color, with wide-gamut Display P3 and floating-point HDR paths.",
-          "The core rasterizer is designed for bit-exact results across debug and release builds.",
-          "PNG is supported by the crate; JPEG support can be enabled as an optional feature."
+          "Composites in linear-light premultiplied color with wide-gamut Display P3 and floating-point HDR paths.",
+          "Designed for bit-exact deterministic output across debug and release builds.",
+          "Includes PNG support out of the box, with JPEG available behind a Cargo feature flag."
         ]
       },
       {
-        "title": "Runtime targets and features",
-        "items": [
-          "The library targets desktop, embedded, and WebAssembly consumers without requiring operating-system APIs.",
-          "The core forbids unsafe code and is built without third-party Rust dependencies.",
-          "A reusable frame arena and tile scratch buffers are designed to avoid steady-state allocations after warm-up."
-        ]
+        "title": "Safety and targets",
+        "paragraph": "The core forbids unsafe code, requires no OS services, and compiles for desktop, embedded, and WebAssembly targets without third-party Rust crates."
       }
     ],
     "quickStart": {
       "label": "Build and test the minimal no_std configuration",
       "command": "cargo build --no-default-features\ncargo test --no-default-features"
     },
-    "gettingStarted": "The repository README documents Cargo integration, feature flags, and build/test commands. A GitHub release tag exists, but it does not currently include prebuilt binary assets.",
-    "availability": "Rust source and Cargo instructions are available on GitHub; no prebuilt release assets were listed.",
+    "gettingStarted": "Add ZeroVG as a Cargo dependency or build from source. Optional codecs and features are toggled via Cargo feature flags.",
+    "availability": "Rust source and tagged release on GitHub (no prebuilt binary assets).",
     "release": true
   },
   {
@@ -295,46 +273,33 @@
     "category": "Graphics libraries",
     "language": "Rust",
     "summary": "A streaming image-processing engine with a Rust core, C ABI, WebAssembly module, and command-line interface.",
-    "description": "ffpix is a memory-conscious image-processing workspace written in stable Rust. It is designed to process image data on demand and expose the same core through a native Rust API, a C-compatible interface, WebAssembly, and a standalone CLI.",
+    "description": "ffpix is a demand-driven streaming image engine written in stable Rust with zero third-party crate dependencies. I built it to share one memory-bounded core across native Rust, a C ABI, WebAssembly, and a standalone CLI.",
     "features": [
-      "No third-party Rust dependencies in the workspace.",
+      "Demand-driven streaming image pipeline using only the Rust standard library.",
       "Checked arithmetic and explicit resource budgets for untrusted image input.",
-      "Native Rust, C ABI, WebAssembly, and command-line entry points.",
-      "Unsafe code is restricted to FFI boundaries and SIMD hot loops."
-    ],
-    "notes": [
-      "The workspace includes native Rust, C ABI, WebAssembly, and command-line components.",
-      "Explicit resource budgets and checked size calculations help bound work on image input."
+      "Four entry points from one workspace: Rust API, C ABI, WebAssembly, and CLI.",
+      "Cross-platform computation with no windowing or system graphics dependencies."
     ],
     "detailSections": [
       {
         "title": "Safety and resource limits",
         "items": [
-          "Dimensions, strides, offsets, and buffer calculations use checked arithmetic and return explicit error codes.",
-          "A resource budget is applied to image dimensions, memory, frame counts, metadata, recursion, and decompression ratios.",
-          "The project aims to return errors rather than panic when processing untrusted input.",
-          "Unsafe code is confined to foreign-function boundaries and runtime-dispatched SIMD paths backed by scalar references."
+          "Dimensions, strides, offsets, and buffer calculations use checked arithmetic and return explicit error codes instead of panicking on malformed input.",
+          "Resource budgets bound image dimensions, memory usage, frame counts, metadata, recursion depth, and decompression ratios.",
+          "Unsafe code is isolated to FFI boundaries and runtime-dispatched SIMD hot loops backed by scalar reference implementations."
         ]
       },
       {
-        "title": "Processing and integrations",
-        "paragraph": "ffpix is a demand-driven streaming image engine. Its workspace includes a native Rust library, C-compatible API, WebAssembly module, and standalone command-line program; unsafe code is kept at FFI and SIMD boundaries."
-      },
-      {
-        "title": "Build and verification",
-        "items": [
-          "The workspace uses Rust's standard library and has no third-party crate dependencies.",
-          "Run the workspace test suite and Clippy with warnings treated as errors.",
-          "The project targets cross-platform computation and does not depend on windowing or system graphics libraries."
-        ]
+        "title": "Verification",
+        "paragraph": "Verified across the Cargo workspace with unit tests and strict Clippy checks (warnings treated as errors)."
       }
     ],
     "quickStart": {
       "label": "Run the workspace test suite",
       "command": "cargo test --workspace"
     },
-    "gettingStarted": "There are no published binary releases at the moment. The repository contains a Cargo workspace and build/test guidance for compiling the Rust components from source.",
-    "availability": "Source code only; no published release downloads were found.",
+    "gettingStarted": "Currently distributed as source: clone the Cargo workspace and build or test the Rust, C ABI, WebAssembly, and CLI crates directly.",
+    "availability": "Source code only (Cargo workspace on GitHub).",
     "release": false
   },
   {
@@ -350,49 +315,41 @@
     "category": "Developer tools",
     "language": "Python",
     "summary": "A pure-Python document conversion engine for PDF and a broad range of office, web, and publishing formats.",
-    "description": "anyconvert parses PDF documents and converts their content into formats including DOCX, PPTX, ODT, HTML, Markdown, EPUB, RTF, Typst, LaTeX, SVG, and structured data formats. Its conversion modes support both reading flow and coordinate-faithful canvas output.",
+    "description": "I built anyconvert to convert PDFs into office, web, publishing, and structured data formats using only the Python standard library—with no LibreOffice or external binaries required. It powers the export pipeline inside word-sys's PDF Editor and also works standalone via CLI or Python API.",
     "features": [
-      "Converts PDF content to office, web, publishing, and data formats.",
-      "Flow mode for readable, reflowed document content.",
-      "Canvas mode for preserving page positioning, artwork, and layout.",
-      "Installable from PyPI and designed to work without external conversion tools."
-    ],
-    "notes": [
-      "The conversion engine is implemented using the Python standard library.",
-      "Flow output favors reflowable content; canvas output aims to retain page geometry and placement."
+      "Converts PDFs to 15+ office, publishing, web, and data formats.",
+      "Flow mode reconstructs semantic headings, lists, tables, and reflowable paragraphs.",
+      "Canvas mode preserves page coordinates, fonts, embedded images, and vector artwork.",
+      "Zero external conversion tools; built on the Python standard library and published on PyPI."
     ],
     "detailSections": [
       {
         "title": "Supported output formats",
-        "paragraph": "Convert PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown (GFM), EPUB, RTF, Typst, LaTeX, JSON AST, CSV, and XLSX."
+        "paragraph": "Export PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown (GFM), EPUB, RTF, Typst, LaTeX, JSON AST, CSV, and XLSX."
       },
       {
-        "title": "Choose a layout mode",
-        "items": [
-          "Canvas mode focuses on preserving page positions, fonts, embedded images, and vector artwork.",
-          "Flow mode reconstructs semantic content such as headings, lists, tables, and paragraphs for reflowable documents.",
-          "The Python API exposes the conversion modes as well as a command-line interface."
-        ]
+        "title": "Layout modes and API",
+        "paragraph": "Use Canvas mode when visual fidelity and exact page placement matter, or Flow mode when you need clean, reflowable text and semantic structure. Both modes are exposed through the Python API and CLI."
       },
       {
         "title": "CLI examples",
         "items": [
           "Export a visually positioned Word document with `anyconvert input.pdf -f docx -m canvas -o output.docx`.",
-          "Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or select one table with `--table-index`.",
-          "Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`; export a structured JSON AST with `-f json`."
+          "Export tables to Excel with `anyconvert report.pdf -f xlsx --export-tables-only` or target one table with `--table-index`.",
+          "Extract images alongside Markdown, Typst, or LaTeX with `--extract-images`, or dump a structured JSON AST with `-f json`."
         ]
       },
       {
         "title": "Known format limitations",
-        "paragraph": "The README currently notes that portrait PDF pages exported to ODP or PPTX use a widescreen slide size. Check the README for the latest format-specific limitations."
+        "paragraph": "Portrait PDF pages exported to ODP or PPTX currently use a widescreen slide size."
       }
     ],
     "quickStart": {
       "label": "Install from PyPI",
       "command": "pip install anyconvert\nanyconvert --help"
     },
-    "gettingStarted": "Install the published Python package with `pip install anyconvert`. The project README describes supported source/target combinations and command-line usage.",
-    "availability": "Published on PyPI. The GitHub Releases page is also available for project source and release notes.",
+    "gettingStarted": "Install from PyPI with `pip install anyconvert`, then run `anyconvert --help` to see format flags and options.",
+    "availability": "Published on PyPI and tagged on GitHub Releases.",
     "release": true,
     "pypi": {
       "label": "Install from PyPI",
@@ -432,40 +389,36 @@
     "category": "System tools",
     "language": "C",
     "summary": "A Linux desktop application for drive health, S.M.A.R.T. attributes, temperatures, and storage benchmarks.",
-    "description": "PULS DiskInfo brings detailed storage monitoring to Linux with a GTK4 interface. It can monitor multiple kinds of drives, display S.M.A.R.T. health information, and inspect device topology and connection details.",
+    "description": "PULS DiskInfo brings detailed storage monitoring and topology inspection to Linux with a native GTK4 interface written in C. I built it to surface S.M.A.R.T. health, temperatures, benchmarks, and physical-to-logical drive mapping in one place—while also working cleanly in headless scripts.",
     "features": [
-      "Monitor NVMe, SATA, USB, and other attached storage devices.",
-      "Show S.M.A.R.T. health indicators, drive attributes, and temperature.",
-      "Detect drive hotplug events and display hardware topology.",
-      "Includes storage benchmarking and Linux packaging options."
+      "Monitor NVMe, SATA, USB, and hotplugged storage devices with Good/Caution/Bad health ratings.",
+      "Map software RAID, ZFS pools, LVM, and encrypted device-mapper layers back to physical drives.",
+      "Inspect NVMe controllers vs. namespaces, form factors, and PCIe/USB link speeds.",
+      "Run as a GTK4 desktop app, headless CLI scan, or JSON output mode with built-in benchmarking."
     ],
     "notes": [
-      "Built in C with GTK4; the project documents Meson packaging and installation.",
-      "Some drive-health operations depend on Linux device access and installed system utilities; consult the README for setup details."
+      "Some S.M.A.R.T. and device-health reads require Linux device permissions and installed system utilities."
     ],
     "detailSections": [
       {
         "title": "Drive discovery and health",
         "items": [
-          "Monitor NVMe, SATA, USB, and other devices, including drive attach and removal events.",
-          "Summarize S.M.A.R.T. attributes with Good, Caution, and Bad health indicators.",
-          "Read drive temperatures from Linux hardware-monitoring interfaces."
+          "Tracks NVMe, SATA, USB, and attached storage devices with live hotplug attach and removal detection.",
+          "Summarizes S.M.A.R.T. attributes with Good, Caution, and Bad health indicators and reads temperatures from Linux hwmon interfaces."
         ]
       },
       {
         "title": "Hardware topology",
         "items": [
-          "Distinguish an NVMe controller (for example, /dev/nvme0) from its namespaces (such as /dev/nvme0n1).",
-          "Inspect physical form factors, PCIe link speed and width, and USB connection speed.",
-          "Map software RAID, ZFS pools, LVM, and encrypted device-mapper layers back to their physical drives."
+          "Separates NVMe controllers (such as `/dev/nvme0`) from namespaces (`/dev/nvme0n1`).",
+          "Inspects physical form factors, PCIe link speed/width, USB speeds, and RAID/ZFS/LVM/dm-crypt backing devices."
         ]
       },
       {
-        "title": "Graphical and headless modes",
+        "title": "Graphical, headless, and test modes",
         "items": [
-          "Run `puls-diskinfo` for the GTK4 desktop interface, `--headless` for a terminal scan, or `--json` for machine-readable output.",
-          "Use `--mock-disk` to preview and test storage views with simulated devices.",
-          "The Meson project includes tests for SMART JSON parsing and helper/policy validation."
+          "Run `puls-diskinfo` for the GTK4 interface, `--headless` for terminal output, or `--json` for machine-readable scans.",
+          "Use `--mock-disk` to preview UI states with simulated drives; Meson tests cover S.M.A.R.T. JSON parsing and policy validation."
         ]
       }
     ],
@@ -473,8 +426,8 @@
       "label": "Run a headless scan with JSON output",
       "command": "puls-diskinfo --headless --json"
     },
-    "gettingStarted": "Download the Linux binary, archive, or Debian package from GitHub Releases. The README also documents building and installing with Meson.",
-    "availability": "GitHub Releases currently include an x86_64 Linux binary, archives, and a Debian package.",
+    "gettingStarted": "Download the x86_64 Linux binary, archive, or `.deb` package from GitHub Releases, or build and install from source with Meson.",
+    "availability": "GitHub Releases include an x86_64 Linux binary, archives, and a Debian package.",
     "release": true,
     "releaseDownloads": true
   },
@@ -514,16 +467,12 @@
     "category": "System tools",
     "language": "Rust",
     "summary": "A terminal-based Linux system monitor and administration toolkit in a compact, dependency-free binary.",
-    "description": "PULS combines Linux hardware and resource telemetry with administration tools in a custom terminal interface. It covers processes, services, logs, boot configuration, containers, and system settings from one application.",
+    "description": "I built PULS to combine live Linux hardware telemetry with practical system administration in a single dependency-free Rust binary. Instead of jumping between `htop`, `systemctl`, `journalctl`, and container CLIs—especially over SSH—you get processes, services, logs, boot settings, and containers in one custom terminal interface.",
     "features": [
-      "Live CPU, memory, hardware, pressure-stall, and storage telemetry.",
-      "Inspect process trees, systemd services, and structured journal logs.",
-      "Manage Docker and Podman containers and record/replay telemetry.",
-      "Review GRUB, systemd-boot, and kernel sysctl settings."
-    ],
-    "notes": [
-      "A terminal user interface groups monitoring and administration tools into a single Linux application.",
-      "The release page includes static Linux builds and Debian packages for x86_64 and ARM64."
+      "Live CPU, memory, ZRAM, PSI pressure-stall, storage I/O, and multi-vendor GPU telemetry.",
+      "Hierarchical process trees, systemd unit/timer controls, and structured journald logs.",
+      "Docker and rootless Podman container management via local sockets.",
+      "Headless JSON/Markdown diagnostic snapshots and JSONL session record/replay."
     ],
     "detailSections": [
       {
@@ -559,7 +508,7 @@
       "label": "Install the static Linux build",
       "command": "Download the x86_64 or ARM64 archive from GitHub Releases, then extract the puls executable."
     },
-    "gettingStarted": "Download the static Linux archive or Debian package from GitHub Releases. The README includes install commands for x86_64 and ARM64 and instructions for building from source.",
+    "gettingStarted": "Download the static Linux archive or `.deb` package for x86_64 or ARM64 from GitHub Releases, or compile from source with Cargo.",
     "availability": "Static Linux archives and Debian packages are published for x86_64 and ARM64.",
     "release": true,
     "releaseDownloads": true
@@ -597,49 +546,44 @@
     "category": "System tools",
     "language": "Python",
     "summary": "A Linux utility for managing kernels, GRUB, snapshots, and Secure Boot workflows.",
-    "description": "PULS Kernel/GRUB Manager helps Linux users fetch, build, install, and remove kernels while keeping package management and system recovery in view. It supports mainline and Linux-Zen kernels, kernel packages, and bootloader configuration.",
+    "description": "I built PULS Kernel/GRUB Manager to take the guesswork out of fetching, compiling, installing, and removing custom Linux kernels while keeping `apt` and bootloader recovery intact. It supports mainline and Linux-Zen builds alongside GRUB, Timeshift snapshots, and Secure Boot workflows.",
     "features": [
-      "Fetch and build mainline or Linux-Zen kernels as Debian packages.",
-      "Install prebuilt kernel packages with checksum verification.",
-      "Manage GRUB entries and remove installed kernel packages cleanly.",
-      "Works with system snapshots and Secure Boot workflows."
+      "Fetch and compile mainline or Linux-Zen kernels as system-tracked `.deb` packages.",
+      "Install checksum-verified prebuilt kernel packages and cleanly remove old kernels.",
+      "Set default or one-time GRUB boot entries with automatic backup and restore.",
+      "Includes Timeshift snapshot integration, Secure Boot/MOK helpers, and kernel panic log analysis."
     ],
     "notes": [
-      "Kernel builds and bootloader changes can affect whether a system starts; follow the README's safety guidance before using these tools.",
-      "The published Debian package is marked for all architectures."
+      "Kernel and bootloader changes can prevent a machine from booting—always create a recoverable Timeshift snapshot and review the safety checklist before applying changes."
     ],
     "detailSections": [
       {
         "title": "Kernel lifecycle",
         "items": [
-          "View the running kernel and GRUB default from the dashboard, then fetch stable or release-candidate mainline kernels.",
-          "Build kernels as Debian packages so they remain visible to the system package manager.",
-          "Install verified prebuilt packages or build Linux-Zen kernels using the documented workflow."
+          "Check your running kernel and GRUB default from the dashboard, then fetch stable or release-candidate mainline kernels.",
+          "Compile kernels as Debian packages so dependencies and removals stay tracked by `dpkg`/`apt`.",
+          "Install verified prebuilt packages or build Linux-Zen kernels through the guided workflow."
         ]
       },
       {
         "title": "Boot and recovery tools",
         "items": [
-          "Inspect boot entries, set a default kernel, or request a one-time boot without changing the persistent default.",
+          "Inspect boot entries, change the persistent default, or trigger a one-time boot entry.",
           "Back up GRUB configuration before edits, validate changes, and restore earlier backups.",
-          "The project also includes Timeshift snapshot support, Secure Boot/MOK tools, and kernel panic log analysis."
+          "Work with Timeshift snapshots, Secure Boot/MOK keys, and kernel panic logs in one place."
         ]
       },
       {
-        "title": "Important safety note",
-        "paragraph": "Kernel and bootloader changes can prevent a machine from starting. Read the upstream safety guidance and create a recoverable system snapshot before applying changes."
-      },
-      {
-        "title": "Dependencies and launch modes",
-        "paragraph": "The GTK4/Libadwaita application uses system tools for kernel downloads, package building, bootloader operations, and privilege prompts. The README documents required packages and provides both a graphical launcher and command-line mode."
+        "title": "Architecture and launch modes",
+        "paragraph": "Built with Python, GTK4, and Libadwaita, delegating kernel builds, packaging, bootloader operations, and privilege prompts to standard system tools. Supports both a graphical launcher and CLI mode."
       }
     ],
     "quickStart": {
       "label": "Install the downloaded Debian package",
       "command": "sudo apt install ./puls-kernel-mgr_*.deb"
     },
-    "gettingStarted": "The recommended installation is the Debian package published in GitHub Releases. Read the project's safety notes and create a system snapshot before changing kernels or boot configuration.",
-    "availability": "GitHub Releases include an all-architecture Debian package and source archives.",
+    "gettingStarted": "Install the all-architecture `.deb` package from GitHub Releases using `apt` so system dependencies are resolved automatically.",
+    "availability": "All-architecture `.deb` package and source archives on GitHub Releases.",
     "release": true,
     "releaseDownloads": true
   },
@@ -654,36 +598,35 @@
     "category": "Linux desktop",
     "language": "Python",
     "summary": "A lightweight Linux desktop tool for annotating images and marking up screenshots.",
-    "description": "GoBrush is a GTK4 and Libadwaita image annotation utility. It opens common image formats in a zoomable, pannable workspace and provides drawing, markup, and image-overlay tools.",
+    "description": "GoBrush is a lightweight GTK4 and Libadwaita image annotation tool for Linux. I built it around a responsive zoomable and pannable canvas so marking up screenshots feels fast and native on the desktop.",
     "features": [
-      "Open PNG, JPEG, and WebP images with transparency support.",
-      "Add freehand marks, text, highlights, shapes, and arrows (annotation tools are still in active development).",
-      "Bring in image overlays by file, drag and drop, or paste.",
-      "Navigate large images with trackpad gestures, zoom controls, and keyboard shortcuts."
+      "Open PNG, JPEG, and WebP images with alpha transparency over a checkerboard canvas.",
+      "Annotate with freehand drawing, text, highlights, shapes, and arrows.",
+      "Insert image overlays via file picker, drag-and-drop, or clipboard paste.",
+      "Zoom from 10% to 3200% with trackpad pinch, scroll wheel, and keyboard panning."
     ],
     "notes": [
-      "The interface uses GTK4, Libadwaita, and Cairo; system libraries are required in addition to Python packages.",
-      "The README describes the annotation tools as actively in development."
+      "Annotation tools are still in active development.",
+      "Uses GTK4, Libadwaita, and Cairo; system GI packages are needed alongside Python dependencies."
     ],
     "detailSections": [
       {
-        "title": "Image workspace",
+        "title": "Canvas navigation",
         "items": [
-          "Open PNG, JPEG, and WebP files with alpha transparency displayed over a checkerboard.",
-          "Zoom from 10% to 3200%, fit the image, or navigate with wheel, trackpad, pinch, and keyboard controls.",
-          "Pan with the middle mouse button or Space plus left-drag; use arrow keys for keyboard panning."
+          "Zoom smoothly from 10% to 3200% or fit to window using scroll wheel, trackpad pinch, or keyboard shortcuts.",
+          "Pan with the middle mouse button, Space + left-drag, or arrow keys."
         ]
       },
       {
-        "title": "Markup tools",
-        "paragraph": "The project README describes freehand drawing, text, highlighter, geometric shapes, arrows, and image overlays. Annotation features remain under active development."
+        "title": "Markup and overlays",
+        "paragraph": "Supports freehand marks, text, highlighter strokes, geometric shapes, arrows, and pasted/dropped image overlays."
       },
       {
-        "title": "Requirements",
+        "title": "System requirements",
         "items": [
-          "Targets Linux, with Ubuntu 22.04 LTS or Debian 12 and newer listed in the README.",
-          "Requires Python 3.10 or newer and GTK 4.6+, Libadwaita, Cairo, and Pillow.",
-          "Install the GTK and Python GI system packages before the editable Python package."
+          "Tested on Ubuntu 22.04 LTS / Debian 12 and newer Linux distributions.",
+          "Requires Python 3.10+, GTK 4.6+, Libadwaita, Cairo, and Pillow.",
+          "Install the system GTK/PyGObject packages before installing the Python package in editable mode."
         ]
       }
     ],
@@ -691,8 +634,8 @@
       "label": "Run from a source checkout",
       "command": "./bin/gobrush"
     },
-    "gettingStarted": "GoBrush does not currently publish packaged releases. Follow its README to install the GTK4/Libadwaita system dependencies, install the Python package in editable mode, and run the app.",
-    "availability": "Source code and setup instructions are available on GitHub; no packaged release was listed.",
+    "gettingStarted": "Currently source-only: install the GTK4/Libadwaita system dependencies, install the Python package in editable mode, and launch `./bin/gobrush`.",
+    "availability": "Source code only (GitHub).",
     "release": false
   },
   {
@@ -705,22 +648,18 @@
     "category": "Linux desktop",
     "language": "Go",
     "summary": "A drag-and-drop Linux application installer for inspecting and managing different package formats.",
-    "description": "PkgBox provides a graphical way to inspect, install, and manage applications across Linux packaging formats. It is intended to make handling downloaded application packages more approachable.",
+    "description": "I created PkgBox to make handling downloaded Linux software—AppImages, `.deb`, `.rpm`, Flatpak files, and standalone binaries—less fragmented. Drop a package into the GTK window to inspect what it is and install or manage it in one workflow.",
     "features": [
-      "Recognizes AppImage and Debian packages.",
-      "Supports RPM, Flatpak files/repositories, binaries, and scripts.",
-      "Uses a drag-and-drop workflow to inspect and manage packages.",
-      "Built with Go and GTK."
-    ],
-    "notes": [
-      "The README lists Go 1.18 or newer, GTK3 development files, pkg-config, and a C compiler as build requirements.",
-      "The documented source build creates a local executable; no packaged release is currently listed."
+      "Inspect and install AppImage and Debian (`.deb`) packages.",
+      "Handle RPM packages and Flatpak bundles, refs, or repositories.",
+      "Manage standalone executables and install scripts.",
+      "Drag-and-drop GTK3 desktop interface built in Go."
     ],
     "detailSections": [
       {
-        "title": "Package formats",
+        "title": "Supported package formats",
         "items": [
-          "AppImage and Debian packages.",
+          "AppImage and Debian (`.deb`) packages.",
           "RPM packages and Flatpak bundles, references, or repositories.",
           "Standalone binaries and scripts."
         ]
@@ -728,9 +667,8 @@
       {
         "title": "Build and test",
         "items": [
-          "Requires Go 1.18+, GTK3 development headers, pkg-config, and gcc.",
-          "The README build command produces bin/pkgbox from ./cmd/pkgbox.",
-          "Run the repository's scripts/test_all.sh test suite after building."
+          "Requires Go 1.18+, GTK3 development headers, `pkg-config`, and `gcc`.",
+          "Build `bin/pkgbox` from `./cmd/pkgbox`, then verify with `scripts/test_all.sh`."
         ]
       }
     ],
@@ -738,8 +676,8 @@
       "label": "Build and launch",
       "command": "go build -o bin/pkgbox ./cmd/pkgbox\n./bin/pkgbox"
     },
-    "gettingStarted": "No prebuilt release is listed. The README specifies Go 1.18 or newer, GTK3 development libraries, and a source build using `go build -o bin/pkgbox ./cmd/pkgbox`.",
-    "availability": "Source code only; build requirements and command are documented in the repository README.",
+    "gettingStarted": "Currently source-only: install Go 1.18+ and GTK3 development headers, then compile `bin/pkgbox` directly from `./cmd/pkgbox`.",
+    "availability": "Source code only (build with Go + GTK3 headers).",
     "release": false
   },
   {
@@ -752,41 +690,27 @@
     "category": "Linux desktop",
     "language": "Python",
     "summary": "A GTK desktop printing application for supported GPrinter devices on Linux.",
-    "description": "This project is a small Linux desktop application for GPrinter devices. Its README provides a screenshot, lists the GTK and Python dependencies, and documents launching the application from its source directory.",
+    "description": "A focused GTK3 desktop utility for sending images and PDFs to supported GPrinter devices on Linux.",
     "features": [
-      "Linux desktop interface built with GTK3.",
-      "Uses Python libraries for image handling and PDF drawing.",
-      "Designed for supported GPrinter devices.",
-      "Run directly from source with `python3 main.py`."
-    ],
-    "notes": [
-      "The README lists NumPy, Pillow, Pycairo, PyGObject, and PyMuPDF among its Python dependencies.",
-      "The project is intended for Linux systems with GTK3 and supported GPrinter devices."
+      "Native Linux GTK3 printing interface.",
+      "Image and PDF page rendering via Pillow, Pycairo, and PyMuPDF.",
+      "Tailored for supported GPrinter hardware."
     ],
     "detailSections": [
       {
-        "title": "What it does",
-        "paragraph": "GPrinter Linux Desktop is a GTK3 printing application for supported GPrinter devices. Its repository includes an application screenshot and a small source-based launch workflow."
-      },
-      {
         "title": "Requirements",
         "items": [
-          "Requires a Linux desktop with GTK3 support and Python 3.",
-          "The README names NumPy for calculations, Pillow for drawing, Pycairo/PyGObject for GTK, and PyMuPDF for PDF rendering.",
-          "Set up the Python and system libraries before launching the program."
+          "Linux desktop with GTK3 and Python 3.",
+          "Python dependencies: NumPy, Pillow, Pycairo, PyGObject, and PyMuPDF."
         ]
-      },
-      {
-        "title": "Running from source",
-        "paragraph": "There is no packaged release listed; clone the repository and run the Python entry point from the project directory."
       }
     ],
     "quickStart": {
       "label": "Launch the application",
       "command": "python3 main.py"
     },
-    "gettingStarted": "No packaged release is listed. Install the GTK/Python dependencies described in the README, then run `python3 main.py` from a local checkout.",
-    "availability": "Source code only; the repository README contains the dependency list and launch command.",
+    "gettingStarted": "Clone the repository, install the GTK3 and Python dependencies (`numpy`, `pillow`, `pycairo`, `PyGObject`, `pymupdf`), and run `python3 main.py`.",
+    "availability": "Source code only (run from Python checkout).",
     "release": false
   },
   {
@@ -799,36 +723,34 @@
     "category": "Legacy & mobile",
     "language": "Java / JavaScript",
     "summary": "An email client for BlackBerry OS 7, paired with a private Node.js backend.",
-    "description": "MaxMail pairs a J2ME email client with a private server so that only paired devices can access the backend. The project focuses on making the client/server exchange practical on older BlackBerry hardware.",
+    "description": "I built MaxMail so older BlackBerry OS 7 hardware can still run practical email workflows by offloading heavy IMAP/TLS work to a private Node.js relay server that only paired devices can access.",
     "features": [
-      "Device pairing authentication using SHA-256.",
+      "SHA-256 device pairing so only authorized handhelds reach the backend.",
       "IMAP connection pooling and short-lived response caching.",
-      "Gzip compression and compact JSON responses.",
-      "Separate setup guidance for the backend and BlackBerry client."
+      "Gzip compression and compact JSON payloads tuned for older mobile hardware.",
+      "Split J2ME client and Node.js backend architecture."
     ],
     "notes": [
-      "The client targets BlackBerry OS 7 and uses a separate Node.js server component.",
-      "Building the legacy client requires the documented Java ME and BlackBerry-era toolchain."
+      "Compiling the J2ME client requires legacy BlackBerry-era tools: NetBeans IDE 7.3.1, Sun Java Wireless Toolkit 2.5.2, and Java JDK 8 Update 202."
     ],
     "detailSections": [
       {
         "title": "Two-part architecture",
         "items": [
-          "The mobile client is a J2ME application for BlackBerry OS 7; a separate Node.js backend connects to mail services.",
-          "Only devices that complete the pairing flow are authorized to access the private backend.",
-          "The server uses IMAP connection pooling, short response caching, gzip, and compact JSON to reduce overhead."
+          "The handheld client is a J2ME application for BlackBerry OS 7; the Node.js backend handles upstream mail connections.",
+          "The server uses IMAP connection pooling, short response caching, gzip, and compact JSON to minimize bandwidth and latency."
         ]
       },
       {
-        "title": "Setup requirements",
-        "paragraph": "The backend requires Node.js (v14 or newer is recommended). The documented client toolchain is NetBeans IDE 7.3.1, Sun Java Wireless Toolkit 2.5.2, and Java JDK 8 Update 202."
+        "title": "Backend requirements",
+        "paragraph": "The Node.js backend requires Node.js v14 or newer."
       },
       {
-        "title": "Pairing and device reset",
+        "title": "Pairing and clock sync",
         "items": [
-          "Configure IMAP/SMTP credentials in the server's local .env file and start it in pairing mode.",
+          "Add your IMAP/SMTP credentials to the server's `.env` file and launch it in pairing mode.",
           "Enter the server address and six-digit pairing PIN on the BlackBerry client, then restart the backend in normal mode.",
-          "Minute-based authentication requires device and server clocks to stay synchronized; paired devices are stored in the backend data directory."
+          "Minute-based authentication requires device and server clocks to stay synchronized; paired devices are saved in the backend data directory."
         ]
       }
     ],
@@ -836,8 +758,8 @@
       "label": "Install backend dependencies",
       "command": "cd MaxMailServer\nnpm install"
     },
-    "gettingStarted": "The release page has no attached client or server binaries. Follow the README to set up the Node.js backend and compile the J2ME client with the documented legacy tools.",
-    "availability": "A source release is listed, but no downloadable binary assets were attached.",
+    "gettingStarted": "A source release is tagged on GitHub without prebuilt binaries: install the Node.js backend dependencies and compile the J2ME client using the documented legacy toolchain.",
+    "availability": "Tagged source release on GitHub (no prebuilt binary assets).",
     "release": true
   },
   {
@@ -850,36 +772,26 @@
     "category": "Network tools",
     "language": "C++",
     "summary": "A network-monitoring platform with packet analysis, per-device visibility, a REST API, and a web dashboard.",
-    "description": "NetMonSec is a C++17 network monitoring system that captures and analyzes traffic and presents network activity through a React dashboard and REST API. Its documented discovery features rely on passive network protocols rather than active scanning.",
+    "description": "NetMonSec is a local C++17 network-monitoring and packet-analysis platform. I built it to give visibility into devices and Layer 2–7 traffic flows through passive protocol observation—with a local REST API and React dashboard instead of a cloud service.",
     "features": [
-      "Capture across multiple network interfaces.",
-      "Passive device discovery through ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP.",
-      "Layer 2-7 packet decoding and per-device connection visibility.",
-      "REST API and React-based monitoring dashboard."
+      "Multi-interface packet capture with Layer 2–7 protocol decoding.",
+      "Passive device discovery via ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP (no active scanning).",
+      "Per-device connection and flow visibility stored in SQLite.",
+      "Local REST API and React monitoring dashboard (plus optional TUI and InfluxDB support)."
     ],
     "notes": [
-      "This is a local network monitoring and packet-analysis application, not a cloud-hosted service.",
-      "Building from source requires C++ development dependencies; the README documents CMake options for optional components."
+      "Packet capture requires raw-packet permissions—grant network-capture capabilities to the compiled binary rather than running the whole service as root."
     ],
     "detailSections": [
       {
-        "title": "Network visibility",
-        "items": [
-          "Capture traffic across multiple network interfaces and inspect decoded network protocols.",
-          "Discover devices through passive ARP, LLDP, mDNS, DHCP, NetBIOS, and SSDP observations.",
-          "The README describes per-device flow visibility, a REST API, and a React dashboard."
-        ]
-      },
-      {
         "title": "Build requirements",
-        "paragraph": "The documented Linux dependencies include a C++ build toolchain, CMake, libpcap, SQLite, and zlib. Node.js is needed only when building the optional dashboard."
+        "paragraph": "Requires a C++17 toolchain, CMake, `libpcap`, SQLite, and `zlib`. Node.js is only needed if building the optional React dashboard."
       },
       {
         "title": "Local operation",
         "items": [
-          "The README documents a local dashboard at http://localhost:8080 and JSON endpoints for statistics, discovered devices, and flows.",
-          "Select a capture interface with -i or list available interfaces with --list.",
-          "Capture needs raw-packet permissions; the README demonstrates granting the built binary network-capture capabilities instead of running the whole program as root."
+          "Serves the local dashboard at `http://localhost:8080` alongside JSON endpoints for statistics, discovered devices, and flows.",
+          "Pick a capture interface with `-i` or list interfaces with `--list`."
         ]
       }
     ],
@@ -887,8 +799,8 @@
       "label": "Configure a release build",
       "command": "cmake -B build -DCMAKE_BUILD_TYPE=Release -DWITH_TUI=ON -DWITH_INFLUXDB=ON\ncmake --build build"
     },
-    "gettingStarted": "No prebuilt release is listed. The README describes CMake build options and required development libraries for compiling the C++ service and web dashboard.",
-    "availability": "Source code and build instructions are available on GitHub; no packaged release was found.",
+    "gettingStarted": "Currently source-only: configure the C++ service with CMake (toggling optional TUI or InfluxDB support) and build locally.",
+    "availability": "Source code only (CMake build on GitHub).",
     "release": false
   },
   {
@@ -902,40 +814,26 @@
     "category": "Linux desktop",
     "language": "Rust",
     "summary": "A GTK3 graphical edition of PULS for Linux system monitoring and administration.",
-    "description": "PULS-G3 brings the PULS system-monitoring and management toolkit to a Linux desktop interface. Its tabs cover resource monitoring alongside services, boot configuration, and system logs.",
+    "description": "PULS-G3 brings the PULS Linux monitoring and administration toolkit to a GTK3 desktop window with a dark, terminal-inspired interface—giving desktop users quick tabs for live telemetry, systemd services, journald logs, and boot configuration.",
     "features": [
-      "Monitor CPU, memory, network, and other system resources.",
-      "Manage system services and inspect logs from the desktop.",
-      "Review boot and system configuration.",
-      "GTK3 interface with a dark, terminal-inspired appearance."
-    ],
-    "notes": [
-      "PULS-G3 is the GTK3 graphical edition; the related PULS project provides a terminal interface.",
-      "The release page offers a Linux executable and a Debian package."
+      "Monitor per-core CPU, memory, disk, network, sensors, and multi-vendor GPU telemetry.",
+      "Inspect `/proc` process details and local container activity.",
+      "Start, stop, restart, enable, or disable systemd services and filter journald logs.",
+      "Edit GRUB kernel parameters with automatic timestamped backups before applying changes."
     ],
     "detailSections": [
       {
-        "title": "Monitoring",
+        "title": "System integration",
         "items": [
-          "View per-core CPU and memory use, disk and network activity, hardware sensors, and multi-vendor GPU telemetry.",
-          "Inspect process details from Linux /proc data and view local container activity.",
-          "The Rust application uses GTK3 for its desktop interface and native Linux tools for system information."
+          "Reads Linux `/proc` data directly and integrates with `systemctl` and `journalctl`.",
+          "Service and boot edits elevate cleanly via `pkexec` when launched as a regular user."
         ]
       },
       {
-        "title": "System administration",
+        "title": "Source build dependencies",
         "items": [
-          "Start, stop, restart, enable, or disable systemd services.",
-          "Browse and filter journald logs, and edit GRUB kernel parameters.",
-          "The application creates a timestamped backup before applying GRUB configuration changes."
-        ]
-      },
-      {
-        "title": "Dependencies",
-        "items": [
-          "Building requires Rust, GTK3 development libraries, pkg-config, and a C build toolchain.",
-          "The README provides package names for Debian/Ubuntu, Arch, and Fedora.",
-          "Runtime integrations use systemctl and journalctl; service changes use pkexec when running without elevated privileges."
+          "Requires Rust, GTK3 development libraries, `pkg-config`, and a C build toolchain.",
+          "Package lists for Debian/Ubuntu, Arch, and Fedora are included in the repository."
         ]
       }
     ],
@@ -943,8 +841,8 @@
       "label": "Build the release executable",
       "command": "cargo build --release"
     },
-    "gettingStarted": "Download the Linux executable or Debian package from GitHub Releases. The README includes instructions for building and installing from source.",
-    "availability": "GitHub Releases include a Linux executable and a Debian package.",
+    "gettingStarted": "Install the Linux binary or `.deb` package from GitHub Releases, or compile from source with `cargo build --release`.",
+    "availability": "Linux executable and `.deb` package on GitHub Releases.",
     "release": true,
     "releaseDownloads": true
   },
@@ -958,45 +856,34 @@
     "category": "Media tools",
     "language": "Python",
     "summary": "A small PyQt6 desktop utility for choosing video or audio formats and download quality.",
-    "description": "youtodow is a desktop interface for fetching video information and selecting an output format and destination. The source offers MP4 video and audio-only options, quality selection, a download progress bar, and a folder picker.",
+    "description": "youtodow is a small PyQt6 desktop utility for inspecting available video and audio streams from a URL and downloading the format and quality you want into a chosen folder.",
     "features": [
-      "Fetch video details from a URL before downloading.",
-      "Choose MP4 video or an audio-only output.",
-      "Select from available video/audio quality options.",
-      "Choose an output folder and follow progress in the app."
+      "Fetch stream metadata and quality options from a URL before downloading.",
+      "Save MP4 video or audio-only output.",
+      "Track download progress and pick destination folders from the desktop UI."
     ],
     "notes": [
-      "The interface is written with PyQt6; the repository also lists pytubefix and moviepy as dependencies.",
-      "Network metadata lookup and downloads depend on third-party YouTube service behavior and can change over time."
+      "Stream discovery and downloads depend on `pytubefix` and external YouTube behavior, which can change over time; use only for media you are authorized to download."
     ],
     "detailSections": [
       {
         "title": "Download workflow",
         "items": [
-          "Enter a video URL and fetch its available metadata and streams.",
-          "Choose MP4 video or an audio-only stream, then select an available quality.",
-          "Pick an output folder and follow download progress in the desktop window."
+          "Paste a video URL to load available stream formats and resolutions.",
+          "Pick MP4 video or audio-only output, choose a quality preset, select a folder, and monitor progress."
         ]
       },
       {
-        "title": "Requirements and limitations",
-        "paragraph": "The source project is a PyQt6 desktop application using pytubefix and moviepy. Stream availability and compatibility can change with the external video service; use it only for media you are authorized to download."
-      },
-      {
-        "title": "Project status",
-        "items": [
-          "No packaged release is published; the repository contains the Python source and requirements file.",
-          "The UI fetches video metadata before offering stream and quality selections.",
-          "Third-party service changes can interrupt format discovery or downloading; only download content you are authorized to save."
-        ]
+        "title": "Dependencies",
+        "paragraph": "Built in Python with PyQt6, `pytubefix`, and `moviepy`."
       }
     ],
     "quickStart": {
       "label": "Install dependencies and run",
       "command": "pip install -r requirements.txt\npython3 main.py"
     },
-    "gettingStarted": "There are no packaged releases. The repository contains a Python application and a requirements file; install its dependencies and run `python3 main.py`. Use it only for media you have permission to download.",
-    "availability": "Source code only; no prebuilt release was found.",
+    "gettingStarted": "Install the Python dependencies from `requirements.txt` and run `python3 main.py` from a local checkout.",
+    "availability": "Source code only (run from Python checkout).",
     "release": false
   }
 ]

@@ -257,7 +257,13 @@ def render_project(project: dict[str, Any]) -> str:
         links.append(action_link(project["pypi"]["label"], project["pypi"]["url"]))
 
     feature_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["features"])
-    note_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["notes"])
+    notes_panel = ""
+    if project.get("notes"):
+        note_items = "\n".join(f"<li>{escape(item)}</li>" for item in project["notes"])
+        notes_panel = f"""<section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list">{note_items}</ul>
+      </section>"""
     detail_sections = []
     for section in project["detailSections"]:
         paragraph = (
@@ -307,9 +313,7 @@ def render_project(project: dict[str, Any]) -> str:
         if project.get("icon")
         else ""
     )
-    author_byline = ""
-    if project["slug"] == "word-sys-pdf-editor":
-        author_byline = f"""<p class="author-byline">
+    author_byline = f"""<p class="author-byline">
         <img src="{AUTHOR_AVATAR}" alt="" width="24" height="24">
         <span>Created by <strong>{AUTHOR_NAME} (@word-sys)</strong></span>
       </p>"""
@@ -343,10 +347,7 @@ def render_project(project: dict[str, Any]) -> str:
         <h2 id="features-title">Highlights</h2>
         <ul class="feature-list">{feature_items}</ul>
       </section>
-      <section class="content-panel" aria-labelledby="notes-title">
-        <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list">{note_items}</ul>
-      </section>
+      {notes_panel}
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         {"".join(detail_sections)}
@@ -399,7 +400,7 @@ def load_projects() -> list[dict[str, Any]]:
         if slug in seen:
             raise ValueError(f"Duplicate project slug: {slug}")
         seen.add(slug)
-        for field in ("name", "category", "language", "summary", "description", "features", "notes", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
+        for field in ("name", "category", "language", "summary", "description", "features", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
         if project.get("screenshots") and len(project["screenshots"]) not in (2, 4):

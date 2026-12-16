@@ -38,7 +38,10 @@
       <p class="eyebrow">Graphics libraries</p>
       <h1>ZeroVG</h1>
       <div class="badges"><span class="badge">Graphics libraries</span><span class="badge badge-muted">Rust</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/zerovg" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
@@ -50,46 +53,40 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>ZeroVG is a pure-Rust graphics engine built around a no_std + alloc core. It targets desktop, embedded, and WebAssembly use, and provides vector drawing, typography, geometry, and image-codec functionality without third-party Rust dependencies.</p>
+        <p>ZeroVG is a pure-Rust 2D graphics engine built around a no_std + alloc core with zero third-party crate dependencies. I wrote it to give desktop, embedded, and WebAssembly targets deterministic rendering, vector geometry, typography, and image codecs without pulling in system graphics stacks.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Modern immutable drawing API and a Cairo-compatible stateful API.</li>
-<li>Vector geometry, text rendering, and tiled rasterization.</li>
-<li>PNG support with optional JPEG functionality.</li>
-<li>Deterministic rendering and a no_std + alloc core.</li></ul>
+        <ul class="feature-list"><li>Immutable path-building API alongside a Cairo-compatible stateful API.</li>
+<li>Analytic tiled rasterization, geometry flattening, and built-in typography.</li>
+<li>Linear-light premultiplied compositing with Display P3 and HDR paths.</li>
+<li>Safe Rust no_std + alloc core with built-in PNG and optional JPEG support.</li></ul>
       </section>
-      <section class="content-panel" aria-labelledby="notes-title">
-        <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>The core is written in safe Rust and is designed to work without operating-system services.</li>
-<li>Cargo feature flags allow consumers to select optional codec support.</li></ul>
-      </section>
+      
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
   <h3>Rendering model</h3>
   
-  <ul class="feature-list"><li>The modern immutable path API builds vector paths and renders them into reusable surfaces.</li>
-<li>A Cairo-compatible stateful API is also available for applications migrating existing drawing code.</li>
-<li>Geometry, path flattening, tile binning, and analytic rasterization are implemented in Rust.</li></ul>
+  <ul class="feature-list"><li>Build vector paths through the immutable path API and render into reusable surfaces, or use the Cairo-compatible stateful API when porting existing drawing code.</li>
+<li>Geometry, path flattening, tile binning, and analytic rasterization are implemented in pure Rust.</li>
+<li>A reusable frame arena and tile scratch buffers avoid steady-state allocations after warm-up.</li></ul>
 </section><section class="guide-section">
-  <h3>Color and output</h3>
+  <h3>Color precision and codecs</h3>
   
-  <ul class="feature-list"><li>Composite in linear-light premultiplied color, with wide-gamut Display P3 and floating-point HDR paths.</li>
-<li>The core rasterizer is designed for bit-exact results across debug and release builds.</li>
-<li>PNG is supported by the crate; JPEG support can be enabled as an optional feature.</li></ul>
+  <ul class="feature-list"><li>Composites in linear-light premultiplied color with wide-gamut Display P3 and floating-point HDR paths.</li>
+<li>Designed for bit-exact deterministic output across debug and release builds.</li>
+<li>Includes PNG support out of the box, with JPEG available behind a Cargo feature flag.</li></ul>
 </section><section class="guide-section">
-  <h3>Runtime targets and features</h3>
+  <h3>Safety and targets</h3>
+  <p>The core forbids unsafe code, requires no OS services, and compiles for desktop, embedded, and WebAssembly targets without third-party Rust crates.</p>
   
-  <ul class="feature-list"><li>The library targets desktop, embedded, and WebAssembly consumers without requiring operating-system APIs.</li>
-<li>The core forbids unsafe code and is built without third-party Rust dependencies.</li>
-<li>A reusable frame arena and tile scratch buffers are designed to avoid steady-state allocations after warm-up.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>The repository README documents Cargo integration, feature flags, and build/test commands. A GitHub release tag exists, but it does not currently include prebuilt binary assets.</p>
+        <p>Add ZeroVG as a Cargo dependency or build from source. Optional codecs and features are toggled via Cargo feature flags.</p>
         <p class="command-label">Build and test the minimal no_std configuration</p>
         <pre class="command-block"><code>cargo build --no-default-features
 cargo test --no-default-features</code></pre>
@@ -99,7 +96,7 @@ cargo test --no-default-features</code></pre>
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Rust source and Cargo instructions are available on GitHub; no prebuilt release assets were listed.</p>
+        <p>Rust source and tagged release on GitHub (no prebuilt binary assets).</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

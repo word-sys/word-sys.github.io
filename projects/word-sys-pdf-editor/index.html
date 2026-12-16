@@ -54,7 +54,7 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>A native desktop PDF editor for Pardus, Debian, and other Linux distributions. Edit text, images, and objects in existing PDFs, then continue with document organization, OCR, forms, and digital-signature workflows. The project won first place in the TEKNOFEST 2025 Pardus Development Competition.</p>
+        <p>I built word-sys&#x27;s PDF Editor as a native GTK4 and Libadwaita PDF workspace for Pardus, Debian, and other Linux distributions—focused on editing real document content without heavy cloud suites or Electron wrappers. It won first place in the TEKNOFEST 2025 Pardus Development Competition.</p>
       </section>
       <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
         <h2 id="screenshots-title">Screenshots</h2>
@@ -85,53 +85,47 @@
       </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Edit text, images, and other objects directly in PDF documents.</li>
-<li>Organize and merge documents with a multi-page editing workspace.</li>
-<li>Work with forms, OCR, and cryptographic digital signatures.</li>
-<li>Native GTK4 and Libadwaita desktop interface.</li></ul>
+        <ul class="feature-list"><li>Edit existing text blocks, images, and vector objects directly on the page.</li>
+<li>Work across multi-tab documents with a persistent page clipboard and visual PDF merging.</li>
+<li>Run multi-threaded neural OCR, fill AcroForm fields, and sign/verify PDFs.</li>
+<li>Redact sensitive PII, encrypt with AES-256, and export to 15+ formats without LibreOffice.</li></ul>
       </section>
-      <section class="content-panel" aria-labelledby="notes-title">
-        <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>Built for Linux desktops with Python, GTK4, and Libadwaita.</li>
-<li>The project README includes additional details on OCR, PDF forms, signing, page management, and document export.</li></ul>
-      </section>
+      
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
-  <h3>Editing and page workflows</h3>
+  <h3>Workspace and navigation</h3>
   
-  <ul class="feature-list"><li>Work across multiple open documents, move pages between tabs, and use a persistent page clipboard with undo and redo.</li>
+  <ul class="feature-list"><li>Open multiple documents in tabs, drag pages between them, and use a persistent page clipboard with multi-level undo and redo.</li>
 <li>Continuous vertical scrolling uses viewport-aware rendering and directional page prefetching.</li>
-<li>The interface supports HiDPI, 4K, and Retina display scaling, plus configurable toolbars and workflow presets.</li></ul>
+<li>Supports HiDPI, 4K, and Retina scaling, configurable toolbars, workflow presets, Safe Save, and Restricted Mode.</li></ul>
+</section><section class="guide-section">
+  <h3>Editing, annotations, and page tools</h3>
+  
+  <ul class="feature-list"><li>Select existing text blocks to change font family, size, color, and decoration, or insert new text and transparent images.</li>
+<li>Draw rectangles, ellipses, checkmarks, freehand pen strokes, highlighter marks, sticky notes, threaded replies, approval stamps, and measurement annotations.</li>
+<li>Add, remove, rotate, reorder, and visually merge pages, or compress PDFs with a target-size workflow.</li></ul>
 </section><section class="guide-section">
   <h3>Forms, signatures, and LaTeX</h3>
   
   <ul class="feature-list"><li>Fill and edit AcroForm fields, including rich-text form values and formatting controls.</li>
-<li>Use built-in PDF signing and signature verification workflows, including hardware-token support.</li>
-<li>SyncTeX integration can connect PDF locations with LaTeX source and reload updated PDFs.</li></ul>
+<li>Sign PDFs and verify signatures with certificate inspection and hardware-token support.</li>
+<li>SyncTeX integration links PDF locations to LaTeX source and reloads updated PDFs.</li></ul>
 </section><section class="guide-section">
-  <h3>Export formats</h3>
-  <p>The bundled anyconvert engine exports PDF content to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX. Export is handled without requiring LibreOffice.</p>
+  <h3>OCR, redaction, and security</h3>
   
+  <ul class="feature-list"><li>Run multi-threaded OCR with seven neural language models, or extract text immediately from a selected region.</li>
+<li>Permanently redact sensitive content using PII search for common identifiers, email addresses, phone numbers, and custom regular expressions.</li>
+<li>Protect documents with AES-256 password encryption.</li></ul>
 </section><section class="guide-section">
-  <h3>Edit and organize documents</h3>
+  <h3>Built-in export engine</h3>
+  <p>Bundled anyconvert support exports PDFs directly to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX without requiring LibreOffice.</p>
   
-  <ul class="feature-list"><li>Select existing text blocks, change font family, size, color, and decoration, or add new text and transparent images.</li>
-<li>Draw rectangles, ellipses, checkmarks, freehand pen marks, and highlighter strokes; move or reposition page objects.</li>
-<li>Add, remove, rotate, and reorder pages; merge multiple PDFs with visual drag-and-drop ordering.</li>
-<li>Use multi-level undo and redo, Safe Save, and Restricted Mode while editing.</li></ul>
-</section><section class="guide-section">
-  <h3>OCR, redaction, and document security</h3>
-  
-  <ul class="feature-list"><li>Run multi-threaded OCR with progress controls and seven neural language models, or select a region for immediate text extraction.</li>
-<li>Permanently redact sensitive content with PII search for common identifiers, email addresses, phone numbers, and custom regular expressions.</li>
-<li>Protect documents with AES-256 password encryption; verify signatures and inspect certificate details when opening signed PDFs.</li>
-<li>Add sticky notes, threaded replies, approval stamps, measurement annotations, and compression with a target-size workflow.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>The easiest install is the official Flathub package. GitHub Releases also provides Linux AppImage and Debian packages for x86_64 and ARM64. For source installation, follow the distribution-specific dependency steps in the project README.</p>
+        <p>Install the official package from Flathub, or grab the x86_64/ARM64 AppImage or .deb package from GitHub Releases. Source build dependencies per distribution are documented in the repository.</p>
         <p class="command-label">Install from Flathub</p>
         <pre class="command-block"><code>flatpak install flathub io.github.word_sys.word-sys-pdf-editor</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/word-sys-pdf-editor#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
@@ -140,7 +134,7 @@
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Officially available on Flathub. The latest GitHub release includes AppImage and .deb downloads for common Linux architectures.</p>
+        <p>Official Flathub app, plus AppImage and .deb packages on GitHub Releases.</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

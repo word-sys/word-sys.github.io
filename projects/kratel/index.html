@@ -38,7 +38,10 @@
       <p class="eyebrow">Business tools</p>
       <h1>Kratel</h1>
       <div class="badges"><span class="badge">Business tools</span><span class="badge badge-muted">Go</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/kratel" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
@@ -50,7 +53,7 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>Kratel is designed for workshops and small warehouses that need stock tracking without a hosted service or a large ERP installation. Import an existing spreadsheet, scan items with a USB barcode scanner or a phone on the local network, and keep the ledger and database under your control.</p>
+        <p>I designed Kratel for workshops and small warehouses that need reliable stock tracking without a hosted cloud service or heavy ERP setup. Import an existing spreadsheet, scan items with a USB scanner or a phone over local Wi-Fi, and keep the entire ledger in one portable SQLite file.</p>
       </section>
       <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
         <h2 id="screenshots-title">Screenshots</h2>
@@ -69,16 +72,12 @@
       </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Append-only stock movement history with receiving, issuing, transfers, and adjustments.</li>
-<li>Import Excel and CSV files, or paste tabular data directly.</li>
-<li>Barcode workflows for USB scanners and mobile cameras over local Wi-Fi.</li>
-<li>Portable SQLite storage, database backups, and undoable inventory actions.</li></ul>
+        <ul class="feature-list"><li>Append-only stock movement ledger for receiving, issuing, transfers, and adjustments.</li>
+<li>Import Excel and CSV files or paste tabular rows directly.</li>
+<li>Barcode scanning with USB scanners or mobile cameras on your local network.</li>
+<li>Single Go executable backed by portable SQLite storage and undoable batches.</li></ul>
       </section>
-      <section class="content-panel" aria-labelledby="notes-title">
-        <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>A single Go executable and a portable SQLite database keep deployment and backup straightforward.</li>
-<li>Designed to work offline; local-network phone scanning is available without sending inventory to a cloud service.</li></ul>
-      </section>
+      
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
@@ -108,7 +107,7 @@
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>Download the archive for your operating system from GitHub Releases, unpack it, and launch the single executable. The README covers sample data, custom database paths, and building from source.</p>
+        <p>Download the archive for your OS from GitHub Releases, unpack it, and launch the single executable. Use `--demo` to explore a sample inventory or pass a custom database path.</p>
         <p class="command-label">Build and launch the sample inventory</p>
         <pre class="command-block"><code>make build
 ./kratel --demo</code></pre>

@@ -38,7 +38,10 @@
       <p class="eyebrow">Linux desktop</p>
       <h1>GPrinter Linux Desktop</h1>
       <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/gprinter-linux-desktop" target="_blank" rel="noopener noreferrer">View source on GitHub</a></div>
@@ -49,42 +52,28 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>This project is a small Linux desktop application for GPrinter devices. Its README provides a screenshot, lists the GTK and Python dependencies, and documents launching the application from its source directory.</p>
+        <p>A focused GTK3 desktop utility for sending images and PDFs to supported GPrinter devices on Linux.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Linux desktop interface built with GTK3.</li>
-<li>Uses Python libraries for image handling and PDF drawing.</li>
-<li>Designed for supported GPrinter devices.</li>
-<li>Run directly from source with `python3 main.py`.</li></ul>
+        <ul class="feature-list"><li>Native Linux GTK3 printing interface.</li>
+<li>Image and PDF page rendering via Pillow, Pycairo, and PyMuPDF.</li>
+<li>Tailored for supported GPrinter hardware.</li></ul>
       </section>
-      <section class="content-panel" aria-labelledby="notes-title">
-        <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>The README lists NumPy, Pillow, Pycairo, PyGObject, and PyMuPDF among its Python dependencies.</li>
-<li>The project is intended for Linux systems with GTK3 and supported GPrinter devices.</li></ul>
-      </section>
+      
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
-  <h3>What it does</h3>
-  <p>GPrinter Linux Desktop is a GTK3 printing application for supported GPrinter devices. Its repository includes an application screenshot and a small source-based launch workflow.</p>
-  
-</section><section class="guide-section">
   <h3>Requirements</h3>
   
-  <ul class="feature-list"><li>Requires a Linux desktop with GTK3 support and Python 3.</li>
-<li>The README names NumPy for calculations, Pillow for drawing, Pycairo/PyGObject for GTK, and PyMuPDF for PDF rendering.</li>
-<li>Set up the Python and system libraries before launching the program.</li></ul>
-</section><section class="guide-section">
-  <h3>Running from source</h3>
-  <p>There is no packaged release listed; clone the repository and run the Python entry point from the project directory.</p>
-  
+  <ul class="feature-list"><li>Linux desktop with GTK3 and Python 3.</li>
+<li>Python dependencies: NumPy, Pillow, Pycairo, PyGObject, and PyMuPDF.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>No packaged release is listed. Install the GTK/Python dependencies described in the README, then run `python3 main.py` from a local checkout.</p>
+        <p>Clone the repository, install the GTK3 and Python dependencies (`numpy`, `pillow`, `pycairo`, `PyGObject`, `pymupdf`), and run `python3 main.py`.</p>
         <p class="command-label">Launch the application</p>
         <pre class="command-block"><code>python3 main.py</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/gprinter-linux-desktop#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
@@ -93,7 +82,7 @@
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Source code only; the repository README contains the dependency list and launch command.</p>
+        <p>Source code only (run from Python checkout).</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

@@ -38,7 +38,10 @@
       <p class="eyebrow">System tools</p>
       <h1>PULS Kernel/GRUB Manager</h1>
       <div class="badges"><span class="badge">System tools</span><span class="badge badge-muted">Python</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/puls-kernel-mgr" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
@@ -50,7 +53,7 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>PULS Kernel/GRUB Manager helps Linux users fetch, build, install, and remove kernels while keeping package management and system recovery in view. It supports mainline and Linux-Zen kernels, kernel packages, and bootloader configuration.</p>
+        <p>I built PULS Kernel/GRUB Manager to take the guesswork out of fetching, compiling, installing, and removing custom Linux kernels while keeping `apt` and bootloader recovery intact. It supports mainline and Linux-Zen builds alongside GRUB, Timeshift snapshots, and Secure Boot workflows.</p>
       </section>
       <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
         <h2 id="screenshots-title">Screenshots</h2>
@@ -81,43 +84,38 @@
       </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Fetch and build mainline or Linux-Zen kernels as Debian packages.</li>
-<li>Install prebuilt kernel packages with checksum verification.</li>
-<li>Manage GRUB entries and remove installed kernel packages cleanly.</li>
-<li>Works with system snapshots and Secure Boot workflows.</li></ul>
+        <ul class="feature-list"><li>Fetch and compile mainline or Linux-Zen kernels as system-tracked `.deb` packages.</li>
+<li>Install checksum-verified prebuilt kernel packages and cleanly remove old kernels.</li>
+<li>Set default or one-time GRUB boot entries with automatic backup and restore.</li>
+<li>Includes Timeshift snapshot integration, Secure Boot/MOK helpers, and kernel panic log analysis.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>Kernel builds and bootloader changes can affect whether a system starts; follow the README&#x27;s safety guidance before using these tools.</li>
-<li>The published Debian package is marked for all architectures.</li></ul>
+        <ul class="feature-list"><li>Kernel and bootloader changes can prevent a machine from booting—always create a recoverable Timeshift snapshot and review the safety checklist before applying changes.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
   <h3>Kernel lifecycle</h3>
   
-  <ul class="feature-list"><li>View the running kernel and GRUB default from the dashboard, then fetch stable or release-candidate mainline kernels.</li>
-<li>Build kernels as Debian packages so they remain visible to the system package manager.</li>
-<li>Install verified prebuilt packages or build Linux-Zen kernels using the documented workflow.</li></ul>
+  <ul class="feature-list"><li>Check your running kernel and GRUB default from the dashboard, then fetch stable or release-candidate mainline kernels.</li>
+<li>Compile kernels as Debian packages so dependencies and removals stay tracked by `dpkg`/`apt`.</li>
+<li>Install verified prebuilt packages or build Linux-Zen kernels through the guided workflow.</li></ul>
 </section><section class="guide-section">
   <h3>Boot and recovery tools</h3>
   
-  <ul class="feature-list"><li>Inspect boot entries, set a default kernel, or request a one-time boot without changing the persistent default.</li>
+  <ul class="feature-list"><li>Inspect boot entries, change the persistent default, or trigger a one-time boot entry.</li>
 <li>Back up GRUB configuration before edits, validate changes, and restore earlier backups.</li>
-<li>The project also includes Timeshift snapshot support, Secure Boot/MOK tools, and kernel panic log analysis.</li></ul>
+<li>Work with Timeshift snapshots, Secure Boot/MOK keys, and kernel panic logs in one place.</li></ul>
 </section><section class="guide-section">
-  <h3>Important safety note</h3>
-  <p>Kernel and bootloader changes can prevent a machine from starting. Read the upstream safety guidance and create a recoverable system snapshot before applying changes.</p>
-  
-</section><section class="guide-section">
-  <h3>Dependencies and launch modes</h3>
-  <p>The GTK4/Libadwaita application uses system tools for kernel downloads, package building, bootloader operations, and privilege prompts. The README documents required packages and provides both a graphical launcher and command-line mode.</p>
+  <h3>Architecture and launch modes</h3>
+  <p>Built with Python, GTK4, and Libadwaita, delegating kernel builds, packaging, bootloader operations, and privilege prompts to standard system tools. Supports both a graphical launcher and CLI mode.</p>
   
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>The recommended installation is the Debian package published in GitHub Releases. Read the project&#x27;s safety notes and create a system snapshot before changing kernels or boot configuration.</p>
+        <p>Install the all-architecture `.deb` package from GitHub Releases using `apt` so system dependencies are resolved automatically.</p>
         <p class="command-label">Install the downloaded Debian package</p>
         <pre class="command-block"><code>sudo apt install ./puls-kernel-mgr_*.deb</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/puls-kernel-mgr#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
@@ -126,7 +124,7 @@
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>GitHub Releases include an all-architecture Debian package and source archives.</p>
+        <p>All-architecture `.deb` package and source archives on GitHub Releases.</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>

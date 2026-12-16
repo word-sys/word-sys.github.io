@@ -38,7 +38,10 @@
       <p class="eyebrow">Linux desktop</p>
       <h1>GoBrush</h1>
       <div class="badges"><span class="badge">Linux desktop</span><span class="badge badge-muted">Python</span></div>
-      
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
       </div>
     </div>
     <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/GoBrush" target="_blank" rel="noopener noreferrer">View source on GitHub</a></div>
@@ -49,44 +52,43 @@
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>GoBrush is a GTK4 and Libadwaita image annotation utility. It opens common image formats in a zoomable, pannable workspace and provides drawing, markup, and image-overlay tools.</p>
+        <p>GoBrush is a lightweight GTK4 and Libadwaita image annotation tool for Linux. I built it around a responsive zoomable and pannable canvas so marking up screenshots feels fast and native on the desktop.</p>
       </section>
       
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Open PNG, JPEG, and WebP images with transparency support.</li>
-<li>Add freehand marks, text, highlights, shapes, and arrows (annotation tools are still in active development).</li>
-<li>Bring in image overlays by file, drag and drop, or paste.</li>
-<li>Navigate large images with trackpad gestures, zoom controls, and keyboard shortcuts.</li></ul>
+        <ul class="feature-list"><li>Open PNG, JPEG, and WebP images with alpha transparency over a checkerboard canvas.</li>
+<li>Annotate with freehand drawing, text, highlights, shapes, and arrows.</li>
+<li>Insert image overlays via file picker, drag-and-drop, or clipboard paste.</li>
+<li>Zoom from 10% to 3200% with trackpad pinch, scroll wheel, and keyboard panning.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>The interface uses GTK4, Libadwaita, and Cairo; system libraries are required in addition to Python packages.</li>
-<li>The README describes the annotation tools as actively in development.</li></ul>
+        <ul class="feature-list"><li>Annotation tools are still in active development.</li>
+<li>Uses GTK4, Libadwaita, and Cairo; system GI packages are needed alongside Python dependencies.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
-  <h3>Image workspace</h3>
+  <h3>Canvas navigation</h3>
   
-  <ul class="feature-list"><li>Open PNG, JPEG, and WebP files with alpha transparency displayed over a checkerboard.</li>
-<li>Zoom from 10% to 3200%, fit the image, or navigate with wheel, trackpad, pinch, and keyboard controls.</li>
-<li>Pan with the middle mouse button or Space plus left-drag; use arrow keys for keyboard panning.</li></ul>
+  <ul class="feature-list"><li>Zoom smoothly from 10% to 3200% or fit to window using scroll wheel, trackpad pinch, or keyboard shortcuts.</li>
+<li>Pan with the middle mouse button, Space + left-drag, or arrow keys.</li></ul>
 </section><section class="guide-section">
-  <h3>Markup tools</h3>
-  <p>The project README describes freehand drawing, text, highlighter, geometric shapes, arrows, and image overlays. Annotation features remain under active development.</p>
+  <h3>Markup and overlays</h3>
+  <p>Supports freehand marks, text, highlighter strokes, geometric shapes, arrows, and pasted/dropped image overlays.</p>
   
 </section><section class="guide-section">
-  <h3>Requirements</h3>
+  <h3>System requirements</h3>
   
-  <ul class="feature-list"><li>Targets Linux, with Ubuntu 22.04 LTS or Debian 12 and newer listed in the README.</li>
-<li>Requires Python 3.10 or newer and GTK 4.6+, Libadwaita, Cairo, and Pillow.</li>
-<li>Install the GTK and Python GI system packages before the editable Python package.</li></ul>
+  <ul class="feature-list"><li>Tested on Ubuntu 22.04 LTS / Debian 12 and newer Linux distributions.</li>
+<li>Requires Python 3.10+, GTK 4.6+, Libadwaita, Cairo, and Pillow.</li>
+<li>Install the system GTK/PyGObject packages before installing the Python package in editable mode.</li></ul>
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>GoBrush does not currently publish packaged releases. Follow its README to install the GTK4/Libadwaita system dependencies, install the Python package in editable mode, and run the app.</p>
+        <p>Currently source-only: install the GTK4/Libadwaita system dependencies, install the Python package in editable mode, and launch `./bin/gobrush`.</p>
         <p class="command-label">Run from a source checkout</p>
         <pre class="command-block"><code>./bin/gobrush</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/GoBrush#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
@@ -95,7 +97,7 @@
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Source code and setup instructions are available on GitHub; no packaged release was listed.</p>
+        <p>Source code only (GitHub).</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>
