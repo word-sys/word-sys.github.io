@@ -36,6 +36,9 @@
     "name": "word-sys's PDF Editor",
     "category": "Linux desktop",
     "language": "Python",
+    "status": "Stable",
+    "stack": "Linux · GTK4 / Libadwaita",
+    "related": ["anyconvert", "gobrush"],
     "summary": "A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.",
     "description": "I built word-sys's PDF Editor as a native GTK4 and Libadwaita PDF workspace for Pardus, Debian, and other Linux distributions—focused on editing real document content without heavy cloud suites or Electron wrappers. It won first place in the TEKNOFEST 2025 Pardus Development Competition.",
     "features": [
@@ -83,8 +86,8 @@
       }
     ],
     "quickStart": {
-      "label": "Install from Flathub",
-      "command": "flatpak install flathub io.github.word_sys.word-sys-pdf-editor"
+      "label": "Install and launch from Flathub",
+      "command": "flatpak install flathub io.github.word_sys.word-sys-pdf-editor\nflatpak run io.github.word_sys.word-sys-pdf-editor"
     },
     "gettingStarted": "Install the official package from Flathub, or grab the x86_64/ARM64 AppImage or .deb package from GitHub Releases. Source build dependencies per distribution are documented in the repository.",
     "availability": "Official Flathub app, plus AppImage and .deb packages on GitHub Releases.",
@@ -119,6 +122,8 @@
     "name": "Kratel",
     "category": "Business tools",
     "language": "Go",
+    "status": "Stable",
+    "stack": "Linux, macOS, Windows · Go + SQLite",
     "summary": "An offline-first inventory ledger that runs as a single application and stores its data in a portable SQLite database.",
     "description": "I designed Kratel for workshops and small warehouses that need reliable stock tracking without a hosted cloud service or heavy ERP setup. Import an existing spreadsheet, scan items with a USB scanner or a phone over local Wi-Fi, and keep the entire ledger in one portable SQLite file.",
     "features": [
@@ -176,6 +181,8 @@
     "name": "nanovec",
     "category": "Developer tools",
     "language": "C",
+    "status": "Library",
+    "stack": "Cross-platform · C + CMake",
     "summary": "A compact local vector database and similarity-search engine exposed through a C API.",
     "description": "I wrote nanovec as a self-contained C library for storing embeddings and running similarity search locally without external runtime dependencies. It pairs a clean C API with multiple index structures, quantization modes, memory-mapped storage, and SIMD distance kernels.",
     "features": [
@@ -224,6 +231,9 @@
     "name": "ZeroVG",
     "category": "Graphics libraries",
     "language": "Rust",
+    "status": "Library",
+    "stack": "Desktop, Embedded, Wasm · Rust (no_std)",
+    "related": ["ffpix"],
     "summary": "A zero-dependency Rust engine for 2D vector graphics, geometry, rasterization, and typography.",
     "description": "ZeroVG is a pure-Rust 2D graphics engine built around a no_std + alloc core with zero third-party crate dependencies. I wrote it to give desktop, embedded, and WebAssembly targets deterministic rendering, vector geometry, typography, and image codecs without pulling in system graphics stacks.",
     "features": [
@@ -272,6 +282,9 @@
     "name": "ffpix",
     "category": "Graphics libraries",
     "language": "Rust",
+    "status": "Library",
+    "stack": "Rust, C ABI, Wasm, CLI · Pure Rust",
+    "related": ["zerovg"],
     "summary": "A streaming image-processing engine with a Rust core, C ABI, WebAssembly module, and command-line interface.",
     "description": "ffpix is a demand-driven streaming image engine written in stable Rust with zero third-party crate dependencies. I built it to share one memory-bounded core across native Rust, a C ABI, WebAssembly, and a standalone CLI.",
     "features": [
@@ -314,6 +327,9 @@
     "name": "anyconvert",
     "category": "Developer tools",
     "language": "Python",
+    "status": "Stable",
+    "stack": "Cross-platform · Python stdlib",
+    "related": ["word-sys-pdf-editor"],
     "summary": "A pure-Python document conversion engine for PDF and a broad range of office, web, and publishing formats.",
     "description": "I built anyconvert to convert PDFs into office, web, publishing, and structured data formats using only the Python standard library—with no LibreOffice or external binaries required. It powers the export pipeline inside word-sys's PDF Editor and also works standalone via CLI or Python API.",
     "features": [
@@ -388,6 +404,9 @@
     "name": "PULS DiskInfo",
     "category": "System tools",
     "language": "C",
+    "status": "Stable",
+    "stack": "Linux · C + GTK4 + Meson",
+    "related": ["puls", "puls-g3", "puls-kernel-mgr"],
     "summary": "A Linux desktop application for drive health, S.M.A.R.T. attributes, temperatures, and storage benchmarks.",
     "description": "PULS DiskInfo brings detailed storage monitoring and topology inspection to Linux with a native GTK4 interface written in C. I built it to surface S.M.A.R.T. health, temperatures, benchmarks, and physical-to-logical drive mapping in one place—while also working cleanly in headless scripts.",
     "features": [
@@ -466,6 +485,9 @@
     "name": "PULS",
     "category": "System tools",
     "language": "Rust",
+    "status": "Stable",
+    "stack": "Linux (x86_64, ARM64) · Rust TUI",
+    "related": ["puls-g3", "puls-diskinfo", "puls-kernel-mgr"],
     "summary": "A terminal-based Linux system monitor and administration toolkit in a compact, dependency-free binary.",
     "description": "I built PULS to combine live Linux hardware telemetry with practical system administration in a single dependency-free Rust binary. Instead of jumping between `htop`, `systemctl`, `journalctl`, and container CLIs—especially over SSH—you get processes, services, logs, boot settings, and containers in one custom terminal interface.",
     "features": [
@@ -505,8 +527,8 @@
       }
     ],
     "quickStart": {
-      "label": "Install the static Linux build",
-      "command": "Download the x86_64 or ARM64 archive from GitHub Releases, then extract the puls executable."
+      "label": "Run the static Linux release or build with Cargo",
+      "command": "# Extract the downloaded x86_64 or ARM64 release archive:\ntar -xf puls-*.tar.gz\n./puls\n\n# Or build from source:\ncargo run --release"
     },
     "gettingStarted": "Download the static Linux archive or `.deb` package for x86_64 or ARM64 from GitHub Releases, or compile from source with Cargo.",
     "availability": "Static Linux archives and Debian packages are published for x86_64 and ARM64.",
@@ -545,6 +567,9 @@
     "name": "PULS Kernel/GRUB Manager",
     "category": "System tools",
     "language": "Python",
+    "status": "Stable",
+    "stack": "Debian / Ubuntu Linux · Python + GTK4",
+    "related": ["puls", "puls-g3", "puls-diskinfo"],
     "summary": "A Linux utility for managing kernels, GRUB, snapshots, and Secure Boot workflows.",
     "description": "I built PULS Kernel/GRUB Manager to take the guesswork out of fetching, compiling, installing, and removing custom Linux kernels while keeping `apt` and bootloader recovery intact. It supports mainline and Linux-Zen builds alongside GRUB, Timeshift snapshots, and Secure Boot workflows.",
     "features": [
@@ -597,6 +622,9 @@
     "name": "GoBrush",
     "category": "Linux desktop",
     "language": "Python",
+    "status": "Active development",
+    "stack": "Linux · Python + GTK4 / Libadwaita",
+    "related": ["word-sys-pdf-editor"],
     "summary": "A lightweight Linux desktop tool for annotating images and marking up screenshots.",
     "description": "GoBrush is a lightweight GTK4 and Libadwaita image annotation tool for Linux. I built it around a responsive zoomable and pannable canvas so marking up screenshots feels fast and native on the desktop.",
     "features": [
@@ -647,6 +675,9 @@
     "name": "PkgBox",
     "category": "Linux desktop",
     "language": "Go",
+    "status": "Source only",
+    "stack": "Linux · Go + GTK3",
+    "related": ["puls-kernel-mgr"],
     "summary": "A drag-and-drop Linux application installer for inspecting and managing different package formats.",
     "description": "I created PkgBox to make handling downloaded Linux software—AppImages, `.deb`, `.rpm`, Flatpak files, and standalone binaries—less fragmented. Drop a package into the GTK window to inspect what it is and install or manage it in one workflow.",
     "features": [
@@ -689,6 +720,8 @@
     "name": "GPrinter Linux Desktop",
     "category": "Linux desktop",
     "language": "Python",
+    "status": "Source only",
+    "stack": "Linux · Python + GTK3",
     "summary": "A GTK desktop printing application for supported GPrinter devices on Linux.",
     "description": "A focused GTK3 desktop utility for sending images and PDFs to supported GPrinter devices on Linux.",
     "features": [
@@ -722,6 +755,8 @@
     "name": "MaxMail",
     "category": "Legacy & mobile",
     "language": "Java / JavaScript",
+    "status": "Legacy / Mobile",
+    "stack": "BlackBerry OS 7 + Node.js",
     "summary": "An email client for BlackBerry OS 7, paired with a private Node.js backend.",
     "description": "I built MaxMail so older BlackBerry OS 7 hardware can still run practical email workflows by offloading heavy IMAP/TLS work to a private Node.js relay server that only paired devices can access.",
     "features": [
@@ -771,6 +806,8 @@
     "name": "NetMonSec",
     "category": "Network tools",
     "language": "C++",
+    "status": "Source only",
+    "stack": "Linux · C++17 + React + SQLite",
     "summary": "A network-monitoring platform with packet analysis, per-device visibility, a REST API, and a web dashboard.",
     "description": "NetMonSec is a local C++17 network-monitoring and packet-analysis platform. I built it to give visibility into devices and Layer 2–7 traffic flows through passive protocol observation—with a local REST API and React dashboard instead of a cloud service.",
     "features": [
@@ -813,6 +850,9 @@
     "name": "PULS-G3",
     "category": "Linux desktop",
     "language": "Rust",
+    "status": "Stable",
+    "stack": "Linux · Rust + GTK3",
+    "related": ["puls", "puls-diskinfo", "puls-kernel-mgr"],
     "summary": "A GTK3 graphical edition of PULS for Linux system monitoring and administration.",
     "description": "PULS-G3 brings the PULS Linux monitoring and administration toolkit to a GTK3 desktop window with a dark, terminal-inspired interface—giving desktop users quick tabs for live telemetry, systemd services, journald logs, and boot configuration.",
     "features": [
@@ -855,6 +895,8 @@
     "name": "youtodow",
     "category": "Media tools",
     "language": "Python",
+    "status": "Source only",
+    "stack": "Desktop · Python + PyQt6",
     "summary": "A small PyQt6 desktop utility for choosing video or audio formats and download quality.",
     "description": "youtodow is a small PyQt6 desktop utility for inspecting available video and audio streams from a URL and downloading the format and quality you want into a chosen folder.",
     "features": [

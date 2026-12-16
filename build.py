@@ -48,11 +48,17 @@ def badges(project: dict[str, Any], include_distribution: bool = False) -> str:
         if include_distribution
         else ""
     )
+    status_badge = (
+        f'<span class="badge badge-muted">{escape(project["status"])}</span>'
+        if include_distribution and project.get("status") in ("Active development", "Legacy / Mobile")
+        else ""
+    )
     return (
         '<div class="badges">'
         f'<span class="badge">{escape(project["category"])}</span>'
         f'<span class="badge badge-muted">{escape(project["language"])}</span>'
         f"{dist_badge}"
+        f"{status_badge}"
         "</div>"
     )
 
@@ -105,6 +111,8 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
         project["name"],
         project["category"],
         project["language"],
+        project["status"],
+        project["stack"],
         project["summary"],
         project["description"],
         project["availability"],
@@ -240,7 +248,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
     )
 
 
-def render_project(project: dict[str, Any]) -> str:
+def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str, Any]]) -> str:
     links = [
         action_link("View source on GitHub", project["repo"], "button-primary"),
     ]
@@ -317,6 +325,24 @@ def render_project(project: dict[str, Any]) -> str:
         <img src="{AUTHOR_AVATAR}" alt="" width="24" height="24">
         <span>Created by <strong>{AUTHOR_NAME} (@word-sys)</strong></span>
       </p>"""
+    license_row = (
+        f'<div><dt>License</dt><dd>{escape(project["license"])}</dd></div>'
+        if project.get("license")
+        else ""
+    )
+    related_panel = ""
+    if project.get("related"):
+        related_items = "\n".join(
+            f"""<a class="related-link" href="../{escape(slug)}/">
+  <strong>{escape(projects_by_slug[slug]["name"])}</strong>
+  <small>{escape(projects_by_slug[slug]["category"])} · {escape(projects_by_slug[slug]["language"])}</small>
+</a>"""
+            for slug in project["related"]
+        )
+        related_panel = f"""<section id="related-projects" class="sidebar-panel" aria-labelledby="related-title">
+        <h2 id="related-title">Related projects</h2>
+        <div class="related-list">{related_items}</div>
+      </section>"""
     buttons = "\n".join(links)
     body = f"""<main id="main" class="page-width main-content detail-content">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -368,11 +394,16 @@ def render_project(project: dict[str, Any]) -> str:
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>
         <dl class="facts-list">
+          <div><dt>Status</dt><dd>{escape(project["status"])}</dd></div>
+          <div><dt>Distribution</dt><dd>{escape(distribution_label(project))}</dd></div>
+          <div><dt>Stack</dt><dd>{escape(project["stack"])}</dd></div>
           <div><dt>Category</dt><dd>{escape(project["category"])}</dd></div>
-          <div><dt>Primary language</dt><dd>{escape(project["language"])}</dd></div>
+          <div><dt>Language</dt><dd>{escape(project["language"])}</dd></div>
+          {license_row}
           <div><dt>Repository</dt><dd><a href="{escape(project["repo"])}" target="_blank" rel="noopener noreferrer">word-sys/{escape(project["repo"].rstrip("/").split("/")[-1])}</a></dd></div>
         </dl>
       </section>
+      {related_panel}
       <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
         <h2 id="contributors-title">Contributors <span class="contributor-count">{len(project["contributors"])}</span></h2>
         <div class="contributor-list">{contributor_items}</div>
@@ -400,7 +431,7 @@ def load_projects() -> list[dict[str, Any]]:
         if slug in seen:
             raise ValueError(f"Duplicate project slug: {slug}")
         seen.add(slug)
-        for field in ("name", "category", "language", "summary", "description", "features", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
+        for field in ("name", "category", "language", "status", "stack", "summary", "description", "features", "detailSections", "quickStart", "gettingStarted", "availability", "repo", "contributors"):
             if not project.get(field):
                 raise ValueError(f"Project {slug!r} is missing {field!r}")
         if project.get("screenshots") and len(project["screenshots"]) not in (2, 4):
@@ -413,16 +444,21 @@ def load_projects() -> list[dict[str, Any]]:
         for contributor in project["contributors"]:
             if not all(contributor.get(field) for field in ("login", "url", "avatar")):
                 raise ValueError(f"Project {slug!r} has an incomplete contributor entry")
+    for project in projects:
+        for related_slug in project.get("related", []):
+            if related_slug == project["slug"] or related_slug not in seen:
+                raise ValueError(f"Project {project['slug']!r} has invalid related slug {related_slug!r}")
     return projects
 
 
 def main() -> None:
     projects = load_projects()
+    projects_by_slug = {project["slug"]: project for project in projects}
     (ROOT / "index.html").write_text(render_home(projects), encoding="utf-8")
     for project in projects:
         output_dir = ROOT / "projects" / project["slug"]
         output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / "index.html").write_text(render_project(project), encoding="utf-8")
+        (output_dir / "index.html").write_text(render_project(project, projects_by_slug), encoding="utf-8")
     print(f"Generated index.html and {len(projects)} project pages.")
 
 

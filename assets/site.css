@@ -719,7 +719,7 @@ h1 {
 
 .facts-list > div {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
+  grid-template-columns: 100px minmax(0, 1fr);
   gap: 8px;
   padding: 8px 0;
   border-bottom: 1px solid var(--neutral-border);
@@ -755,9 +755,37 @@ h1 {
   vertical-align: middle;
 }
 
-.contributor-list {
+.contributor-list,
+.related-list {
   display: grid;
   gap: 8px;
+}
+
+.related-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 9px;
+  border: 1px solid var(--neutral-border);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.related-link:hover {
+  border-color: var(--border-dark);
+  background: var(--surface-muted);
+  color: var(--accent-link);
+  text-decoration: none;
+}
+
+.related-link strong {
+  font-size: 13px;
+}
+
+.related-link small {
+  color: var(--text-muted);
+  font-size: 11px;
 }
 
 .contributor {
