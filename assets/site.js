@@ -25,6 +25,12 @@ if (searchInput && projectCount && noResults) {
       projectCount.textContent = `Showing ${visibleCount} of ${totalCount} ${totalCount === 1 ? "project" : "projects"}`;
     }
     noResults.hidden = visibleCount > 0;
+
+    // Hide the featured and suite sections while filtering so only matches show.
+    for (const id of ["featured", "ecosystems"]) {
+      const section = document.getElementById(id);
+      if (section) section.hidden = terms.length > 0;
+    }
   };
 
   searchInput.addEventListener("input", updateProjects);
