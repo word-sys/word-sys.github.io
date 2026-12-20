@@ -88,6 +88,7 @@ a:hover {
 }
 
 a:focus-visible,
+button:focus-visible,
 input:focus-visible {
   outline: 3px solid #f0ad4e;
   outline-offset: 2px;
@@ -375,6 +376,41 @@ h1 {
   color: var(--text);
   font: inherit;
   font-size: 14px;
+}
+
+.search-hint {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.filter-chip {
+  padding: 5px 11px;
+  border: 1px solid var(--border-dark);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-link);
+  background: var(--accent-soft);
+}
+
+.filter-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .project-count {
@@ -678,6 +714,40 @@ li code {
   padding: 1px 5px;
   border: 1px solid var(--neutral-border);
   background: var(--badge-bg);
+}
+
+.command-block-wrap {
+  position: relative;
+}
+
+.command-block-wrap .command-block {
+  padding-right: 74px;
+}
+
+.copy-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  border: 1px solid #5c5c5c;
+  background: #303030;
+  color: #f0f0f0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: #888888;
+  background: #3f3f3f;
+}
+
+.copy-button[data-state="copied"] {
+  border-color: #4f8a5b;
+  background: #2f5b38;
+  color: #ffffff;
 }
 
 .command-block code {

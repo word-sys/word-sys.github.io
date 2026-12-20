@@ -88,6 +88,7 @@ def page(
     stylesheet: str,
     script: str = "",
     *,
+    prefix: str = "",
     canonical_url: str = "",
     og_image: str = AUTHOR_AVATAR,
     og_image_alt: str = "",
@@ -130,7 +131,7 @@ def page(
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="brand" href="{("../../" if script == "" else "")}index.html" aria-label="{AUTHOR_NAME} (@word-sys) home">
+      <a class="brand" href="{escape(prefix)}index.html" aria-label="{AUTHOR_NAME} (@word-sys) home">
         <img class="brand-avatar" src="{AUTHOR_AVATAR}" alt="" width="36" height="36">
         <span class="brand-copy">
           <span class="brand-name">{AUTHOR_NAME}</span>
@@ -138,8 +139,8 @@ def page(
         </span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="{("../../" if script == "" else "")}index.html#featured">Featured</a>
-        <a href="{("../../" if script == "" else "")}index.html#projects">All projects</a>
+        <a href="{escape(prefix)}index.html#featured">Featured</a>
+        <a href="{escape(prefix)}index.html#projects">All projects</a>
         <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
@@ -188,7 +189,8 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
         if featured and project.get("featuredReason")
         else ""
     )
-    return f"""<article class="project-card" data-search="{escape(search_text)}">
+    is_packaged = bool(project.get("flathub") or project.get("pypi") or project.get("releaseDownloads"))
+    return f"""<article class="project-card" data-search="{escape(search_text)}" data-language="{escape(project["language"].lower())}" data-packaged="{str(is_packaged).lower()}">
   <div class="card-heading">
     <div class="card-title">{icon}<h3><a href="{project_link(project)}">{escape(project["name"])}</a></h3></div>
     <span class="card-language">{escape(project["language"])}</span>
@@ -279,9 +281,17 @@ def render_home(projects: list[dict[str, Any]]) -> str:
         <h2 id="projects-title">All projects</h2>
       </div>
       <label class="search-wrap" for="project-search">
-        <span>Find a project</span>
+        <span>Find a project <span class="search-hint">(press / to search)</span></span>
         <input id="project-search" type="search" placeholder="Search by name, language, or feature (e.g. pdf, rust, gtk4)" autocomplete="off">
       </label>
+    </div>
+    <div class="filter-bar" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All ({len(projects)})</button>
+      <button type="button" class="filter-chip" data-filter="packaged" aria-pressed="false">Packaged ({packaged_count})</button>
+      <button type="button" class="filter-chip" data-filter="lang:rust" aria-pressed="false">Rust</button>
+      <button type="button" class="filter-chip" data-filter="lang:python" aria-pressed="false">Python</button>
+      <button type="button" class="filter-chip" data-filter="lang:c,c++" aria-pressed="false">C / C++</button>
+      <button type="button" class="filter-chip" data-filter="lang:go" aria-pressed="false">Go</button>
     </div>
     <p id="project-count" class="project-count" aria-live="polite">{len(projects)} projects</p>
     <div id="project-grid" class="project-grid">
@@ -490,6 +500,8 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
         strip_backticks(project["summary"]),
         body,
         "../../assets/site.css",
+        "../../assets/site.js",
+        prefix="../../",
         canonical_url=f'{SITE_URL}/projects/{project["slug"]}/',
         og_image=og_image,
         og_image_alt=og_image_alt,
