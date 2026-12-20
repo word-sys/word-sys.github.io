@@ -14,6 +14,8 @@ SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 INLINE_CODE_PATTERN = re.compile(r"`([^`]+)`")
 AUTHOR_AVATAR = "https://avatars.githubusercontent.com/u/149316539?v=4"
 AUTHOR_NAME = "Barın Güzeldemirci"
+SITE_URL = "https://word-sys.github.io"
+SITE_NAME = f"{AUTHOR_NAME} (@word-sys)"
 
 
 def escape(value: str) -> str:
@@ -79,8 +81,26 @@ def badges(project: dict[str, Any], include_distribution: bool = False) -> str:
     )
 
 
-def page(title: str, description: str, body: str, stylesheet: str, script: str = "") -> str:
+def page(
+    title: str,
+    description: str,
+    body: str,
+    stylesheet: str,
+    script: str = "",
+    *,
+    canonical_url: str = "",
+    og_image: str = AUTHOR_AVATAR,
+    og_image_alt: str = "",
+    og_type: str = "website",
+    twitter_card: str = "summary",
+    icon_url: str = AUTHOR_AVATAR,
+) -> str:
     script_tag = f'<script src="{escape(script)}" defer></script>' if script else ""
+    icon_type = ' type="image/svg+xml"' if icon_url.lower().endswith(".svg") else ""
+    canonical_tag = f'<link rel="canonical" href="{escape(canonical_url)}">' if canonical_url else ""
+    og_url_tag = f'<meta property="og:url" content="{escape(canonical_url)}">' if canonical_url else ""
+    og_image_alt_tag = f'<meta property="og:image:alt" content="{escape(og_image_alt)}">' if og_image_alt else ""
+    twitter_image_alt_tag = f'<meta name="twitter:image:alt" content="{escape(og_image_alt)}">' if og_image_alt else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -89,6 +109,20 @@ def page(title: str, description: str, body: str, stylesheet: str, script: str =
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="{escape(description)}">
   <title>{escape(title)}</title>
+  <link rel="icon" href="{escape(icon_url)}"{icon_type}>
+  {canonical_tag}
+  <meta property="og:site_name" content="{escape(SITE_NAME)}">
+  <meta property="og:type" content="{escape(og_type)}">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:description" content="{escape(description)}">
+  {og_url_tag}
+  <meta property="og:image" content="{escape(og_image)}">
+  {og_image_alt_tag}
+  <meta name="twitter:card" content="{escape(twitter_card)}">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(description)}">
+  <meta name="twitter:image" content="{escape(og_image)}">
+  {twitter_image_alt_tag}
   <link rel="stylesheet" href="{escape(stylesheet)}">
   {script_tag}
 </head>
@@ -262,6 +296,12 @@ def render_home(projects: list[dict[str, Any]]) -> str:
         body,
         "assets/site.css",
         "assets/site.js",
+        canonical_url=f"{SITE_URL}/",
+        og_image=AUTHOR_AVATAR,
+        og_image_alt=f"{AUTHOR_NAME} (@word-sys) avatar",
+        og_type="website",
+        twitter_card="summary",
+        icon_url=AUTHOR_AVATAR,
     )
 
 
@@ -436,11 +476,26 @@ def render_project(project: dict[str, Any], projects_by_slug: dict[str, dict[str
   </div>
   <p class="back-link"><a href="../../index.html#projects">Back to all projects</a></p>
 </main>"""
+    if project.get("screenshots"):
+        og_image = project["screenshots"][0]["src"]
+        og_image_alt = project["screenshots"][0]["alt"]
+        twitter_card = "summary_large_image"
+    else:
+        og_image = AUTHOR_AVATAR
+        og_image_alt = f"{AUTHOR_NAME} (@word-sys) avatar"
+        twitter_card = "summary"
+    icon_url = project.get("icon") or AUTHOR_AVATAR
     return page(
         f'{project["name"]} - word-sys',
         strip_backticks(project["summary"]),
         body,
         "../../assets/site.css",
+        canonical_url=f'{SITE_URL}/projects/{project["slug"]}/',
+        og_image=og_image,
+        og_image_alt=og_image_alt,
+        og_type="website",
+        twitter_card=twitter_card,
+        icon_url=icon_url,
     )
 
 
@@ -475,6 +530,23 @@ def load_projects() -> list[dict[str, Any]]:
     return projects
 
 
+def render_sitemap(projects: list[dict[str, Any]]) -> str:
+    urls = [f"{SITE_URL}/"] + [
+        f'{SITE_URL}/projects/{project["slug"]}/' for project in projects
+    ]
+    entries = "\n".join(f"  <url>\n    <loc>{escape(url)}</loc>\n  </url>" for url in urls)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n"
+        "</urlset>\n"
+    )
+
+
+def render_robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+
+
 def main() -> None:
     projects = load_projects()
     projects_by_slug = {project["slug"]: project for project in projects}
@@ -483,7 +555,9 @@ def main() -> None:
         output_dir = ROOT / "projects" / project["slug"]
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "index.html").write_text(render_project(project, projects_by_slug), encoding="utf-8")
-    print(f"Generated index.html and {len(projects)} project pages.")
+    (ROOT / "sitemap.xml").write_text(render_sitemap(projects), encoding="utf-8")
+    (ROOT / "robots.txt").write_text(render_robots(), encoding="utf-8")
+    print(f"Generated index.html, {len(projects)} project pages, sitemap.xml, and robots.txt.")
 
 
 if __name__ == "__main__":
