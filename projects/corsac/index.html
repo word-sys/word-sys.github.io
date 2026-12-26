@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A lightweight, zero-GMS Android 6.0+ browser pairing a pure-XML shell with a custom Firefox ESR 153 GeckoView engine and native WebExtensions.">
+  <title>Corsac - word-sys</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/word-sys/corsac/refs/heads/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" type="image/webp">
+  <link rel="canonical" href="https://word-sys.github.io/projects/corsac/">
+  <meta property="og:site_name" content="Barın Güzeldemirci (@word-sys)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Corsac - word-sys">
+  <meta property="og:description" content="A lightweight, zero-GMS Android 6.0+ browser pairing a pure-XML shell with a custom Firefox ESR 153 GeckoView engine and native WebExtensions.">
+  <meta property="og:url" content="https://word-sys.github.io/projects/corsac/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/149316539?v=4">
+  <meta property="og:image:alt" content="Barın Güzeldemirci (@word-sys) avatar">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Corsac - word-sys">
+  <meta name="twitter:description" content="A lightweight, zero-GMS Android 6.0+ browser pairing a pure-XML shell with a custom Firefox ESR 153 GeckoView engine and native WebExtensions.">
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/149316539?v=4">
+  <meta name="twitter:image:alt" content="Barın Güzeldemirci (@word-sys) avatar">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../../index.html" aria-label="Barın Güzeldemirci (@word-sys) home">
+        <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="36" height="36">
+        <span class="brand-copy">
+          <span class="brand-name">Barın Güzeldemirci</span>
+          <span class="brand-handle">@word-sys</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html#featured">Featured</a>
+        <a href="../../index.html#projects">All projects</a>
+        <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page-width main-content detail-content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>Corsac</span>
+  </nav>
+  <header class="detail-heading">
+    <div class="project-identity">
+      <img class="project-icon" src="https://raw.githubusercontent.com/word-sys/corsac/refs/heads/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" alt="" width="68" height="68">
+      <div>
+      <p class="eyebrow">Legacy &amp; mobile</p>
+      <h1>Corsac</h1>
+      <div class="badges"><span class="badge">Legacy &amp; mobile</span><span class="badge badge-muted">Kotlin</span></div>
+      <p class="author-byline">
+        <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
+        <span>Created by <strong>Barın Güzeldemirci (@word-sys)</strong></span>
+      </p>
+      </div>
+    </div>
+    <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/corsac" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+<a class="button" href="https://github.com/word-sys/corsac/releases" target="_blank" rel="noopener noreferrer">Releases &amp; downloads</a></div>
+  </header>
+  <p class="detail-lead">A lightweight, zero-GMS Android 6.0+ browser pairing a pure-XML shell with a custom Firefox ESR 153 GeckoView engine and native WebExtensions.</p>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <section class="content-panel" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <p>I built Corsac to run a modern Firefox ESR 153 GeckoView engine smoothly on older, memory-constrained Android 6.0+ (API 23) devices—without Google Play Services, Jetpack Compose, or telemetry. It wraps a 13-patch API-23-compatible engine in a classic <code>0dp</code> ultra-sharp XML Views shell tuned for phones like the Galaxy Note 4.</p>
+      </section>
+      
+      <section class="content-panel" aria-labelledby="features-title">
+        <h2 id="features-title">Highlights</h2>
+        <ul class="feature-list"><li>Custom API-23-patched Firefox ESR 153 GeckoView engine with modern TLS 1.3 and NSS roots.</li>
+<li>Native <code>.xpi</code> and AMO WebExtensions support (verified with uBlock Origin, Dark Reader, and Decentraleyes).</li>
+<li>Zero GMS, zero Jetpack Compose, zero Firebase, and zero telemetry; pure Android XML Views with 5 themes.</li>
+<li>Separate lean APKs for <code>armeabi-v7a</code> and 16 KB ELF-aligned <code>arm64-v8a</code> builds.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="notes-title">
+        <h2 id="notes-title">Project notes</h2>
+        <ul class="feature-list"><li>Switching from a debug build to a signed release build requires uninstalling <code>io.github.word_sys.corsac</code> first because the signing keys differ.</li>
+<li>Separate per-ABI APKs are published instead of a universal APK to keep downloads small.</li></ul>
+      </section>
+      <section class="content-panel" aria-labelledby="guide-title">
+        <h2 id="guide-title">Project guide</h2>
+        <section class="guide-section">
+  <h3>Browser chrome and tabs</h3>
+  
+  <ul class="feature-list"><li>Configurable Top or Bottom dynamic toolbar, AwesomeScreen URL/search overlay with <code>Paste &amp; Go</code>, Custom Tabs, and local <code>file://</code>/<code>content://</code> viewing including PDF.js.</li>
+<li>Full-screen grid tab tray with thumbnails, Undo Close, isolated Private Browsing, Reader Mode (<code>Readability.js</code>), Find in Page, and Save as PDF / Print.</li></ul>
+  
+</section><section class="guide-section">
+  <h3>Native WebExtensions</h3>
+  
+  <ul class="feature-list"><li>Install <code>.xpi</code> packages directly or from AMO with native permission prompts, toolbar pinning with blocked-request badges, popup sheets, and per-extension Private Browsing opt-in.</li></ul>
+  
+</section><section class="guide-section">
+  <h3>Privacy and hardening</h3>
+  
+  <ul class="feature-list"><li>Tracking Protection (<code>Off</code> / <code>Standard</code> / <code>Strict</code>), DNS-over-HTTPS (Quad9, Cloudflare, AdGuard, or custom URL), HTTPS-Only Mode, Query Parameter Stripping, Bounce Tracking Protection, <code>GPC</code>/<code>DNT</code>, and opt-in <code>resistFingerprinting</code>.</li>
+<li>Global site permissions backed by Room, per-origin JavaScript toggle, Clear Data on Quit, and <code>about:config</code> access.</li></ul>
+  
+</section><section class="guide-section">
+  <h3>Verified reference measurements</h3>
+  <p>Tested on a Samsung Galaxy Note 4 (<code>SM-N910C</code>, Android 6.0.1, 3 GB RAM, <code>armeabi-v7a</code>): 397 ms median cold start, 388–393 MiB PSS across 1–10 tabs, 405.9 MiB with uBlock Origin + Dark Reader, 0% background idle CPU, and <code>24/24</code> closed tabs collected in LeakWatch stress tests.</p>
+  
+  
+</section>
+      </section>
+      <section class="content-panel" aria-labelledby="start-title">
+        <h2 id="start-title">Getting started</h2>
+        <p>Download the APK matching your device ABI (<code>arm64-v8a</code> for modern 64-bit devices, <code>armeabi-v7a</code> for legacy 32-bit Android 6.0+ devices) from GitHub Releases, verify <code>SHA256SUMS</code>, and install directly or via <code>adb install</code>.</p>
+        <p class="command-label">Verify checksum and install via ADB (arm64-v8a)</p>
+        <pre class="command-block"><code>sha256sum -c SHA256SUMS
+adb install corsac-0.2.1-esr153-arm64-v8a-release.apk</code></pre>
+        <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/corsac#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
+      </section>
+    </div>
+    <aside class="detail-sidebar">
+      <section class="sidebar-panel" aria-labelledby="availability-title">
+        <h2 id="availability-title">Availability</h2>
+        <p>v0.2.1-esr153: signed <code>arm64-v8a</code> and <code>armeabi-v7a</code> APKs with <code>SHA256SUMS</code> on GitHub Releases.</p>
+      </section>
+      <section class="sidebar-panel" aria-labelledby="facts-title">
+        <h2 id="facts-title">Project info</h2>
+        <dl class="facts-list">
+          <div><dt>Status</dt><dd>Stable</dd></div>
+          <div><dt>Distribution</dt><dd>Packaged release</dd></div>
+          <div><dt>Stack</dt><dd>Android 6.0+ (API 23) · Kotlin / XML + GeckoView</dd></div>
+          <div><dt>Category</dt><dd>Legacy &amp; mobile</dd></div>
+          <div><dt>Language</dt><dd>Kotlin</dd></div>
+          <div><dt>License</dt><dd>MPL-2.0</dd></div>
+          <div><dt>Repository</dt><dd><a href="https://github.com/word-sys/corsac" target="_blank" rel="noopener noreferrer">word-sys/corsac</a></dd></div>
+        </dl>
+      </section>
+      <section id="related-projects" class="sidebar-panel" aria-labelledby="related-title">
+        <h2 id="related-title">Related projects</h2>
+        <div class="related-list"><a class="related-link" href="../saker-mail/">
+  <strong>Saker Mail</strong>
+  <small>Legacy &amp; mobile · Android / XML</small>
+</a>
+<a class="related-link" href="../maxmail/">
+  <strong>MaxMail</strong>
+  <small>Legacy &amp; mobile · Java / JavaScript</small>
+</a></div>
+      </section>
+      <section id="contributors" class="sidebar-panel" aria-labelledby="contributors-title">
+        <h2 id="contributors-title">Contributors <span class="contributor-count">1</span></h2>
+        <div class="contributor-list"><a class="contributor" href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">
+  <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="34" height="34" loading="lazy">
+  <span><strong>word-sys</strong><small>GitHub profile</small></span>
+</a></div>
+        <p class="contributor-source">Contributor list from GitHub.</p>
+      </section>
+    </aside>
+  </div>
+  <p class="back-link"><a href="../../index.html#projects">Back to all projects</a></p>
+</main>
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <span>(c) word-sys</span>
+      <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

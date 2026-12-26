@@ -68,7 +68,7 @@ def badges(project: dict[str, Any], include_distribution: bool = False) -> str:
     )
     status_badge = (
         f'<span class="badge badge-muted">{escape(project["status"])}</span>'
-        if include_distribution and project.get("status") in ("Active development", "Legacy / Mobile")
+        if include_distribution and project.get("status") in ("Active development", "Legacy / Mobile", "Archived")
         else ""
     )
     return (
@@ -97,7 +97,13 @@ def page(
     icon_url: str = AUTHOR_AVATAR,
 ) -> str:
     script_tag = f'<script src="{escape(script)}" defer></script>' if script else ""
-    icon_type = ' type="image/svg+xml"' if icon_url.lower().endswith(".svg") else ""
+    icon_lower = icon_url.lower()
+    if icon_lower.endswith(".svg"):
+        icon_type = ' type="image/svg+xml"'
+    elif icon_lower.endswith(".webp"):
+        icon_type = ' type="image/webp"'
+    else:
+        icon_type = ""
     canonical_tag = f'<link rel="canonical" href="{escape(canonical_url)}">' if canonical_url else ""
     og_url_tag = f'<meta property="og:url" content="{escape(canonical_url)}">' if canonical_url else ""
     og_image_alt_tag = f'<meta property="og:image:alt" content="{escape(og_image_alt)}">' if og_image_alt else ""
@@ -190,7 +196,7 @@ def render_card(project: dict[str, Any], featured: bool = False) -> str:
         else ""
     )
     is_packaged = bool(project.get("flathub") or project.get("pypi") or project.get("releaseDownloads"))
-    return f"""<article class="project-card" data-search="{escape(search_text)}" data-language="{escape(project["language"].lower())}" data-packaged="{str(is_packaged).lower()}">
+    return f"""<article class="project-card" data-search="{escape(search_text)}" data-language="{escape(project["language"].lower())}" data-category="{escape(project["category"].lower())}" data-packaged="{str(is_packaged).lower()}">
   <div class="card-heading">
     <div class="card-title">{icon}<h3><a href="{project_link(project)}">{escape(project["name"])}</a></h3></div>
     <span class="card-language">{escape(project["language"])}</span>
@@ -221,7 +227,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
     <div class="intro-copy">
       <p class="eyebrow">Linux systems &amp; desktop developer</p>
       <h1 id="intro-title">Hello, I'm {AUTHOR_NAME}.</h1>
-      <p>I build open-source software in Rust, Python, Go, C, and C++—from native GTK desktop applications and Linux system utilities to zero-dependency graphics and document engines.</p>
+      <p>I build open-source software in Rust, Python, Go, C, C++, and Kotlin—from native GTK desktop applications and Linux system utilities to zero-dependency engines and lean Android 6.0+ apps.</p>
       <p>Creator of <a href="projects/word-sys-pdf-editor/">word-sys's PDF Editor</a> (1st place, TEKNOFEST 2025 Pardus Development Competition), the <a href="#ecosystems">PULS system suite</a>, and <a href="projects/anyconvert/">anyconvert</a> on PyPI. Open to bug reports, pull requests, and technical collaboration via <a href="https://github.com/word-sys" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       <div class="intro-actions">
         <a class="button button-primary" href="#projects">Browse all {len(projects)} projects</a>
@@ -271,6 +277,10 @@ def render_home(projects: list[dict[str, Any]]) -> str:
         <h3>Zero-Dependency Engines</h3>
         <p><a href="projects/zerovg/">ZeroVG</a> (2D vector graphics in <code>no_std</code> Rust), <a href="projects/ffpix/">ffpix</a> (streaming image pipeline for Rust, C, and Wasm), and <a href="projects/nanovec/">nanovec</a> (embedded vector database in C).</p>
       </article>
+      <article class="suite-card">
+        <h3>Android &amp; Legacy Mobile</h3>
+        <p><a href="projects/corsac/">Corsac</a> (Firefox ESR 153 GeckoView browser for Android 6.0+) and <a href="projects/saker-mail/">Saker Mail</a> (Google-free plain-XML email fork), alongside the archived <a href="projects/maxmail/">MaxMail</a> for BlackBerry OS 7.</p>
+      </article>
     </div>
   </section>
 
@@ -292,6 +302,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
       <button type="button" class="filter-chip" data-filter="lang:python" aria-pressed="false">Python</button>
       <button type="button" class="filter-chip" data-filter="lang:c,c++" aria-pressed="false">C / C++</button>
       <button type="button" class="filter-chip" data-filter="lang:go" aria-pressed="false">Go</button>
+      <button type="button" class="filter-chip" data-filter="category:legacy &amp; mobile" aria-pressed="false">Mobile</button>
     </div>
     <p id="project-count" class="project-count" aria-live="polite">{len(projects)} projects</p>
     <div id="project-grid" class="project-grid">
@@ -302,7 +313,7 @@ def render_home(projects: list[dict[str, Any]]) -> str:
 </main>"""
     return page(
         f"{AUTHOR_NAME} (@word-sys) - Open-Source Projects",
-        "Open-source portfolio of Barın Güzeldemirci (@word-sys): Linux desktop apps, system administration tools, graphics libraries, and document engines in Rust, Python, Go, C, and C++.",
+        "Open-source portfolio of Barın Güzeldemirci (@word-sys): Linux desktop apps, system administration tools, graphics libraries, document engines, and Android 6.0+ apps in Rust, Python, Go, C, C++, and Kotlin.",
         body,
         "assets/site.css",
         "assets/site.js",

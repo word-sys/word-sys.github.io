@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="A small PyQt6 desktop utility for choosing video or audio formats and download quality.">
-  <title>youtodow - word-sys</title>
-  <link rel="icon" href="https://avatars.githubusercontent.com/u/149316539?v=4">
+  <meta name="description" content="A lightweight PyQt6 desktop downloader powered by yt-dlp with format inspection, a persistent queue, and Linux/Windows packages.">
+  <title>YouToDow - word-sys</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/ytdownloader-icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://word-sys.github.io/projects/youtodow/">
   <meta property="og:site_name" content="Barın Güzeldemirci (@word-sys)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="youtodow - word-sys">
-  <meta property="og:description" content="A small PyQt6 desktop utility for choosing video or audio formats and download quality.">
+  <meta property="og:title" content="YouToDow - word-sys">
+  <meta property="og:description" content="A lightweight PyQt6 desktop downloader powered by yt-dlp with format inspection, a persistent queue, and Linux/Windows packages.">
   <meta property="og:url" content="https://word-sys.github.io/projects/youtodow/">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/149316539?v=4">
-  <meta property="og:image:alt" content="Barın Güzeldemirci (@word-sys) avatar">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="youtodow - word-sys">
-  <meta name="twitter:description" content="A small PyQt6 desktop utility for choosing video or audio formats and download quality.">
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/149316539?v=4">
-  <meta name="twitter:image:alt" content="Barın Güzeldemirci (@word-sys) avatar">
+  <meta property="og:image" content="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/light.png">
+  <meta property="og:image:alt" content="YouToDow desktop downloader in the light theme">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YouToDow - word-sys">
+  <meta name="twitter:description" content="A lightweight PyQt6 desktop downloader powered by yt-dlp with format inspection, a persistent queue, and Linux/Windows packages.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/light.png">
+  <meta name="twitter:image:alt" content="YouToDow desktop downloader in the light theme">
   <link rel="stylesheet" href="../../assets/site.css">
   <script src="../../assets/site.js" defer></script>
 </head>
@@ -43,14 +43,14 @@
   </header>
   <main id="main" class="page-width main-content detail-content">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>youtodow</span>
+    <a href="../../index.html#projects">Projects</a><span aria-hidden="true">/</span><span>YouToDow</span>
   </nav>
   <header class="detail-heading">
     <div class="project-identity">
-      
+      <img class="project-icon" src="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/ytdownloader-icon.svg" alt="" width="68" height="68">
       <div>
       <p class="eyebrow">Media tools</p>
-      <h1>youtodow</h1>
+      <h1>YouToDow</h1>
       <div class="badges"><span class="badge">Media tools</span><span class="badge badge-muted">Python</span></div>
       <p class="author-byline">
         <img src="https://avatars.githubusercontent.com/u/149316539?v=4" alt="" width="24" height="24">
@@ -58,62 +58,83 @@
       </p>
       </div>
     </div>
-    <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/youtodow" target="_blank" rel="noopener noreferrer">View source on GitHub</a></div>
+    <div class="detail-actions"><a class="button button-primary" href="https://github.com/word-sys/youtodow" target="_blank" rel="noopener noreferrer">View source on GitHub</a>
+<a class="button" href="https://github.com/word-sys/youtodow/releases" target="_blank" rel="noopener noreferrer">Releases &amp; downloads</a></div>
   </header>
-  <p class="detail-lead">A small PyQt6 desktop utility for choosing video or audio formats and download quality.</p>
+  <p class="detail-lead">A lightweight PyQt6 desktop downloader powered by yt-dlp with format inspection, a persistent queue, and Linux/Windows packages.</p>
 
   <div class="detail-layout">
     <div class="detail-main">
       <section class="content-panel" aria-labelledby="overview-title">
         <h2 id="overview-title">Overview</h2>
-        <p>youtodow is a small PyQt6 desktop utility for inspecting available video and audio streams from a URL and downloading the format and quality you want into a chosen folder.</p>
+        <p>YouToDow is a PyQt6 desktop front end for <code>yt-dlp</code> that lets you inspect exact codecs, resolutions, frame rates, and estimated sizes before queuing a download—without silently swapping out the format you picked.</p>
       </section>
-      
+      <section class="content-panel screenshots-panel" aria-labelledby="screenshots-title">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <div class="screenshot-gallery"><figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/light.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/light.png" alt="YouToDow desktop downloader in the light theme" loading="lazy">
+  </a>
+  <figcaption>YouToDow, light theme</figcaption>
+</figure>
+<figure class="gallery-item">
+  <a href="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/dark.png" target="_blank" rel="noopener noreferrer">
+    <img src="https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/dark.png" alt="YouToDow desktop downloader in the dark theme" loading="lazy">
+  </a>
+  <figcaption>YouToDow, dark theme</figcaption>
+</figure></div>
+      </section>
       <section class="content-panel" aria-labelledby="features-title">
         <h2 id="features-title">Highlights</h2>
-        <ul class="feature-list"><li>Fetch stream metadata and quality options from a URL before downloading.</li>
-<li>Save MP4 video or audio-only output.</li>
-<li>Track download progress and pick destination folders from the desktop UI.</li></ul>
+        <ul class="feature-list"><li>Best video, H.264/MP4-compatible, exact custom video/audio streams, original audio, and MP3 conversion.</li>
+<li>Persistent download queue with progress, cancel, retry, and open-file/folder actions.</li>
+<li>Optional subtitle downloads, embedded metadata, thumbnail artwork, and browser cookie import.</li>
+<li>System, light, and dark themes; filename templates, conflict handling, and disk-space checks.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="notes-title">
         <h2 id="notes-title">Project notes</h2>
-        <ul class="feature-list"><li>Stream discovery and downloads depend on <code>pytubefix</code> and external YouTube behavior, which can change over time; use only for media you are authorized to download.</li></ul>
+        <ul class="feature-list"><li>FFmpeg is optional and only needed for merging separate audio/video streams, MP3 conversion, or embedding metadata/artwork.</li>
+<li>Browser cookies are read only when explicitly requested and are never saved by the app; use only for content you are authorized to download.</li></ul>
       </section>
       <section class="content-panel" aria-labelledby="guide-title">
         <h2 id="guide-title">Project guide</h2>
         <section class="guide-section">
-  <h3>Download workflow</h3>
+  <h3>Formats and workflow</h3>
   
-  <ul class="feature-list"><li>Paste a video URL to load available stream formats and resolutions.</li>
-<li>Pick MP4 video or audio-only output, choose a quality preset, select a folder, and monitor progress.</li></ul>
+  <ul class="feature-list"><li>Paste or drop a URL to inspect codecs, resolution, frame rate, container, and approximate size from <code>yt-dlp</code>.</li>
+<li>Custom streams keep the exact selected stream; combining separate video and audio requires FFmpeg without re-encoding.</li></ul>
   
 </section><section class="guide-section">
-  <h3>Dependencies</h3>
-  <p>Built in Python with PyQt6, <code>pytubefix</code>, and <code>moviepy</code>.</p>
+  <h3>Packaging and tests</h3>
   
+  <ul class="feature-list"><li>GitHub Actions tests Python 3.10 and 3.13 (<code>QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests</code>).</li>
+<li>Releases attach a <code>.deb</code> package, x86_64 AppImage, Windows x64 ZIP, and matching source archive.</li></ul>
   
 </section>
       </section>
       <section class="content-panel" aria-labelledby="start-title">
         <h2 id="start-title">Getting started</h2>
-        <p>Install the Python dependencies from <code>requirements.txt</code> and run <code>python3 main.py</code> from a local checkout.</p>
-        <p class="command-label">Install dependencies and run</p>
-        <pre class="command-block"><code>pip install -r requirements.txt
-python3 main.py</code></pre>
+        <p>Download the <code>.deb</code>, x86_64 AppImage, or Windows x64 ZIP from GitHub Releases, or run from source with Python 3.10+, PyQt6, and <code>yt-dlp</code>.</p>
+        <p class="command-label">Install the Debian package or run the AppImage</p>
+        <pre class="command-block"><code>sudo apt install ./youtodow_*.deb
+
+# Or run the AppImage:
+chmod +x YouToDow-0.1.0-x86_64.AppImage
+./YouToDow-0.1.0-x86_64.AppImage</code></pre>
         <p class="readme-link">For complete setup steps and the latest technical details, see the <a href="https://github.com/word-sys/youtodow#readme" target="_blank" rel="noopener noreferrer">project README on GitHub</a>.</p>
       </section>
     </div>
     <aside class="detail-sidebar">
       <section class="sidebar-panel" aria-labelledby="availability-title">
         <h2 id="availability-title">Availability</h2>
-        <p>Source code only (run from Python checkout).</p>
+        <p>v0.1.0: <code>.deb</code>, Linux x86_64 AppImage, Windows x64 ZIP, and source archive on GitHub Releases.</p>
       </section>
       <section class="sidebar-panel" aria-labelledby="facts-title">
         <h2 id="facts-title">Project info</h2>
         <dl class="facts-list">
-          <div><dt>Status</dt><dd>Source only</dd></div>
-          <div><dt>Distribution</dt><dd>Source only</dd></div>
-          <div><dt>Stack</dt><dd>Desktop · Python + PyQt6</dd></div>
+          <div><dt>Status</dt><dd>Stable</dd></div>
+          <div><dt>Distribution</dt><dd>Packaged release</dd></div>
+          <div><dt>Stack</dt><dd>Linux, Windows · Python + PyQt6 + yt-dlp</dd></div>
           <div><dt>Category</dt><dd>Media tools</dd></div>
           <div><dt>Language</dt><dd>Python</dd></div>
           <div><dt>License</dt><dd>GPL-3.0</dd></div>

@@ -19,6 +19,9 @@ if (searchInput && projectCount && noResults) {
       const allowed = filter.slice(5).split(",");
       return allowed.includes((card.dataset.language || "").toLowerCase());
     }
+    if (filter.startsWith("category:")) {
+      return (card.dataset.category || "").toLowerCase() === filter.slice(9);
+    }
     return true;
   };
 

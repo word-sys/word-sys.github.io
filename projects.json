@@ -3,7 +3,7 @@
     "slug": "word-sys-pdf-editor",
     "featured": true,
     "featuredReason": "TEKNOFEST 2025 1st Place · Official Flathub app",
-    "keywords": ["pardus", "teknofest", "ocr", "gtk4", "libadwaita", "flatpak", "flathub", "appimage", "deb"],
+    "keywords": ["pardus", "teknofest", "ocr", "gtk4", "libadwaita", "flatpak", "flathub", "appimage", "deb", "ebook", "epub", "mobi", "fb2", "cbz"],
     "repo": "https://github.com/word-sys/word-sys-pdf-editor",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"},
@@ -50,13 +50,13 @@
     "stack": "Linux · GTK4 / Libadwaita",
     "license": "GPL-3.0-or-later",
     "related": ["anyconvert", "gobrush"],
-    "summary": "A full-featured Linux PDF editor for changing document content and working with pages, forms, signatures, and scans.",
-    "description": "I built word-sys's PDF Editor as a native GTK4 and Libadwaita PDF workspace for Pardus, Debian, and other Linux distributions—focused on editing real document content without heavy cloud suites or Electron wrappers. It won first place in the TEKNOFEST 2025 Pardus Development Competition.",
+    "summary": "A full-featured Linux PDF editor and e-book reader for changing document content and working with pages, forms, signatures, and scans.",
+    "description": "I built word-sys's PDF Editor as a native GTK4 and Libadwaita PDF workspace and e-book reader for Pardus, Debian, and other Linux distributions—focused on editing real document content without heavy cloud suites or Electron wrappers. It won first place in the TEKNOFEST 2025 Pardus Development Competition.",
     "features": [
       "Edit existing text blocks, images, and vector objects directly on the page.",
-      "Work across multi-tab documents with a persistent page clipboard and visual PDF merging.",
-      "Run multi-threaded neural OCR, fill AcroForm fields, and sign/verify PDFs.",
-      "Redact sensitive PII, encrypt with AES-256, and export to 15+ formats without LibreOffice."
+      "Read EPUB 3, FB2, MOBI, CBZ, HTML, Markdown, DOCX, ODT, RTF, XPS, and SVG alongside PDFs.",
+      "Run multi-threaded neural OCR, fill AcroForm fields, sign/verify PDFs, and work in multi-tab views.",
+      "Redact sensitive PII, encrypt with AES-256, run headless CLI tasks, and export to 15+ formats without LibreOffice."
     ],
     "detailSections": [
       {
@@ -92,6 +92,10 @@
         ]
       },
       {
+        "title": "E-Book reader and reflow",
+        "paragraph": "Open `EPUB 3`, `FB2`, `MOBI`, `HTML`, `CBZ`, `XPS`, `SVG`, Markdown, `TXT`, `DOCX`, `ODT`, and `RTF` directly alongside PDFs."
+      },
+      {
         "title": "Built-in export engine",
         "paragraph": "Bundled anyconvert support exports PDFs directly to DOCX, PPTX, ODT, ODP, TXT, SVG, HTML5, Markdown, EPUB, RTF, Typst, LaTeX, JSON, CSV, and XLSX without requiring LibreOffice."
       }
@@ -100,8 +104,8 @@
       "label": "Install and launch from Flathub",
       "command": "flatpak install flathub io.github.word_sys.word-sys-pdf-editor\nflatpak run io.github.word_sys.word-sys-pdf-editor"
     },
-    "gettingStarted": "Install the official package from Flathub, or grab the x86_64/ARM64 AppImage or .deb package from GitHub Releases. Source build dependencies per distribution are documented in the repository.",
-    "availability": "Official Flathub app, plus AppImage and .deb packages on GitHub Releases.",
+    "gettingStarted": "Install the official package from Flathub, or grab the x86_64/ARM64 AppImage, `.deb`, or archive from GitHub Releases. Source build dependencies per distribution are documented in the repository.",
+    "availability": "Official Flathub app, plus `v1.14.0` AppImage, `.deb`, and Linux archives (x86_64 / ARM64) on GitHub Releases.",
     "release": true,
     "releaseDownloads": true,
     "flathub": {
@@ -378,7 +382,7 @@
       },
       {
         "title": "Python API example",
-        "paragraph": "Call `convert()` directly from Python with either `ConversionMode.CANVAS` or `ConversionMode.FLOW`:",
+        "paragraph": "Call `convert()` directly from Python with either `ConversionMode.CANVAS` or `ConversionMode.FLOW` (also supports in-memory `convert_bytes()` and `pdf_to_document_ir()` JSON AST round-trips):",
         "code": "from anyconvert import convert, ConversionMode\n\nconvert(\n    input_path=\"input.pdf\",\n    output_format=\"docx\",\n    output_path=\"output.docx\",\n    mode=ConversionMode.CANVAS,\n)"
       },
       {
@@ -768,11 +772,14 @@
     "name": "GPrinter Linux Desktop",
     "category": "Linux desktop",
     "language": "Python",
-    "status": "Source only",
+    "status": "Archived",
     "stack": "Linux · Python + GTK3",
     "license": "GPL-3.0",
     "summary": "A GTK desktop printing application for supported GPrinter devices on Linux.",
     "description": "A focused GTK3 desktop utility for sending images and PDFs to supported GPrinter devices on Linux.",
+    "notes": [
+      "This repository is archived on GitHub."
+    ],
     "features": [
       "Native Linux GTK3 printing interface.",
       "Image and PDF page rendering via Pillow, Pycairo, and PyMuPDF.",
@@ -804,9 +811,10 @@
     "name": "MaxMail",
     "category": "Legacy & mobile",
     "language": "Java / JavaScript",
-    "status": "Legacy / Mobile",
+    "status": "Archived",
     "stack": "BlackBerry OS 7 + Node.js",
     "license": "GPL-3.0",
+    "related": ["corsac", "saker-mail"],
     "summary": "An email client for BlackBerry OS 7, paired with a private Node.js backend.",
     "description": "I built MaxMail so older BlackBerry OS 7 hardware can still run practical email workflows by offloading heavy IMAP/TLS work to a private Node.js relay server that only paired devices can access.",
     "features": [
@@ -816,6 +824,7 @@
       "Split J2ME client and Node.js backend architecture."
     ],
     "notes": [
+      "This repository is archived on GitHub.",
       "Compiling the J2ME client requires legacy BlackBerry-era tools: NetBeans IDE 7.3.1, Sun Java Wireless Toolkit 2.5.2, and Java JDK 8 Update 202."
     ],
     "detailSections": [
@@ -856,7 +865,7 @@
     "name": "NetMonSec",
     "category": "Network tools",
     "language": "C++",
-    "status": "Source only",
+    "status": "Archived",
     "stack": "Linux · C++17 + React + SQLite",
     "license": "GPL-3.0",
     "summary": "A network-monitoring platform with packet analysis, per-device visibility, a REST API, and a web dashboard.",
@@ -868,6 +877,7 @@
       "Local REST API and React monitoring dashboard (plus optional TUI and InfluxDB support)."
     ],
     "notes": [
+      "This repository is archived on GitHub.",
       "Packet capture requires raw-packet permissions—grant network-capture capabilities to the compiled binary rather than running the whole service as root."
     ],
     "detailSections": [
@@ -908,7 +918,7 @@
     "name": "PULS-G3",
     "category": "Linux desktop",
     "language": "Rust",
-    "status": "Stable",
+    "status": "Archived",
     "stack": "Linux · Rust + GTK3",
     "license": "GPL-3.0",
     "related": ["puls", "puls-diskinfo", "puls-kernel-mgr"],
@@ -919,6 +929,9 @@
       "Inspect `/proc` process details and local container activity.",
       "Start, stop, restart, enable, or disable systemd services and filter journald logs.",
       "Edit GRUB kernel parameters with automatic timestamped backups before applying changes."
+    ],
+    "notes": [
+      "This repository is archived on GitHub."
     ],
     "detailSections": [
       {
@@ -946,46 +959,166 @@
     "releaseDownloads": true
   },
   {
+    "slug": "corsac",
+    "keywords": ["android", "browser", "geckoview", "firefox", "esr", "webextensions", "xpi", "privacy", "apk", "kotlin", "mpl", "api23", "ublock"],
+    "repo": "https://github.com/word-sys/corsac",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
+    "icon": "https://raw.githubusercontent.com/word-sys/corsac/refs/heads/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+    "name": "Corsac",
+    "category": "Legacy & mobile",
+    "language": "Kotlin",
+    "status": "Stable",
+    "stack": "Android 6.0+ (API 23) · Kotlin / XML + GeckoView",
+    "license": "MPL-2.0",
+    "related": ["saker-mail", "maxmail"],
+    "summary": "A lightweight, zero-GMS Android 6.0+ browser pairing a pure-XML shell with a custom Firefox ESR 153 GeckoView engine and native WebExtensions.",
+    "description": "I built Corsac to run a modern Firefox ESR 153 GeckoView engine smoothly on older, memory-constrained Android 6.0+ (API 23) devices—without Google Play Services, Jetpack Compose, or telemetry. It wraps a 13-patch API-23-compatible engine in a classic `0dp` ultra-sharp XML Views shell tuned for phones like the Galaxy Note 4.",
+    "features": [
+      "Custom API-23-patched Firefox ESR 153 GeckoView engine with modern TLS 1.3 and NSS roots.",
+      "Native `.xpi` and AMO WebExtensions support (verified with uBlock Origin, Dark Reader, and Decentraleyes).",
+      "Zero GMS, zero Jetpack Compose, zero Firebase, and zero telemetry; pure Android XML Views with 5 themes.",
+      "Separate lean APKs for `armeabi-v7a` and 16 KB ELF-aligned `arm64-v8a` builds."
+    ],
+    "notes": [
+      "Switching from a debug build to a signed release build requires uninstalling `io.github.word_sys.corsac` first because the signing keys differ.",
+      "Separate per-ABI APKs are published instead of a universal APK to keep downloads small."
+    ],
+    "detailSections": [
+      {
+        "title": "Browser chrome and tabs",
+        "items": [
+          "Configurable Top or Bottom dynamic toolbar, AwesomeScreen URL/search overlay with `Paste & Go`, Custom Tabs, and local `file://`/`content://` viewing including PDF.js.",
+          "Full-screen grid tab tray with thumbnails, Undo Close, isolated Private Browsing, Reader Mode (`Readability.js`), Find in Page, and Save as PDF / Print."
+        ]
+      },
+      {
+        "title": "Native WebExtensions",
+        "items": [
+          "Install `.xpi` packages directly or from AMO with native permission prompts, toolbar pinning with blocked-request badges, popup sheets, and per-extension Private Browsing opt-in."
+        ]
+      },
+      {
+        "title": "Privacy and hardening",
+        "items": [
+          "Tracking Protection (`Off` / `Standard` / `Strict`), DNS-over-HTTPS (Quad9, Cloudflare, AdGuard, or custom URL), HTTPS-Only Mode, Query Parameter Stripping, Bounce Tracking Protection, `GPC`/`DNT`, and opt-in `resistFingerprinting`.",
+          "Global site permissions backed by Room, per-origin JavaScript toggle, Clear Data on Quit, and `about:config` access."
+        ]
+      },
+      {
+        "title": "Verified reference measurements",
+        "paragraph": "Tested on a Samsung Galaxy Note 4 (`SM-N910C`, Android 6.0.1, 3 GB RAM, `armeabi-v7a`): 397 ms median cold start, 388–393 MiB PSS across 1–10 tabs, 405.9 MiB with uBlock Origin + Dark Reader, 0% background idle CPU, and `24/24` closed tabs collected in LeakWatch stress tests."
+      }
+    ],
+    "quickStart": {
+      "label": "Verify checksum and install via ADB (arm64-v8a)",
+      "command": "sha256sum -c SHA256SUMS\nadb install corsac-0.2.1-esr153-arm64-v8a-release.apk"
+    },
+    "gettingStarted": "Download the APK matching your device ABI (`arm64-v8a` for modern 64-bit devices, `armeabi-v7a` for legacy 32-bit Android 6.0+ devices) from GitHub Releases, verify `SHA256SUMS`, and install directly or via `adb install`.",
+    "availability": "v0.2.1-esr153: signed `arm64-v8a` and `armeabi-v7a` APKs with `SHA256SUMS` on GitHub Releases.",
+    "release": true,
+    "releaseDownloads": true
+  },
+  {
+    "slug": "saker-mail",
+    "keywords": ["android", "email", "mail", "k-9", "thunderbird", "xml", "google-free", "api23", "apache"],
+    "repo": "https://github.com/word-sys/saker-mail",
+    "contributors": [
+      {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
+    ],
+    "name": "Saker Mail",
+    "category": "Legacy & mobile",
+    "language": "Android / XML",
+    "status": "Active development",
+    "stack": "Android 6.0.1+ (API 23) · Plain XML UI",
+    "license": "Apache-2.0",
+    "related": ["corsac", "maxmail"],
+    "summary": "A lightweight, zero-Material-3, Google-free Android email client for Android 6.0.1+ based on K-9 Mail / Thunderbird.",
+    "description": "Saker Mail is an independent fork of `thunderbird/thunderbird-android` (`K9MAIL_26_1`) focused on keeping email fast, sharp, and Google-free on older and resource-constrained Android devices (Android 6.0.1 / API 23+) using a lightweight plain-XML UI without Material 3.",
+    "features": [
+      "Targets Android 6.0.1 (API 23+) without requiring Google Play Services.",
+      "Ultra-sharp, zero-Material-3 interface built with plain Android XML views.",
+      "Based on `thunderbird/thunderbird-android` (`K9MAIL_26_1`) under Apache-2.0."
+    ],
+    "notes": [
+      "Independent fork—not affiliated with, endorsed by, or maintained by Mozilla, Thunderbird, or K-9 Mail."
+    ],
+    "detailSections": [
+      {
+        "title": "Upstream base",
+        "paragraph": "Forked from `thunderbird/thunderbird-android` at `K9MAIL_26_1`, stripped of Material 3 styling in favor of a lightweight plain-XML UI for Android 6.0.1+."
+      }
+    ],
+    "quickStart": {
+      "label": "Clone the repository",
+      "command": "git clone https://github.com/word-sys/saker-mail.git"
+    },
+    "gettingStarted": "Currently source-only with no published APK releases yet. Clone the repository from GitHub to inspect or build the Android project.",
+    "availability": "Source code only (no GitHub releases published yet).",
+    "release": false
+  },
+  {
     "slug": "youtodow",
+    "keywords": ["yt-dlp", "ffmpeg", "pyqt6", "video", "audio", "mp3", "subtitles", "appimage", "deb", "windows", "queue"],
     "repo": "https://github.com/word-sys/youtodow",
     "contributors": [
       {"login": "word-sys", "url": "https://github.com/word-sys", "avatar": "https://avatars.githubusercontent.com/u/149316539?v=4"}
     ],
-    "name": "youtodow",
+    "icon": "https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/ytdownloader-icon.svg",
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/light.png",
+        "alt": "YouToDow desktop downloader in the light theme",
+        "caption": "YouToDow, light theme"
+      },
+      {
+        "src": "https://raw.githubusercontent.com/word-sys/youtodow/refs/heads/main/assets/screenshots/dark.png",
+        "alt": "YouToDow desktop downloader in the dark theme",
+        "caption": "YouToDow, dark theme"
+      }
+    ],
+    "name": "YouToDow",
     "category": "Media tools",
     "language": "Python",
-    "status": "Source only",
-    "stack": "Desktop · Python + PyQt6",
+    "status": "Stable",
+    "stack": "Linux, Windows · Python + PyQt6 + yt-dlp",
     "license": "GPL-3.0",
-    "summary": "A small PyQt6 desktop utility for choosing video or audio formats and download quality.",
-    "description": "youtodow is a small PyQt6 desktop utility for inspecting available video and audio streams from a URL and downloading the format and quality you want into a chosen folder.",
+    "summary": "A lightweight PyQt6 desktop downloader powered by yt-dlp with format inspection, a persistent queue, and Linux/Windows packages.",
+    "description": "YouToDow is a PyQt6 desktop front end for `yt-dlp` that lets you inspect exact codecs, resolutions, frame rates, and estimated sizes before queuing a download—without silently swapping out the format you picked.",
     "features": [
-      "Fetch stream metadata and quality options from a URL before downloading.",
-      "Save MP4 video or audio-only output.",
-      "Track download progress and pick destination folders from the desktop UI."
+      "Best video, H.264/MP4-compatible, exact custom video/audio streams, original audio, and MP3 conversion.",
+      "Persistent download queue with progress, cancel, retry, and open-file/folder actions.",
+      "Optional subtitle downloads, embedded metadata, thumbnail artwork, and browser cookie import.",
+      "System, light, and dark themes; filename templates, conflict handling, and disk-space checks."
     ],
     "notes": [
-      "Stream discovery and downloads depend on `pytubefix` and external YouTube behavior, which can change over time; use only for media you are authorized to download."
+      "FFmpeg is optional and only needed for merging separate audio/video streams, MP3 conversion, or embedding metadata/artwork.",
+      "Browser cookies are read only when explicitly requested and are never saved by the app; use only for content you are authorized to download."
     ],
     "detailSections": [
       {
-        "title": "Download workflow",
+        "title": "Formats and workflow",
         "items": [
-          "Paste a video URL to load available stream formats and resolutions.",
-          "Pick MP4 video or audio-only output, choose a quality preset, select a folder, and monitor progress."
+          "Paste or drop a URL to inspect codecs, resolution, frame rate, container, and approximate size from `yt-dlp`.",
+          "Custom streams keep the exact selected stream; combining separate video and audio requires FFmpeg without re-encoding."
         ]
       },
       {
-        "title": "Dependencies",
-        "paragraph": "Built in Python with PyQt6, `pytubefix`, and `moviepy`."
+        "title": "Packaging and tests",
+        "items": [
+          "GitHub Actions tests Python 3.10 and 3.13 (`QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests`).",
+          "Releases attach a `.deb` package, x86_64 AppImage, Windows x64 ZIP, and matching source archive."
+        ]
       }
     ],
     "quickStart": {
-      "label": "Install dependencies and run",
-      "command": "pip install -r requirements.txt\npython3 main.py"
+      "label": "Install the Debian package or run the AppImage",
+      "command": "sudo apt install ./youtodow_*.deb\n\n# Or run the AppImage:\nchmod +x YouToDow-0.1.0-x86_64.AppImage\n./YouToDow-0.1.0-x86_64.AppImage"
     },
-    "gettingStarted": "Install the Python dependencies from `requirements.txt` and run `python3 main.py` from a local checkout.",
-    "availability": "Source code only (run from Python checkout).",
-    "release": false
+    "gettingStarted": "Download the `.deb`, x86_64 AppImage, or Windows x64 ZIP from GitHub Releases, or run from source with Python 3.10+, PyQt6, and `yt-dlp`.",
+    "availability": "v0.1.0: `.deb`, Linux x86_64 AppImage, Windows x64 ZIP, and source archive on GitHub Releases.",
+    "release": true,
+    "releaseDownloads": true
   }
 ]
